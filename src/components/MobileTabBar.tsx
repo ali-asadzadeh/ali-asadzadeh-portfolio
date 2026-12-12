@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { NavLink } from "react-router-dom";
 import { useApp } from "@/app-context";
 import { cn } from "@/utils/cn";
@@ -25,41 +24,20 @@ const TABS: TabItem[] = [
 
 /**
  * Floating glass bottom tab bar for phones & tablets.
- * - Same glass language as the floating header (paper/72, blur, specular line).
- * - Slides away on scroll-down, returns on scroll-up (disabled for reduced motion).
+ * - Same glass language as the floating header (paper/78, blur, specular line).
+ * - Pinned: it stays put through the whole scroll so navigation is always one
+ *   tap away. Only the entrance is animated.
  * - Sits under the full-screen mobile menu (z-80) so the deck always wins.
  * - Respects the iPhone home-indicator via env(safe-area-inset-bottom).
  */
 export default function MobileTabBar() {
   const { isFa } = useApp();
-  const reduce = useReducedMotion();
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    if (reduce) return;
-    let lastY = window.scrollY;
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const dy = y - lastY;
-        if (y > 160 && dy > 4) setHidden(true);
-        else if (dy < -4 || y <= 160) setHidden(false);
-        lastY = y;
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [reduce]);
 
   return (
     <motion.nav
       initial={{ y: 90, opacity: 0 }}
-      animate={{ y: hidden ? "calc(100% + 1.5rem)" : 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
       className="fixed inset-x-3 z-50 lg:hidden"
       style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       aria-label={isFa ? "ناوبری پایین" : "Bottom navigation"}

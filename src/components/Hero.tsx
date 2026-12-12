@@ -201,10 +201,10 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...ease, delay: reduce ? 0 : 0.8 }}
-          className="mt-10 grid grid-cols-2 gap-3.5 sm:mt-12 sm:gap-4 md:grid-cols-12"
+          className="mt-10 grid grid-cols-6 gap-3.5 sm:mt-12 sm:gap-4 sm:grid-cols-12"
         >
           {/* the shipped thing — wide */}
-          <div className="bento-card bento-rim col-span-2 flex flex-col justify-between gap-5 p-4 sm:p-5 md:col-span-7 md:row-span-2">
+          <div className="bento-card bento-rim col-span-6 flex flex-col justify-between gap-5 p-4 sm:col-span-7 sm:p-5 sm:row-span-2">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <CellLabel tone="acc">{isFa ? "آخرین محصول" : "Latest release"}</CellLabel>
@@ -227,7 +227,7 @@ export default function Hero() {
           </div>
 
           {/* code craft — tall */}
-          <div className="bento-card bento-rim col-span-2 flex flex-col p-4 sm:p-5 md:col-span-5">
+          <div className="bento-card bento-rim col-span-6 flex flex-col p-4 sm:col-span-5 sm:p-5">
             <CellLabel>{isFa ? "دست‌نوشته‌ها" : "The craft"}</CellLabel>
             <p className="mt-2 text-[13px] font-bold leading-snug text-ink">
               {isFa ? "کدی که می‌شود به آن برگشت." : "Code you can come back to."}
@@ -238,7 +238,7 @@ export default function Hero() {
           </div>
 
           {/* stat trio */}
-          <div className="col-span-2 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-[1.6rem] border border-line bg-card md:col-span-5">
+          <div className="col-span-6 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-[1.6rem] border border-line bg-card sm:col-span-5">
             <HairlineStat index="01" value={isFa ? "۶" : "6"} label={isFa ? "حوزه تخصص" : "Disciplines"} />
             <HairlineStat index="02" value={isFa ? "۲" : "2"} label={isFa ? "مسیر محصول" : "Product paths"} />
             <HairlineStat index="03" value="RTL" label={isFa ? "بومی و راست‌چین" : "Native RTL"} />
@@ -247,7 +247,7 @@ export default function Hero() {
           {/* trading accent — deep forest */}
           <Link
             to="/trading"
-            className="bento-card bento-rim bento-deep group col-span-2 flex items-center justify-between gap-4 p-4 sm:p-5 md:col-span-12"
+            className="bento-card bento-rim bento-deep group col-span-6 flex items-center justify-between gap-4 p-4 sm:col-span-12 sm:p-5"
           >
             <div className="flex items-center gap-3">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mint/15 text-mint transition-transform duration-500 group-hover:rotate-6">

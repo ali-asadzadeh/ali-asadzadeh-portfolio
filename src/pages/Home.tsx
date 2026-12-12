@@ -247,17 +247,17 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <Bento always12 className="gap-3.5 sm:gap-4">
-            <BentoCell tone="deep" span={6} className="min-h-[8.5rem] justify-center p-5">
+          <Bento className="gap-3.5 sm:mt-10 sm:gap-4">
+            <BentoCell tone="deep" span={6} className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
               <BigStat tone="mint" value={isFa ? "۶" : "6"} label={isFa ? "حوزه تخصص" : "Disciplines"} />
             </BentoCell>
-            <BentoCell span={6} className="min-h-[8.5rem] justify-center p-5">
+            <BentoCell span={6} className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
               <BigStat value={isFa ? "۲" : "2"} label={isFa ? "مسیر محصول" : "Product paths"} />
             </BentoCell>
-            <BentoCell span={6} className="min-h-[8.5rem] justify-center p-5">
+            <BentoCell span={6} className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
               <BigStat value="RTL" label={isFa ? "طراحی بومی راست‌چین" : "Native RTL design"} />
             </BentoCell>
-            <BentoCell span={6} tone="forest" className="min-h-[8.5rem] justify-center p-5">
+            <BentoCell span={6} tone="forest" className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
               <BigStat tone="mint" value={isFa ? "۳+" : "3+"} label={isFa ? "مقاله تخصصی" : "Technical essays"} />
             </BentoCell>
           </Bento>

@@ -14,18 +14,18 @@ import { Reveal } from "./primitives";
 export function Bento({
   children,
   className,
-  always12 = false,
 }: {
   children: ReactNode;
   className?: string;
-  /** Keep the 6-column tablet / 12-column desktop grid at every width. */
-  always12?: boolean;
 }) {
   return (
     <div
       className={cn(
         "grid gap-3.5 sm:gap-4",
-        always12 ? "grid-cols-6 sm:grid-cols-12" : "grid-cols-2 md:grid-cols-12 md:auto-rows-[minmax(7.5rem,auto)]",
+        // Six columns on phones and tablets, twelve from lg up. The fractional
+        // spans below all resolve against those two grids, so every cell keeps
+        // its intended share of the width at every breakpoint.
+        "grid-cols-6 lg:grid-cols-12 lg:auto-rows-[minmax(7.5rem,auto)]",
         className,
       )}
     >
@@ -51,7 +51,6 @@ export function BentoCell({
   children,
   className,
   span = 4,
-  spanSm,
   tone = "card",
   interactive = false,
   as = "div",
@@ -60,7 +59,6 @@ export function BentoCell({
   children: ReactNode;
   className?: string;
   span?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 12;
-  spanSm?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 12;
   tone?: Tone;
   interactive?: boolean;
   as?: "div" | "article" | "li";
@@ -72,7 +70,6 @@ export function BentoCell({
         "relative flex flex-col overflow-hidden rounded-[1.6rem] sm:rounded-[1.75rem]",
         TONES[tone],
         SPAN[span],
-        spanSm && SPAN[spanSm],
         interactive && "group transition-transform duration-500 hover:-translate-y-1",
         className,
       )}
@@ -83,16 +80,20 @@ export function BentoCell({
   );
 }
 
-/* Spans are mobile/tablet first (6-col), then desktop (12-col). */
+/**
+ * Spans resolve against a 6-column grid on phones/tablets and 12 columns from
+ * lg up. Phones stay a single column: a half-width card next to a full-width
+ * one is exactly the ragged rhythm the bento layout is meant to avoid.
+ */
 const SPAN = {
-  2: "col-span-3 md:col-span-2",
-  3: "col-span-3 md:col-span-3",
-  4: "col-span-3 md:col-span-4",
-  5: "col-span-3 md:col-span-5",
-  6: "col-span-6 md:col-span-6",
-  7: "col-span-6 md:col-span-7",
-  8: "col-span-6 md:col-span-8",
-  12: "col-span-6 md:col-span-12",
+  2: "col-span-6 lg:col-span-2",
+  3: "col-span-6 lg:col-span-3",
+  4: "col-span-6 lg:col-span-4",
+  5: "col-span-6 lg:col-span-5",
+  6: "col-span-6 lg:col-span-6",
+  7: "col-span-6 lg:col-span-7",
+  8: "col-span-6 lg:col-span-8",
+  12: "col-span-6 lg:col-span-12",
 } as const;
 
 /** A whole bento cell that behaves like a link, with a hover arrow. */
@@ -104,6 +105,7 @@ export function BentoLink({
   tone = "card",
   arrow = true,
   label,
+  onClick,
 }: {
   to: string;
   children: ReactNode;
@@ -112,11 +114,13 @@ export function BentoLink({
   tone?: Tone;
   arrow?: boolean;
   label?: string;
+  onClick?: () => void;
 }) {
   return (
     <Link
       to={to}
       aria-label={label}
+      onClick={onClick}
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-[1.6rem] sm:rounded-[1.75rem]",
         "transition-all duration-500 hover:-translate-y-1",
@@ -279,7 +283,7 @@ export function BigStat({
   tone?: "ink" | "mint" | "acc";
 }) {
   return (
-    <div className="flex h-full flex-col justify-between">
+    <div className="flex h-full items-end justify-between gap-3 sm:flex-col sm:items-stretch sm:justify-between sm:gap-0">
       <div
         className={cn(
           "tabular font-en text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-none tracking-[-0.03em]",
@@ -290,7 +294,12 @@ export function BigStat({
       >
         {value}
       </div>
-      <div className={cn("mt-3 text-[11.5px] leading-snug", tone === "mint" ? "text-mint/65" : "text-mute")}>
+      <div
+        className={cn(
+          "text-end text-[11.5px] leading-snug sm:mt-3 sm:text-start",
+          tone === "mint" ? "text-mint/65" : "text-mute",
+        )}
+      >
         {label}
       </div>
     </div>
