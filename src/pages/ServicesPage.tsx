@@ -24,6 +24,7 @@ export default function ServicesPage() {
         }}
       />
       <PageHead
+        index="02"
         kicker={isFa ? "خدمات" : "Services"}
         kickerEn="WHAT I OFFER"
         title={isFa ? "کاری که می‌توانم برای شما انجام دهم" : "What I can do for you"}
@@ -32,47 +33,57 @@ export default function ServicesPage() {
           : "Every service is presented with its value, technologies and ideal audience. No fake pricing or unrealistic promises — for specifics, we talk directly."}
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20" aria-label={isFa ? "فهرست خدمات" : "Service list"}>
-        <div className="space-y-5">
+      <section className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 sm:py-20" aria-label={isFa ? "فهرست خدمات" : "Service list"}>
+        <div className="space-y-3.5 sm:space-y-4">
           {services.map((s, i) => {
             const c = isFa ? s.fa : s.en;
             return (
               <Reveal key={s.id} delay={Math.min(i * 0.04, 0.2)}>
-                <article className="group grid gap-6 rounded-3xl border border-line bg-card p-7 transition-all duration-500 hover:border-acc/35 hover:shadow-soft sm:p-9 lg:grid-cols-12">
-                  <div className="flex items-start gap-5 lg:col-span-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-mintfill text-acc transition-transform duration-500 group-hover:rotate-6">
-                      <CraftIcon name={s.icon} size={22} />
+                <article className="bento-card group grid gap-6 p-6 transition-all duration-500 hover:-translate-y-0.5 sm:p-7 lg:grid-cols-12 lg:gap-8">
+                  {/* identity */}
+                  <div className="flex items-start gap-4 lg:col-span-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-mintfill text-acc transition-transform duration-500 group-hover:-rotate-6">
+                      <CraftIcon name={s.icon} size={19} />
                     </span>
-                    <div>
-                      <div className="flex items-baseline gap-3" dir="ltr">
-                        <span className="font-en text-[10px] font-bold tracking-[0.2em] text-mute">0{i + 1}</span>
-                        <span className="font-en text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc">{c.en}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-baseline gap-2.5" dir="ltr">
+                        <span className="tabular font-en text-[10px] font-bold tracking-[0.2em] text-mute">0{i + 1}</span>
+                        <span className="font-en truncate text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc">{c.en}</span>
                       </div>
-                      <h2 className="mt-2 text-xl font-black leading-[1.5] tracking-tight text-ink">{c.title}</h2>
+                      <h2 className="mt-2 text-[17px] font-black leading-[1.5] tracking-tight text-ink sm:text-lg">{c.title}</h2>
                     </div>
                   </div>
+
+                  {/* the argument */}
                   <div className="lg:col-span-5">
-                    <p className="text-[13.5px] leading-relaxed text-ink2">{c.desc}</p>
-                    <p className="mt-3 border-s-2 border-fresh ps-4 text-[13px] leading-relaxed text-ink">
-                      <span className="font-black">{isFa ? "ارزش خدمت: " : "Value: "}</span>
+                    <p className="text-[13px] leading-[1.9] text-ink2">{c.desc}</p>
+                    <p className="mt-3 border-s-2 border-fresh ps-3.5 text-[12.5px] leading-[1.85] text-ink">
+                      <span className="font-black">{isFa ? "ارزش: " : "Value: "}</span>
                       {c.value}
                     </p>
-                    <p className="mt-3 text-[12.5px] leading-relaxed text-mute">
+                    <p className="mt-2.5 text-[12px] leading-[1.8] text-mute">
                       <span className="font-bold text-ink2">{isFa ? "مناسب برای: " : "Best for: "}</span>
                       {c.audience}
                     </p>
                   </div>
-                  <div className="flex flex-col justify-between border-t border-line pt-5 lg:col-span-3 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
-                    <div className="flex flex-wrap gap-1.5">
-                      {c.tech.map((t) => (
-                        <span key={t} className="font-en rounded-full border border-linesoft bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink2" dir="auto">{t}</span>
-                      ))}
+
+                  {/* stack + action */}
+                  <div className="flex flex-col justify-start gap-4 border-t border-line pt-5 lg:col-span-3 lg:border-s lg:border-line lg:ps-6 lg:pt-0">
+                    <div>
+                      <span className="font-en mb-2 block text-[9px] font-semibold uppercase tracking-[0.24em] text-mute">
+                        {isFa ? "فناوری‌ها" : "Stack"}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5" dir="ltr">
+                        {c.tech.map((t) => (
+                          <span key={t} className="font-en whitespace-nowrap rounded-full border border-linesoft bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink2">{t}</span>
+                        ))}
+                      </div>
                     </div>
                     <a
                       href="https://t.me/asadzadeh_ali"
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-5 inline-flex h-10 items-center gap-2 self-start rounded-full border border-acc/30 px-5 text-[12px] font-bold text-acc transition-all duration-300 hover:bg-acc hover:text-onacc"
+                      className="inline-flex h-10 items-center gap-2 self-start rounded-full border border-acc/30 px-4 text-[12px] font-bold text-acc transition-all duration-300 hover:bg-acc hover:text-onacc"
                     >
                       <CraftIcon name="contact" size={13} />
                       {isFa ? "سفارش این خدمت" : "Order this service"}

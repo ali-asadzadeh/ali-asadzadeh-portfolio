@@ -66,16 +66,9 @@ export default function MobileTabBar() {
     >
       <div
         className={cn(
-          "relative mx-auto max-w-md overflow-hidden rounded-[1.35rem] border px-2 py-1.5",
-          "border-white/55 bg-paper/72 shadow-[0_14px_50px_-24px_rgba(7,23,19,0.35),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-2xl backdrop-saturate-150",
-          "dark:border-mint/15 dark:bg-[#071713]/72 dark:shadow-[0_18px_60px_-28px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(185,228,208,0.12)]",
+          "glass glass-tint relative mx-auto max-w-md overflow-hidden rounded-[1.45rem] px-2 py-1.5",
         )}
       >
-        {/* Ambient tint + specular reflection — mirrors the header glass. */}
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_-40%,rgba(57,169,130,0.18),transparent_32%),linear-gradient(105deg,rgba(255,255,255,0.15),transparent_42%)] dark:bg-[radial-gradient(circle_at_12%_-40%,rgba(76,199,158,0.18),transparent_32%),linear-gradient(105deg,rgba(185,228,208,0.05),transparent_42%)]"
-          aria-hidden
-        />
         <div
           className="pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25"
           aria-hidden

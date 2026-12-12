@@ -23,6 +23,7 @@ export default function ContactPage() {
         }}
       />
       <PageHead
+        index="05"
         kicker={isFa ? "تماس با من" : "Contact"}
         kickerEn="GET IN TOUCH"
         title={isFa ? "پروژه بعدی شما می‌تواند از اینجا شروع شود." : "Your next project can start right here."}

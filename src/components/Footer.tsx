@@ -18,8 +18,9 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 bg-paper px-3 py-3 text-ink sm:px-5 sm:py-4" aria-label="Footer">
-      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] border border-white/60 bg-paper/76 shadow-[0_28px_70px_-42px_rgba(7,23,19,0.42),inset_0_1px_0_rgba(255,255,255,0.72)] backdrop-blur-2xl backdrop-saturate-150 dark:border-mint/15 dark:bg-[#071713]/76 dark:shadow-[0_30px_80px_-44px_rgba(0,0,0,0.76),inset_0_1px_0_rgba(185,228,208,0.12)] sm:rounded-[2.35rem]">
+      <div className="glass glass-tint relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] sm:rounded-[2.35rem]">
         <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25" aria-hidden />
+        <div className="dotgrid pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(60%_80%_at_85%_0%,black,transparent)]" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid gap-8 py-8 sm:gap-9 sm:py-9 lg:grid-cols-12 lg:items-center lg:py-11">

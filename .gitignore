@@ -19,3 +19,6 @@ pnpm-debug.log*
 
 # visual QA output (screenshots are generated, not source)
 qa/shots/
+
+# local QA harness scripts (scratch)
+.tmpqa/
