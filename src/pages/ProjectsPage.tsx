@@ -37,7 +37,7 @@ export default function ProjectsPage() {
         {/* Featured case study — Cafshan */}
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="relative lg:col-span-7">
-            <div className="dotgrid pointer-events-none absolute -inset-8 opacity-50 [mask-image:radial-gradient(60%_60%_at_40%_40%,black,transparent)]" aria-hidden />
+            <div className="dotgrid pointer-events-none absolute -inset-2 opacity-50 [mask-image:radial-gradient(60%_60%_at_40%_40%,black,transparent)] sm:-inset-8" aria-hidden />
             <Reveal>
               <Link to={`/projects/${cafshan.slug}`} className="group relative block">
                 <span className="absolute -top-3 start-5 z-20 rounded-full border border-line bg-card px-3 py-1 text-[10px] font-bold text-acc shadow-soft">
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
                 </div>
               </Link>
             </Reveal>
-            <Reveal delay={0.18} className="relative z-10 -mt-10 ms-auto w-[58%] sm:-mt-16">
+            <Reveal delay={0.18} className="relative z-10 -mt-10 ms-auto w-[74%] sm:-mt-16 sm:w-[58%]">
               <Link to={`/projects/${cafshan.slug}`} className="block">
                 <span className="absolute -top-3 end-5 z-20 rounded-full border border-line bg-card px-3 py-1 text-[10px] font-bold text-acc shadow-soft">
                   {isFa ? "تم تاریک" : "Dark theme"}
@@ -69,7 +69,7 @@ export default function ProjectsPage() {
               <span className="font-en text-[10px] font-bold tracking-[0.28em] text-mute" dir="ltr">01 / CASE STUDY — {cafshan.year}</span>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="font-en mt-4 text-5xl font-black tracking-tight text-ink sm:text-6xl" dir="ltr">
+              <h2 className="font-en mt-4 text-4xl font-black tracking-tight text-ink sm:text-6xl" dir="ltr">
                 Cafshan<span className="text-fresh">.</span>
               </h2>
             </Reveal>

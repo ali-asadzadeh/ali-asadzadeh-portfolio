@@ -21,19 +21,19 @@ export function PageHead({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 sm:pt-40">
+    <div className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-40">
       <div className="max-w-3xl">
         <Reveal>
           <Kicker en={kickerEn}>{kicker}</Kicker>
         </Reveal>
         <Reveal delay={0.08}>
-          <h1 className="mt-5 text-balance text-4xl font-black leading-[1.3] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-balance text-3xl font-black leading-[1.35] tracking-tight text-ink sm:text-5xl sm:leading-[1.3] lg:text-6xl">
             {title}
           </h1>
         </Reveal>
         {lede ? (
           <Reveal delay={0.16}>
-            <p className="mt-6 max-w-xl text-[15px] text-ink2 sm:text-base">{lede}</p>
+            <p className="mt-5 max-w-xl text-[14px] text-ink2 sm:mt-6 sm:text-base">{lede}</p>
           </Reveal>
         ) : null}
         {children}
@@ -79,7 +79,7 @@ export function ArticleArt({ kind, className }: { kind: CoverKind; className?: s
         className="absolute inset-0 opacity-70"
         style={{ backgroundImage: "radial-gradient(rgba(185,228,208,0.14) 1px, transparent 1.4px)", backgroundSize: "18px 18px" }}
       />
-      <svg viewBox="0 0 400 220" className="relative w-full" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 400 220" className="relative w-full" preserveAspectRatio="xMidYMid slice" style={{ direction: "ltr" }}>
         <defs>
           <linearGradient id={`ag-${kind}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#39A982" stopOpacity="0.5" />

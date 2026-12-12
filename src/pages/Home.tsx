@@ -43,7 +43,7 @@ export default function Home() {
             <Reveal>
               <Link
                 to="/services"
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-acc/40 hover:shadow-lift sm:p-10"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-acc/40 hover:shadow-lift sm:p-10"
               >
                 <div className="dotgrid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_50%_at_80%_10%,black,transparent)]" aria-hidden />
                 <div className="relative">
@@ -80,7 +80,7 @@ export default function Home() {
             <Reveal delay={0.1}>
               <Link
                 to="/trading"
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-acc/25 bg-accdeep p-8 text-mint transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-10"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-acc/25 bg-accdeep p-6 text-mint transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-10"
               >
                 <div className="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full opacity-25" style={{ background: "radial-gradient(circle, var(--mint), transparent 62%)", borderColor: "transparent" }} aria-hidden />
                 <div className="relative">
@@ -138,7 +138,7 @@ export default function Home() {
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
             <Reveal className="relative lg:col-span-7">
               <Link to="/projects/cafshan" className="group block">
-                <div className="dotgrid pointer-events-none absolute -inset-6 opacity-40 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)]" aria-hidden />
+                <div className="dotgrid pointer-events-none absolute -inset-2 opacity-40 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)] sm:-inset-6" aria-hidden />
                 <div className="relative -rotate-[0.8deg] transition-transform duration-700 group-hover:rotate-0 group-hover:scale-[1.01]">
                   <BrowserFrame url="cafshan — saffron · barberry · jujube">
                     <StorefrontUI compact />
@@ -212,7 +212,7 @@ export default function Home() {
       {/* ===================== Section 05 — Trading teaser ===================== */}
       <section className="py-20 sm:py-28" aria-label={isFa ? "محصولات معاملاتی" : "Trading"}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-forest px-7 py-12 text-[#ECF3EC] sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-3xl bg-forest px-5 py-10 text-[#ECF3EC] sm:px-12 sm:py-16">
             <div className="pointer-events-none absolute -top-24 end-1/4 size-96 rounded-full opacity-20" style={{ background: "radial-gradient(circle, rgba(57,169,130,0.6), transparent 60%)" }} aria-hidden />
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
@@ -320,7 +320,7 @@ export default function Home() {
       {/* ===================== Section 07 — Contact CTA ===================== */}
       <section className="py-20 sm:py-28" aria-label={isFa ? "ارتباط" : "Contact"}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-acc/20 bg-card p-8 text-center sm:p-16">
+          <div className="relative overflow-hidden rounded-3xl border border-acc/20 bg-card p-6 text-center sm:p-16">
             <div className="pointer-events-none absolute -bottom-32 start-1/3 size-96 rounded-full opacity-[0.14]" style={{ background: "radial-gradient(circle, var(--fresh), transparent 62%)" }} aria-hidden />
             <Reveal>
               <h2 className="mx-auto max-w-2xl text-balance text-3xl font-black leading-[1.4] tracking-tight text-ink sm:text-4xl">

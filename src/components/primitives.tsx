@@ -64,7 +64,7 @@ export function SectionHead({
       <Reveal delay={0.08}>
         <h2
           className={cn(
-            "mt-5 text-balance text-4xl font-black leading-[1.35] tracking-tight sm:text-5xl",
+            "mt-5 text-balance text-3xl font-black leading-[1.4] tracking-tight sm:text-5xl sm:leading-[1.35]",
             invert ? "text-[#F2F7F2]" : "text-ink",
           )}
         >
@@ -73,7 +73,7 @@ export function SectionHead({
       </Reveal>
       {lede ? (
         <Reveal delay={0.16}>
-          <p className={cn("mt-5 max-w-xl text-[15px] sm:text-base", invert ? "text-mint/70" : "text-ink2")}>
+          <p className={cn("mt-4 max-w-xl text-[14px] sm:mt-5 sm:text-base", invert ? "text-mint/70" : "text-ink2")}>
             {lede}
           </p>
         </Reveal>

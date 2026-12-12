@@ -120,7 +120,7 @@ export default function Nav() {
       >
         <div
           className={cn(
-            "relative mx-auto flex max-w-[1380px] items-center justify-between gap-4 overflow-hidden rounded-[1.35rem] border px-3.5 transition-all duration-500 sm:px-5",
+            "relative mx-auto flex max-w-[1380px] items-center justify-between gap-2 overflow-hidden rounded-[1.35rem] border px-3 transition-all duration-500 sm:gap-4 sm:px-5",
             "border-white/55 bg-paper/72 shadow-[0_14px_50px_-24px_rgba(7,23,19,0.35),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-2xl backdrop-saturate-150",
             "dark:border-mint/15 dark:bg-[#071713]/72 dark:shadow-[0_18px_60px_-28px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(185,228,208,0.12)]",
             scrolled ? "py-2.5" : "py-3",

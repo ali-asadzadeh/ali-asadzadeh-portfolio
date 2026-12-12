@@ -68,11 +68,11 @@ export default function AboutPage() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <Reveal>
-              <figure className="group relative overflow-hidden rounded-[2rem] border border-line bg-card shadow-soft">
+              <figure className="group relative mx-auto max-w-[19rem] overflow-hidden rounded-[2rem] border border-line bg-card shadow-soft sm:max-w-sm lg:max-w-none">
                 <img
                   src="/images/portrait.png"
                   alt={isFa ? "تصویر شخصی علی اسدزاده" : "Portrait of Ali Asadzadeh"}
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] bg-paper"
+                  className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.015] bg-paper"
                   loading="lazy"
                 />
                 <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/15 bg-forest/75 px-4 py-3 text-[#F2F7F2] backdrop-blur-xl">

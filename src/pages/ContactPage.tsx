@@ -39,13 +39,13 @@ export default function ContactPage() {
               href="https://t.me/asadzadeh_ali"
               target="_blank"
               rel="noreferrer"
-              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-acc/40 hover:shadow-lift sm:p-10"
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-acc/40 hover:shadow-lift sm:p-10"
             >
               <div className="dotgrid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_50%_at_85%_15%,black,transparent)]" aria-hidden />
               <span className="relative flex size-12 items-center justify-center rounded-2xl bg-mintfill text-acc transition-transform duration-500 group-hover:rotate-6">
                 <CraftIcon name="frontend" size={23} />
               </span>
-              <h2 className="relative mt-8 text-2xl font-black tracking-tight text-ink">
+              <h2 className="relative mt-6 text-2xl font-black tracking-tight text-ink sm:mt-8">
                 {isFa ? "سفارش پروژه وب" : "Web project requests"}
               </h2>
               <p className="relative mt-3 text-[14px] leading-relaxed text-ink2">
@@ -71,13 +71,13 @@ export default function ContactPage() {
               href="https://t.me/asadzadeh_ali"
               target="_blank"
               rel="noreferrer"
-              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-acc/25 bg-accdeep p-8 text-mint transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-10"
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-acc/25 bg-accdeep p-6 text-mint transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-10"
             >
               <div className="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full opacity-25" style={{ background: "radial-gradient(circle, var(--mint), transparent 62%)" }} aria-hidden />
               <span className="relative flex size-12 items-center justify-center rounded-2xl bg-mint/15 text-mint transition-transform duration-500 group-hover:rotate-6">
                 <CraftIcon name="trading" size={23} />
               </span>
-              <h2 className="relative mt-8 text-2xl font-black tracking-tight text-[#F2F7F2]">
+              <h2 className="relative mt-6 text-2xl font-black tracking-tight text-[#F2F7F2] sm:mt-8">
                 {isFa ? "درخواست محصولات معاملاتی" : "Trading product inquiries"}
               </h2>
               <p className="relative mt-3 text-[14px] leading-relaxed text-mint/75">

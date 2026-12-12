@@ -102,6 +102,9 @@
 }
 
 @theme inline {
+  /* Extra-small phones (≤ 379px, e.g. 360×800 Android). Used by the bottom
+     tab bar and dense page chrome to drop one size step below `sm`. */
+  --breakpoint-xs: 23.75rem;
   --color-paper: var(--paper);
   --color-paper2: var(--paper-2);
   --color-card: var(--card);

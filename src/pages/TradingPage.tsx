@@ -26,7 +26,7 @@ export default function TradingPage() {
         }}
       />
       {/* hero */}
-      <div className="relative overflow-x-clip bg-forest pb-20 pt-32 text-[#ECF3EC] sm:pt-40">
+      <div className="relative overflow-x-clip bg-forest pb-16 pt-28 text-[#ECF3EC] sm:pb-20 sm:pt-40">
         <div className="pointer-events-none absolute -top-32 start-1/4 size-[480px] rounded-full opacity-20" style={{ background: "radial-gradient(circle, rgba(57,169,130,0.55), transparent 60%)" }} aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -84,8 +84,8 @@ export default function TradingPage() {
             const c = isFa ? p.fa : p.en;
             return (
               <Reveal key={p.slug} delay={i * 0.08}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:border-acc/35 hover:shadow-soft">
-                  <div className="flex items-center justify-between">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-500 hover:border-acc/35 hover:shadow-soft sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="flex items-center gap-2 rounded-full bg-mintfill px-3.5 py-1.5 text-[11px] font-bold text-acc">
                       <Hourglass size={12} />
                       {c.tagline}
@@ -105,23 +105,23 @@ export default function TradingPage() {
                     ))}
                   </ul>
                   <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line text-center">
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "بازارها" : "Markets"}</div>
-                      <div className="font-en mt-0.5 text-[11.5px] font-bold text-ink" dir="ltr">{p.markets.join(" · ")}</div>
+                      <div className="font-en mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]" dir="ltr">{p.markets.join(" · ")}</div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "تایم‌فریم‌ها" : "Timeframes"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">
                         {p.timeframes.length ? p.timeframes.join(" · ") : isFa ? "هنگام انتشار" : "At release"}
                       </div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "مجوز" : "License"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">{c.license}</div>
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">{c.license}</div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "قیمت" : "Price"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">
                         {p.priceIRT ? `${p.priceIRT.toLocaleString("fa-IR")} ${isFa ? "تومان" : "IRT"}` : isFa ? "هنگام انتشار" : "At release"}
                       </div>
                     </div>
@@ -145,7 +145,7 @@ export default function TradingPage() {
 
           {/* MetaTrader upcoming */}
           <Reveal delay={0.16}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-paper2 p-8">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-paper2 p-6 sm:p-8">
               <div className="dotgrid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_60%_at_70%_20%,black,transparent)]" aria-hidden />
               <div className="relative">
                 <span className="flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-[11px] font-bold text-mute">
@@ -174,7 +174,7 @@ export default function TradingPage() {
 
         {/* how ordering works */}
         <Reveal delay={0.1}>
-          <div className="mt-16 rounded-3xl border border-line bg-card p-8 sm:p-10">
+          <div className="mt-12 rounded-3xl border border-line bg-card p-6 sm:mt-16 sm:p-10">
             <h2 className="text-xl font-black tracking-tight text-ink">
               {isFa ? "فرآیند ثبت درخواست و خرید" : "How ordering works"}
             </h2>
@@ -200,7 +200,7 @@ export default function TradingPage() {
 
         {/* disclaimer */}
         <Reveal delay={0.12}>
-          <div className="mt-10 rounded-3xl border border-gold/30 bg-gold/[0.06] p-8 sm:p-10" role="note" aria-label={isFa ? "سلب مسئولیت" : "Disclaimer"}>
+          <div className="mt-8 rounded-3xl border border-gold/30 bg-gold/[0.06] p-6 sm:mt-10 sm:p-10" role="note" aria-label={isFa ? "سلب مسئولیت" : "Disclaimer"}>
             <div className="flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-xl bg-gold/15 text-gold">
                 <AlertTriangle size={18} />

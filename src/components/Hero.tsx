@@ -6,7 +6,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { ArrowDown, ArrowUpLeft, ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, FolderGit2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
@@ -321,26 +321,27 @@ export default function Hero() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.72 }}
-            className="relative mt-10 h-[380px] rounded-3xl border border-line bg-paper2/60 sm:h-[430px]"
+            className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-paper2/60 p-3 pb-4 sm:p-5"
           >
-            <div className="dotgrid absolute inset-0 rounded-3xl opacity-50 [mask-image:linear-gradient(to_top,black,transparent_75%)]" aria-hidden />
-            <span className="font-en absolute end-3.5 top-3 text-[8px] font-semibold uppercase tracking-[0.28em] text-mute" aria-hidden>
+            <div className="dotgrid pointer-events-none absolute inset-0 rounded-3xl opacity-50 [mask-image:linear-gradient(to_top,black,transparent_75%)]" aria-hidden />
+            <span className="font-en relative mb-3 block truncate text-[8px] font-semibold uppercase tracking-[0.24em] text-mute">
               {t.hero.stackLabel}
             </span>
-            <div className="absolute start-4 top-8 w-[74%] -rotate-2 sm:start-8">
+            {/* stacked composition — full storefront first, then the detail
+                cards tuck under its edge so nothing important is covered. */}
+            <div className="relative z-10 mx-auto w-[94%] -rotate-1 sm:w-[88%]">
               <BrowserFrame url="cafshan — storefront">
                 <StorefrontUI compact />
               </BrowserFrame>
             </div>
-            <div className="absolute bottom-16 end-3 w-[55%] rotate-2 sm:end-6">
-              <CodeCard label={t.hero.codeLabel} />
+            <div className="relative z-20 -mt-12 space-y-2.5 ps-3 sm:-mt-16 sm:space-y-3 sm:ps-6">
+              <div className="relative z-10 w-[76%] rotate-1 xs:w-[72%] sm:w-[62%]">
+                <CodeCard label={t.hero.codeLabel} />
+              </div>
+              <div className="relative z-20 -mt-5 ms-2 w-[64%] -rotate-2 xs:w-[60%] sm:-mt-7 sm:w-[52%]">
+                <PaletteCard />
+              </div>
             </div>
-            <div className="absolute -bottom-4 start-4 w-[42%] -rotate-3">
-              <PaletteCard />
-            </div>
-            <span className="absolute bottom-5 end-5 flex size-9 items-center justify-center rounded-full border border-line bg-card text-acc" aria-hidden>
-              <ArrowDown size={15} />
-            </span>
           </motion.div>
 
           <motion.div

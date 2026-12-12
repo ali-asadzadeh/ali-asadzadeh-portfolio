@@ -72,10 +72,12 @@ export function BrowserFrame({
       >
         <Dots />
         <div
-          className="font-en mx-auto flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1 text-[9px] font-medium tracking-wide"
+          className="font-en mx-auto flex min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-md px-3 py-1 text-[9px] font-medium tracking-wide"
           style={{ background: s.bg, color: s.mute, direction: "ltr" }}
+          title={url}
+          dir="ltr"
         >
-          {url}
+          <span className="truncate">{url}</span>
         </div>
         <span className="w-9" />
       </div>
@@ -175,7 +177,7 @@ export function StorefrontUI({ dark = false, compact = false }: { dark?: boolean
         </div>
       </div>
       {/* products */}
-      <div className={cn("grid grid-cols-3 gap-2.5 px-3", compact ? "py-3" : "py-3.5")}>
+      <div className={cn("grid grid-cols-3 gap-2 px-2.5 sm:gap-2.5 sm:px-3", compact ? "py-3" : "py-3.5")}>
         {m.products.map((p, i) => (
           <div
             key={p.name}

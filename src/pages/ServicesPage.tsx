@@ -44,9 +44,9 @@ export default function ServicesPage() {
                       <CraftIcon name={s.icon} size={22} />
                     </span>
                     <div>
-                      <div className="flex items-baseline gap-3">
+                      <div className="flex items-baseline gap-3" dir="ltr">
                         <span className="font-en text-[10px] font-bold tracking-[0.2em] text-mute">0{i + 1}</span>
-                        <span className="font-en text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc" dir="ltr">{c.en}</span>
+                        <span className="font-en text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc">{c.en}</span>
                       </div>
                       <h2 className="mt-2 text-xl font-black leading-[1.5] tracking-tight text-ink">{c.title}</h2>
                     </div>
