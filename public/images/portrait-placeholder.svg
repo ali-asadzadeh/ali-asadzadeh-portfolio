@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="50" x2="720" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C3528"/>
+      <stop offset="1" stop-color="#061712"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(410 315) rotate(90) scale(330)">
+      <stop stop-color="#39A982" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#39A982" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" stroke="#B9E4D0" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" rx="56" fill="url(#bg)"/>
+  <rect width="800" height="1000" rx="56" fill="url(#grid)"/>
+  <rect width="800" height="740" rx="56" fill="url(#halo)"/>
+  <path d="M167 779c39-155 131-232 239-232 112 0 200 77 228 232" stroke="#B9E4D0" stroke-opacity=".5" stroke-width="4"/>
+  <path d="M282 353c0-96 54-160 130-160 80 0 132 65 132 160 0 104-54 187-132 187-75 0-130-83-130-187Z" fill="#B9E4D0" fill-opacity=".08" stroke="#B9E4D0" stroke-opacity=".56" stroke-width="4"/>
+  <path d="M289 329c17-95 69-148 138-148 61 0 109 42 126 123-45-15-86-43-113-79-34 55-85 90-151 104Z" fill="#39A982" fill-opacity=".17" stroke="#39A982" stroke-opacity=".52" stroke-width="3"/>
+  <path d="M355 381h2m107 0h2M376 458c22 14 49 14 70 0" stroke="#B9E4D0" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <path d="M93 110h96m-96 24h55M615 112h91M651 136h55" stroke="#B9E4D0" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+  <g opacity=".5">
+    <path d="M90 850h620" stroke="#B9E4D0" stroke-opacity=".2"/>
+    <text x="90" y="900" fill="#B9E4D0" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="7">PORTRAIT / ALI ASADZADEH</text>
+    <text x="90" y="937" fill="#39A982" font-family="monospace" font-size="14">replace: /public/images/portrait-placeholder.svg</text>
+  </g>
+  <g transform="translate(620 792)">
+    <path d="M0 66 31 2l29 64M25 45h22" stroke="#B9E4D0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65 15v21m15-11v26" stroke="#39A982" stroke-width="3" stroke-linecap="round"/>
+    <rect x="61" y="21" width="8" height="9" rx="2" fill="#39A982"/>
+    <rect x="76" y="31" width="8" height="12" rx="2" fill="#B9E4D0"/>
+  </g>
+</svg>

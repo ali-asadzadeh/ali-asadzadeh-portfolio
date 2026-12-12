@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+await p.addInitScript(([t, l]) => { localStorage.setItem("aa-theme", t); localStorage.setItem("aa-lang", l); }, ["light", "fa"]);
+await p.goto("http://localhost:4173/contact", { waitUntil: "networkidle" });
+await p.waitForTimeout(900);
+await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+await p.waitForTimeout(800);
+await p.screenshot({ path: "qa/shots/verify-footer.png" });
+await b.close();
+console.log("shot ok");

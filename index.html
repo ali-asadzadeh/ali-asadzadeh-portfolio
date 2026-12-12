@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>علی اسدزاده — طراحی و توسعه تجربه‌های دیجیتال</title>
+    <meta
+      name="description"
+      content="علی اسدزاده؛ طراحی و توسعه رابط‌های کاربری، فروشگاه‌های اینترنتی، ابزارهای ترید و ربات‌های پیام‌رسان. Designing and engineering meaningful digital experiences."
+    />
+    <meta name="theme-color" content="#071713" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ali Asadzadeh — علی اسدزاده" />
+    <meta
+      property="og:description"
+      content="Designing and engineering meaningful digital experiences. طراحی و توسعه تجربه‌های دیجیتال با دقت و خلاقیت."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064B38'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='26' font-weight='900' fill='%23B9E4D0' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("aa-theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          if (theme === "dark") document.documentElement.classList.add("dark");
+          var lang = localStorage.getItem("aa-lang");
+          if (lang === "fa" || lang === "en") {
+            document.documentElement.lang = lang === "fa" ? "fa" : "en";
+            document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

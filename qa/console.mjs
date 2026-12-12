@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const ctx = await b.newContext();
+const p = await ctx.newPage();
+p.on("console", (m) => { if (m.type() === "error") console.log("CONSOLE_ERR:", m.text().slice(0, 400)); });
+p.on("pageerror", (e) => console.log("PAGE_ERR:", String(e).slice(0, 500)));
+await p.addInitScript(([t, l]) => { localStorage.setItem("aa-theme", t); localStorage.setItem("aa-lang", l); }, ["light", "en"]);
+await p.goto("http://localhost:4173/", { waitUntil: "networkidle" });
+await p.waitForTimeout(1500);
+console.log("title:", await p.title());
+console.log("bodyText len:", (await p.evaluate(() => document.body.innerText)).length);
+await b.close();
