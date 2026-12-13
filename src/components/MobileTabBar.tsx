@@ -54,13 +54,14 @@ export default function MobileTabBar() {
 
         <div className="relative flex items-stretch justify-between gap-0.5 xs:gap-1">
           {TABS.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className="flex flex-1 min-w-0">
+            <NavLink key={item.to} to={item.to} end={item.end} className="group/tab flex flex-1 min-w-0">
               {({ isActive }) => (
                 <span
                   className={cn(
-                    // `py-2.5` + a real line-height on the label gives Peyda's
-                    // descenders room; the old 9.5px leading cropped them.
-                    "relative flex w-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-0.5 py-2.5 transition-all duration-300 active:scale-95 xs:px-1",
+                    // The compact bar shows icons only; the label is an overlay
+                    // that appears on hover/focus, so the bar stays short while
+                    // the name is still one gesture away.
+                    "relative flex w-full min-w-0 flex-col items-center justify-center rounded-xl px-0.5 py-2.5 transition-all duration-300 active:scale-95 xs:px-1",
                     isActive ? "text-onacc" : "text-mute hover:text-ink2",
                   )}
                 >
@@ -80,7 +81,19 @@ export default function MobileTabBar() {
                       <CraftIcon name={item.icon} size={20} />
                     </span>
                   </span>
-                  <span className="relative max-w-full truncate pb-[2px] text-[9px] font-bold leading-[1.5] xs:text-[9.5px]">
+                  {/* Label tooltip: appears above the icon on hover/focus. It must
+                      live inside the bar (which is `overflow-hidden`), so it floats
+                      over the icon rather than dropping below the bar. */}
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute bottom-[calc(100%-2px)] start-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap",
+                      "rounded-md px-2 py-[3px] text-[9px] font-bold leading-[1.5]",
+                      "bg-accdeep text-mint shadow-[0_6px_18px_-8px_rgba(0,0,0,0.45)]",
+                      "opacity-0 transition-[opacity,transform] duration-200",
+                      "group-hover/tab:translate-y-0 group-hover/tab:opacity-100",
+                      "group-focus-visible/tab:translate-y-0 group-focus-visible/tab:opacity-100",
+                    )}
+                  >
                     {isFa ? item.fa : item.en}
                   </span>
                 </span>
