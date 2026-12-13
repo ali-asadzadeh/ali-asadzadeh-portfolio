@@ -5,6 +5,7 @@ import { BrandMark } from "./BrandMark";
 import { CraftIcon, type CraftIconName } from "./CraftIcon";
 import { NAV_ITEMS } from "./Nav";
 import { Reveal } from "./primitives";
+import Signature from "./Signature";
 
 /** A concise product footer: identity, useful routes, one real contact. */
 export default function Footer() {
@@ -92,22 +93,13 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center justify-between gap-5 sm:justify-end">
+            <div className="order-2 flex items-center justify-between gap-5 sm:order-1 sm:justify-end">
               <span className="text-[10px] text-mute">© {yearLocal} — {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}</span>
               <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
                 <ArrowUp size={13} />
               </a>
             </div>
-            <div className="group/signature flex w-fit items-center gap-1.5" dir="ltr" aria-label="Design and Development Team, Ali Asadzadeh">
-              <CraftIcon name="frontend" size={14} className="text-acc transition-transform duration-300 group-hover/signature:-rotate-6" />
-              <p className="font-en text-[10px] leading-none sm:text-[11px]">
-                <span className="font-medium tracking-[0.01em] text-mute">Design &amp; Development Team . </span>
-                <span className="relative inline-block font-[800] tracking-tight text-ink">
-                  Ali Asadzadeh
-                  <span className="absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-[#D0A75C]/90" aria-hidden />
-                </span>
-              </p>
-            </div>
+            <Signature align="center" className="order-1 w-full sm:order-2 sm:w-auto" />
           </div>
         </div>
       </div>
