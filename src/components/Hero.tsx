@@ -4,70 +4,38 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
 import { cn } from "@/utils/cn";
-import { CellLabel } from "./bento";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * What the build log streams. Each row is a real part of the practice rather
- * than decoration, and the mix spans interface, data, locale and tooling so the
- * block reads as a survey of the work in one glance.
+ * The session printed by the screen: real commands a developer would type
+ * against a real stack, then a summary. Commands are `ltr` and monospaced;
+ * their output lines carry the meaning.
  */
-const BUILD_LOG: Array<{
-  mark: string;
-  tone: string;
-  file: string;
-  fa: string;
-  en: string;
-  ms?: string;
-}> = [
+const SESSION: Array<{ cmd: string; out: string; fa: string; en: string }> = [
   {
-    mark: "+",
-    tone: "text-fresh",
-    file: "src/components/ProductCard.tsx",
-    fa: "رابط",
-    en: "UI",
-    ms: "12ms",
+    cmd: "stack --show",
+    out: "React · TypeScript · Laravel · MySQL",
+    fa: "پشته",
+    en: "Stack",
   },
   {
-    mark: "+",
-    tone: "text-fresh",
-    file: "src/lib/rtlDirection.ts",
-    fa: "راست‌چین",
-    en: "RTL",
-    ms: "3ms",
+    cmd: "locales --list",
+    out: "fa · en  (RTL/LTR native)",
+    fa: "زبان‌ها",
+    en: "Locales",
   },
   {
-    mark: "+",
-    tone: "text-fresh",
-    file: "app/Http/Controllers/CheckoutController.php",
-    fa: "بک‌اند",
-    en: "API",
-    ms: "8ms",
+    cmd: "deploy --target production",
+    out: "build OK · 214 KB · 1.2s",
+    fa: "انتشار",
+    en: "Deploy",
   },
   {
-    mark: "→",
-    tone: "text-[#E2B369]",
-    file: "db/migrations/2026_01_cafshan_orders.sql",
-    fa: "پایگاه‌داده",
-    en: "DB",
-    ms: "21ms",
-  },
-  {
-    mark: "+",
-    tone: "text-fresh",
-    file: "src/styles/tokens.css",
-    fa: "سیستم طراحی",
-    en: "Design",
-    ms: "4ms",
-  },
-  {
-    mark: "→",
-    tone: "text-[#E2B369]",
-    file: "sitemap.xml · structured data",
-    fa: "سئو",
-    en: "SEO",
-    ms: "9ms",
+    cmd: "trade --backtest pine",
+    out: "1,240 runs · documented",
+    fa: "معاملات",
+    en: "Trading",
   },
 ];
 
@@ -168,6 +136,161 @@ function LoopingTitle({
         );
       })}
     </>
+  );
+}
+
+/* ------------------------------ live session ------------------------------- */
+
+/**
+ * A terminal that runs itself.
+ *
+ * Every line is typed a character at a time, the output lands underneath with a
+ * check, and once the last command finishes the screen holds for a beat and
+ * starts again. `prefers-reduced-motion` gets the finished state immediately —
+ * no typing, no console, just the result.
+ */
+function LiveSession({ isFa, reduce }: { isFa: boolean; reduce: boolean }) {
+  const [step, setStep] = useState(reduce ? SESSION.length : 0);
+  const [typed, setTyped] = useState(reduce ? 0 : 0);
+  const [held, setHeld] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    let cancelled = false;
+    const wait = (ms: number) =>
+      new Promise<void>((r) => window.setTimeout(r, ms));
+
+    const run = async () => {
+      while (!cancelled) {
+        setStep(0);
+        setHeld(0);
+        await wait(700);
+        for (let i = 0; i < SESSION.length && !cancelled; i++) {
+          setStep(i);
+          const cmd = SESSION[i].cmd;
+          for (let n = 1; n <= Array.from(cmd).length && !cancelled; n++) {
+            setTyped(n);
+            await wait(26);
+          }
+          setHeld(i + 1);
+          await wait(620);
+        }
+        await wait(2600);
+      }
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, [reduce]);
+
+  const active = Math.min(step, SESSION.length - 1);
+  const current = SESSION[active];
+  const shown = Array.from(current.cmd)
+    .slice(0, reduce ? current.cmd.length : typed)
+    .join("");
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <div className="bento-card bento-rim bento-forest overflow-hidden text-start shadow-[0_40px_90px_-50px_rgba(0,0,0,0.75)]">
+        {/* window chrome */}
+        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="size-2 rounded-full bg-[#e5766c]/75" />
+            <span className="size-2 rounded-full bg-[#e2b369]/75" />
+            <span className="size-2 rounded-full bg-fresh/75" />
+          </span>
+          <span className="font-en ms-2 text-[10px] font-medium tracking-[0.05em] text-mint/55">
+            ali@asadzadeh — zsh
+          </span>
+          <span className="ms-auto flex items-center gap-1.5">
+            <span
+              className="live-dot size-1.5 rounded-full bg-fresh"
+              aria-hidden
+            />
+            <span className="font-en text-[8px] font-semibold uppercase tracking-[0.22em] text-mint/45">
+              live
+            </span>
+          </span>
+        </div>
+
+        {/* the running script */}
+        <div
+          className="min-h-[11.5rem] px-4 py-4 font-mono sm:px-5 sm:py-5"
+          dir="ltr"
+        >
+          <ol className="space-y-1.5">
+            {SESSION.slice(
+              0,
+              reduce ? SESSION.length : Math.min(held + 1, SESSION.length),
+            ).map((row, i) => {
+              const isCurrent = !reduce && i === active && i >= held;
+              const text = isCurrent ? shown : row.cmd;
+              return (
+                <li key={row.cmd} className="leading-relaxed">
+                  <div className="flex items-baseline gap-2">
+                    <span aria-hidden className="mt-[0.15em] inline-block size-0 shrink-0 self-start border-y-[4px] border-s-[6px] border-y-transparent border-s-fresh" />
+                    <span className="text-[11.5px] text-[#EAF3EC] sm:text-[12.5px]">
+                      {text}
+                    </span>
+                    {isCurrent && (
+                      <motion.span
+                        className="inline-block h-[0.9em] w-[0.42em] shrink-0 self-center bg-fresh"
+                        animate={{ opacity: [1, 1, 0, 0] }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                      />
+                    )}
+                  </div>
+                  {(!isCurrent || held > i) && (
+                    <div className="ms-4 flex items-baseline gap-2 text-[10.5px] text-mint/65 sm:text-[11.5px]">
+                      <span className="text-fresh/70">✓</span>
+                      <span>{row.out}</span>
+                      <span className="ms-auto text-[9.5px] text-mint/45">
+                        {isFa ? row.fa : row.en}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* the honest summary bar */}
+        <div className="grid grid-cols-2 gap-px border-t border-white/10 bg-white/[0.06] sm:grid-cols-4">
+          {[
+            { k: isFa ? "حوزه" : "Disciplines", v: isFa ? "۶" : "6" },
+            { k: isFa ? "مسیر محصول" : "Product paths", v: isFa ? "۲" : "2" },
+            { k: isFa ? "جهت" : "Direction", v: "RTL" },
+            { k: isFa ? "از" : "Since", v: isFa ? "۲۰۱۶" : "2016" },
+          ].map((item) => (
+            <div
+              key={item.k}
+              className="bg-[#07231a] px-3 py-2.5 text-center sm:px-4 sm:py-3"
+            >
+              <div className="font-en tabular text-[13px] font-extrabold leading-none text-mint sm:text-[15px]">
+                {item.v}
+              </div>
+              <div className="mt-1 text-[9px] text-mint/40">{item.k}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-3">
+        <span className="h-px flex-1 bg-line" aria-hidden />
+        <span className="text-[10px] text-mute">
+          {isFa
+            ? "همان چیزی که می‌بینی، همان چیزی است که ساخته می‌شود"
+            : "what you see is what gets built"}
+        </span>
+        <span className="h-px flex-1 bg-line" aria-hidden />
+      </div>
+    </div>
   );
 }
 
@@ -304,23 +427,37 @@ export default function Hero() {
           transition={{ ...ease, delay: reduce ? 0 : 0.7 }}
           className="mt-9 flex w-full max-w-2xl items-center gap-4 sm:gap-6"
         >
-          <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-acc/45 sm:block" aria-hidden />
+          <span
+            className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-acc/45 sm:block"
+            aria-hidden
+          />
           <p className="text-[15.5px] leading-[1.75] text-balance text-ink2 sm:text-[17px] sm:leading-[1.7]">
             {isFa ? (
               <>
                 از <b className="font-black text-ink">طراحی رابط</b> تا{" "}
-                <b className="font-black text-ink">توسعه زیرساخت</b> — ایده‌ها را به محصولاتی{" "}
-                <b className="font-black text-acc">کاربردی، زیبا و قابل توسعه</b> تبدیل می‌کنم.
+                <b className="font-black text-ink">توسعه زیرساخت</b> — ایده‌ها
+                را به محصولاتی{" "}
+                <b className="font-black text-acc">
+                  کاربردی، زیبا و قابل توسعه
+                </b>{" "}
+                تبدیل می‌کنم.
               </>
             ) : (
               <>
                 From <b className="font-black text-ink">interface design</b> to{" "}
-                <b className="font-black text-ink">web infrastructure</b> — ideas become products
-                that are <b className="font-black text-acc">useful, beautiful and built to last</b>.
+                <b className="font-black text-ink">web infrastructure</b> —
+                ideas become products that are{" "}
+                <b className="font-black text-acc">
+                  useful, beautiful and built to last
+                </b>
+                .
               </>
             )}
           </p>
-          <span className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-acc/45 sm:block" aria-hidden />
+          <span
+            className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-acc/45 sm:block"
+            aria-hidden
+          />
         </motion.div>
 
         <motion.div
@@ -348,140 +485,26 @@ export default function Hero() {
             className="group inline-flex h-[3.15rem] items-center gap-2.5 rounded-full border border-line bg-card/60 ps-5 pe-4 text-[13px] font-bold text-ink transition-colors duration-300 hover:border-acc hover:text-acc"
           >
             <span>{t.hero.ctaStart}</span>
-            <Arrow size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+            <Arrow
+              size={14}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5"
+            />
           </Link>
         </motion.div>
-
       </div>
 
       <div className="relative mx-auto max-w-[1380px] px-5 pb-14 sm:px-8 sm:pb-16">
-        {/* ---------------- the live build log ----------------
-            Replaces the old bento collage. Where that repeated a storefront
-            card the page already shows twice below, this continues the
-            terminal metaphor the headline opens with: a console that streams
-            what the practice actually consists of. */}
+        {/* ---------------- the live session ----------------
+            Not a screenshot of a terminal: a script that actually runs. Each
+            command types itself, its output lands beneath, and the whole thing
+            loops — so the hero is doing something the moment someone arrives. */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...ease, delay: reduce ? 0 : 0.8 }}
           className="mt-12 sm:mt-14"
         >
-          <div className="bento-card bento-rim bento-forest overflow-hidden">
-            {/* console chrome */}
-            <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 sm:px-5">
-              <span className="flex gap-1.5" aria-hidden>
-                <span className="size-2 rounded-full bg-[#e5766c]/70" />
-                <span className="size-2 rounded-full bg-[#e2b369]/70" />
-                <span className="size-2 rounded-full bg-fresh/70" />
-              </span>
-              <span className="font-en ms-2 text-[10px] font-medium tracking-[0.06em] text-mint/60">
-                ali@asadzadeh — {isFa ? "گزارش ساخت" : "build log"}
-              </span>
-              <span className="ms-auto flex items-center gap-1.5">
-                <span
-                  className="live-dot size-1.5 rounded-full bg-fresh"
-                  aria-hidden
-                />
-                <span className="font-en text-[8.5px] font-semibold uppercase tracking-[0.2em] text-mint/50">
-                  live
-                </span>
-              </span>
-            </div>
-
-            <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem]">
-              {/* the log */}
-              <ol className="min-w-0 divide-y divide-white/[0.06]" dir="ltr">
-                {BUILD_LOG.map((row, i) => (
-                  <motion.li
-                    key={row.file}
-                    initial={reduce ? false : { opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{
-                      delay: reduce ? 0 : 0.05 * i,
-                      duration: 0.45,
-                      ease: EASE,
-                    }}
-                    className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03] sm:px-5"
-                  >
-                    <span className="font-en tabular shrink-0 text-[9px] text-mint/30">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={cn(
-                        "shrink-0 font-en text-[11px] font-bold",
-                        row.tone,
-                      )}
-                      aria-hidden
-                    >
-                      {row.mark}
-                    </span>
-                    <span className="font-en min-w-0 flex-1 truncate text-[11.5px] tracking-tight text-[#EAF3EC] transition-colors group-hover:text-mint">
-                      {row.file}
-                    </span>
-                    {row.ms && (
-                      <span className="font-en tabular shrink-0 text-[9.5px] text-mint/25">
-                        {row.ms}
-                      </span>
-                    )}
-                    <span className="shrink-0 text-end text-[9.5px] text-mint/40 sm:w-16">
-                      {isFa ? row.fa : row.en}
-                    </span>
-                  </motion.li>
-                ))}
-              </ol>
-
-              {/* the summary panel */}
-              <div className="flex flex-col justify-between gap-5 border-t border-white/10 p-4 sm:p-5 lg:border-s lg:border-t-0">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <CellLabel tone="mint">{isFa ? "جمع‌بندی" : "Summary"}</CellLabel>
-                    <span className="h-px flex-1 bg-white/10" aria-hidden />
-                  </div>
-                  <p className="mt-3 text-[12px] leading-[1.8] text-mint/60">
-                    {isFa
-                      ? "از رابط تا زیرساخت؛ یک محصول کامل، با یک استاندارد."
-                      : "Interface through to infrastructure — one product, one standard."}
-                  </p>
-                </div>
-
-                <dl className="my-1 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/[0.07]">
-                  {[
-                    {
-                      k: isFa ? "حوزه تخصص" : "Disciplines",
-                      v: isFa ? "۶" : "6",
-                    },
-                    {
-                      k: isFa ? "مسیر محصول" : "Product paths",
-                      v: isFa ? "۲" : "2",
-                    },
-                    { k: isFa ? "جهت‌گیری" : "Direction", v: "RTL" },
-                    { k: isFa ? "از" : "Since", v: isFa ? "۲۰۱۶" : "2016" },
-                  ].map((stat) => (
-                    <div key={stat.k} className="bg-[#08241b] px-3 py-2.5">
-                      <dt className="text-[9.5px] leading-tight text-mint/40">
-                        {stat.k}
-                      </dt>
-                      <dd className="font-en tabular mt-1 text-[15px] font-extrabold leading-none text-mint">
-                        {stat.v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <Link
-                  to="/projects"
-                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-mint px-4 py-2.5 text-[11.5px] font-black text-forest transition-transform duration-300 hover:scale-[1.02]"
-                >
-                  {isFa ? "دیدن کارها" : "See the work"}
-                  <Arrow
-                    size={13}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5"
-                  />
-                </Link>
-              </div>
-            </div>
-          </div>
+          <LiveSession isFa={isFa} reduce={!!reduce} />
         </motion.div>
       </div>
     </section>
