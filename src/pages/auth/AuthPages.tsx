@@ -7,57 +7,6 @@ import { LangToggle, ThemeToggle } from "@/components/Nav";
 import { DashAuthProvider, useDashAuth } from "@/dash/auth";
 import { cn } from "@/utils/cn";
 
-/* ------------------------------- visual side ------------------------------- */
-
-function VisualPanel({ quote, quoteEn }: { quote: string; quoteEn: string }) {
-  const { isFa } = useApp();
-  return (
-    <div className="relative hidden overflow-hidden bg-forest lg:flex lg:flex-col lg:justify-between lg:p-12" aria-hidden>
-      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: "radial-gradient(rgba(185,228,208,0.10) 1px, transparent 1.3px)", backgroundSize: "26px 26px" }} />
-      <div className="pointer-events-none absolute -start-32 top-1/4 size-[420px] rounded-full opacity-25" style={{ background: "radial-gradient(circle, rgba(57,169,130,0.6), transparent 62%)" }} />
-      <div className="pointer-events-none absolute -bottom-40 -end-24 size-[420px] rounded-full opacity-20" style={{ background: "radial-gradient(circle, rgba(185,228,208,0.5), transparent 65%)" }} />
-
-      <div className="relative flex items-center gap-2.5">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-mint font-en text-[14px] font-black text-forest">AA</span>
-        <span className="font-en text-[9px] font-semibold uppercase tracking-[0.34em] text-mint/60">Ali Asadzadeh</span>
-      </div>
-
-      {/* oversized editorial type */}
-      <div className="relative">
-        <p className="font-en text-[10px] font-semibold uppercase tracking-[0.4em] text-fresh">Members area</p>
-        <p className="mt-5 max-w-md text-balance text-4xl font-black leading-[1.5] tracking-tight text-[#F2F7F2] xl:text-5xl xl:leading-[1.5]">
-          {isFa ? quote : quoteEn}
-        </p>
-        {/* code/candle micro-graphics */}
-        <div className="mt-10 flex items-end gap-8">
-          <svg viewBox="0 0 200 64" className="w-44 opacity-90">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-              const up = [1, 1, 0, 1, 0, 1, 1, 1][i];
-              const x = 12 + i * 24;
-              const b = 52 - i * 5;
-              return (
-                <g key={i}>
-                  <line x1={x} x2={x} y1={b - 12} y2={b + 10} stroke={up ? "#4CC79E" : "#E5766C"} strokeWidth="1.4" />
-                  <rect x={x - 5} y={b - 7} width="10" height="14" rx="1.6" fill={up ? "#4CC79E" : "#E5766C"} />
-                </g>
-              );
-            })}
-          </svg>
-          <div className="font-en hidden space-y-1.5 text-[10px] leading-relaxed text-mint/70 xl:block" dir="ltr">
-            <p>const session = await auth.verify(credentials)</p>
-            <p>// authorized server-side, always</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative flex items-center justify-between border-t border-mint/20 pt-6 text-[10px] text-mint/70">
-        <span className="font-en uppercase tracking-[0.24em]" dir="ltr">Encrypted · Server-verified</span>
-        <span className="flex items-center gap-1.5"><ShieldCheck size={12} className="text-fresh" />{isFa ? "اتصال امن" : "Secure channel"}</span>
-      </div>
-    </div>
-  );
-}
-
 /* -------------------------------- form bits -------------------------------- */
 
 function FieldError({ msg }: { msg?: string | null }) {
@@ -113,32 +62,63 @@ function AuthFrame({
   const { isFa } = useApp();
   const Arrow = isFa ? ArrowUpLeft : ArrowUpRight;
   return (
-    <div className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
-      <VisualPanel quote={quote} quoteEn={quoteEn} />
-      <div className="relative flex flex-col px-6 py-8 sm:px-12">
-        {/* top bar */}
-        <div className="flex items-center justify-between">
-          <Link to="/" className="group flex items-center gap-2 text-[12px] font-bold text-mute transition-colors hover:text-acc">
-            <Arrow size={14} className="rtl:rotate-180" />
-            {isFa ? "بازگشت به سایت" : "Back to site"}
-          </Link>
-          <div className="flex items-center gap-2">
-            <LangToggle className="!h-8" />
-            <ThemeToggle className="!size-8" />
+    <div className="relative flex min-h-svh items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+      {/* Room, not a full-bleed panel: the page keeps its paper atmosphere and
+          the auth card floats in the middle of it. */}
+      <div className="dotgrid pointer-events-none absolute inset-0 opacity-[0.45] [mask-image:radial-gradient(58%_52%_at_50%_38%,black,transparent)]" aria-hidden />
+      <div
+        className="pointer-events-none absolute -top-40 start-1/2 size-[34rem] -translate-x-1/2 rounded-full opacity-[0.16]"
+        style={{ background: "radial-gradient(circle, rgba(57,169,130,0.55), transparent 62%)" }}
+        aria-hidden
+      />
+
+      {/* the floating chrome */}
+      <div className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-[1100px] items-center justify-between px-4 py-4 sm:px-6">
+        <Link to="/" className="group flex items-center gap-2 text-[12px] font-bold text-mute transition-colors hover:text-acc">
+          <Arrow size={14} className="rtl:rotate-180" />
+          {isFa ? "بازگشت به سایت" : "Back to site"}
+        </Link>
+        <div className="flex items-center gap-2">
+          <LangToggle className="!h-8" />
+          <ThemeToggle className="!size-8" />
+        </div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-[26.5rem]"
+      >
+        <div className="overflow-hidden rounded-[1.75rem] border border-line/80 bg-card shadow-[0_2px_2px_rgba(10,31,25,0.03),0_28px_70px_-38px_rgba(7,23,19,0.35)] dark:border-mint/12 dark:bg-[#0c2119] dark:shadow-[0_28px_80px_-40px_rgba(0,0,0,0.8)]">
+          {/* an emerald seam across the top edge — one accent, not a gradient wash */}
+          <div className="h-[3px] w-full bg-[linear-gradient(90deg,var(--accdeep),var(--fresh)_55%,var(--mint))]" aria-hidden />
+
+          <div className="px-6 pb-6 pt-6 sm:px-8 sm:pb-7 sm:pt-7">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accdeep font-en text-[12px] font-black text-mint shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:bg-mint dark:text-forest">AA</span>
+              <span className="h-px flex-1 bg-line" aria-hidden />
+              <span className="font-en shrink-0 text-[8px] font-semibold uppercase tracking-[0.3em] text-mute">
+                {isFa ? "ناحیه اعضا" : "Members area"}
+              </span>
+            </div>
+
+            <h1 className="mt-5 text-[26px] font-black leading-[1.3] tracking-tight text-ink sm:text-[28px]">{title}</h1>
+            <p className="mt-2.5 text-[12.5px] leading-relaxed text-mute">{sub}</p>
+
+            <div className="mt-6">{children}</div>
+
+            {switchLink && (
+              <div className="mt-6 border-t border-line/70 pt-4 text-center text-[12px] text-mute">{switchLink}</div>
+            )}
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="flex size-11 items-center justify-center rounded-xl bg-accdeep font-en text-[13px] font-black text-mint lg:hidden">AA</span>
-            <h1 className="mt-6 text-3xl font-black tracking-tight text-ink sm:text-4xl">{title}</h1>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-mute">{sub}</p>
-            <div className="mt-8">{children}</div>
-          </motion.div>
-        </div>
-
-        {switchLink && <div className="pb-2 text-center text-[12.5px] text-mute">{switchLink}</div>}
-      </div>
+        {/* a whisper of the editorial quote, under the card */}
+        <p className="mt-4 hidden text-center text-[10.5px] leading-relaxed text-mute/70 sm:block">
+          {isFa ? quote : quoteEn}
+        </p>
+      </motion.div>
     </div>
   );
 }

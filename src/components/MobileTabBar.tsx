@@ -44,7 +44,7 @@ export default function MobileTabBar() {
     >
       <div
         className={cn(
-          "glass glass-tint relative mx-auto max-w-md overflow-hidden rounded-[1.45rem] px-2 py-1.5",
+          "glass glass-tint relative mx-auto max-w-md overflow-hidden rounded-[1.45rem] px-2 py-2",
         )}
       >
         <div
@@ -58,7 +58,9 @@ export default function MobileTabBar() {
               {({ isActive }) => (
                 <span
                   className={cn(
-                    "relative flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-2 transition-all duration-300 active:scale-95 xs:px-1",
+                    // `py-2.5` + a real line-height on the label gives Peyda's
+                    // descenders room; the old 9.5px leading cropped them.
+                    "relative flex w-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-0.5 py-2.5 transition-all duration-300 active:scale-95 xs:px-1",
                     isActive ? "text-onacc" : "text-mute hover:text-ink2",
                   )}
                 >
@@ -78,7 +80,7 @@ export default function MobileTabBar() {
                       <CraftIcon name={item.icon} size={20} />
                     </span>
                   </span>
-                  <span className="relative max-w-full truncate text-[9.5px] font-bold leading-none xs:text-[10px]">
+                  <span className="relative max-w-full truncate pb-[2px] text-[9px] font-bold leading-[1.5] xs:text-[9.5px]">
                     {isFa ? item.fa : item.en}
                   </span>
                 </span>

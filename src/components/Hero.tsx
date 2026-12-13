@@ -173,25 +173,45 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* editor's note — the one glass card in the masthead */}
+          {/* Editor's note.
+              This deliberately does *not* look like the bento cards that follow:
+              it is a margin note, so it loses the card surface and the rounded
+              chrome, keeps a single emerald rule on the reading edge, and lets
+              the pull quote carry the weight. That contrast is what stops the
+              hero from reading as one long stack of identical boxes. */}
           <motion.aside
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...ease, delay: reduce ? 0 : 0.5 }}
-            className="glass glass-tint relative rounded-[1.6rem] p-5 sm:p-6 lg:mt-14"
+            className="relative border-s-2 border-acc/45 ps-5 sm:ps-6 lg:mt-16"
           >
-            <CellLabel tone="acc">Editor’s note</CellLabel>
-            <p className="mt-3 text-[13.5px] leading-[1.85] text-ink2">
-              {isFa
-                ? "هر پروژه با یک پرسش شروع می‌شود: این محصول واقعاً چه کاری برای کاربر انجام می‌دهد؟ باقی تصمیم‌ها از همان‌جا می‌آیند."
-                : "Every project starts with one question: what does this actually do for the person using it? The rest of the decisions follow from there."}
+            <div className="flex items-center gap-2.5">
+              <span className="font-en text-[8.5px] font-bold uppercase tracking-[0.34em] text-acc">Editor’s note</span>
+              <span className="h-px flex-1 bg-line/80" aria-hidden />
+            </div>
+
+            <p className="mt-4 text-[15px] leading-[1.85] text-ink sm:text-[16px]">
+              {isFa ? (
+                <>
+                  هر پروژه با یک پرسش شروع می‌شود:{" "}
+                  <span className="font-black text-acc">این محصول واقعاً چه کاری برای کاربر انجام می‌دهد؟</span>{" "}
+                  باقی تصمیم‌ها از همان‌جا می‌آیند.
+                </>
+              ) : (
+                <>
+                  Every project starts with one question:{" "}
+                  <span className="font-black text-acc">what does this actually do for the person using it?</span>{" "}
+                  Everything else follows.
+                </>
+              )}
             </p>
-            <div className="mt-4 flex items-center gap-2.5 border-t border-line/70 pt-4">
-              <span className="flex size-7 items-center justify-center rounded-full bg-acc/10 text-acc">
-                <CraftIcon name="frontend" size={13} />
+
+            <div className="mt-5 flex items-center gap-2.5">
+              <span className="flex size-6 items-center justify-center rounded-full bg-accdeep text-mint">
+                <CraftIcon name="frontend" size={12} />
               </span>
-              <span className="text-[11px] font-bold text-ink">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</span>
-              <span className="font-en ms-auto text-[9px] uppercase tracking-[0.2em] text-mute">Since 2016</span>
+              <span className="text-[11px] font-bold text-ink2">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</span>
+              <span className="font-en ms-auto text-[8.5px] uppercase tracking-[0.22em] text-mute">Since 2016</span>
             </div>
           </motion.aside>
         </div>

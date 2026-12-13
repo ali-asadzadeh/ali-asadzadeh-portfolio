@@ -263,12 +263,28 @@ html[dir="ltr"] li {
   letter-spacing: -0.015em;
 }
 
-/* Italic editorial accents lean into Fraunces' wonk axis. */
+/* Italic editorial accents.
+   Fraunces' italic is a *Latin* design: it has no Persian glyphs, so a Persian
+   word set in it falls back to a synthetic oblique — a mechanical slant that
+   loses the letterforms. Persian headlines therefore use the same weight and
+   family as their neighbours and get an emerald underline sweep instead, which
+   marks the word without distorting it. */
 .font-display-italic {
   font-family: var(--font-display);
   font-optical-sizing: auto;
   font-style: italic;
   font-variation-settings: "SOFT" 40, "WONK" 1;
+}
+
+html[dir="rtl"] .font-display-italic {
+  font-family: inherit;
+  font-style: normal;
+  font-variation-settings: normal;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--fresh) 55%, transparent);
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: none;
 }
 
 /* ---------------------------------- Glass ---------------------------------- */
@@ -441,18 +457,54 @@ a:hover > .link-line::after {
   }
 }
 
+/* The strip is exactly two equal copies, so -50% lands copy B where copy A
+   began — a seamless reset. */
+/* ------------------------------ Mobile menu -------------------------------- */
+/* A deeper, less uniform forest than the page background, so opening the menu
+   reads as stepping into a different room. Two soft blooms keep the large dark
+   area from looking flat and give the gradient a direction. */
+.menu-forest {
+  background:
+    radial-gradient(38rem 26rem at 88% -6%, rgba(57, 169, 130, 0.22), transparent 62%),
+    radial-gradient(30rem 24rem at 6% 104%, rgba(216, 176, 106, 0.09), transparent 60%),
+    linear-gradient(162deg, #05150f 0%, #072019 46%, #08281e 78%, #051611 100%);
+}
+
+/* The menu's own scrollbar — emerald on glass, not the browser default. */
+.menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 228, 208, 0.28) transparent;
+  overscroll-behavior: contain;
+}
+.menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(185, 228, 208, 0.26);
+  border-radius: 99px;
+  border: 0;
+}
+.menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 228, 208, 0.45);
+}
+
 @keyframes expertise-marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .expertise-marquee {
-  animation: expertise-marquee 32s linear infinite;
+  animation: expertise-marquee 42s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

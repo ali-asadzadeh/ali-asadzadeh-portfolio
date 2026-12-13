@@ -121,7 +121,7 @@ export default function MobileMenu({
             clipPath: isFa ? "circle(0% at 8% 5%)" : "circle(0% at 92% 5%)",
           }}
           transition={{ duration: reduce ? 0 : 0.58, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-[linear-gradient(158deg,#04120e_0%,#071f18_54%,#0b3024_100%)]"
+          className="menu-forest fixed inset-0 z-[80] flex flex-col overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label={isFa ? "منوی اصلی" : "Main menu"}
@@ -204,7 +204,7 @@ export default function MobileMenu({
 
           {/* ── the index ────────────────────────────────────────────────── */}
           <nav
-            className="relative flex-1 overflow-y-auto px-5 pt-2 pb-4 sm:px-8"
+            className="menu-scroll relative flex-1 overflow-y-auto px-5 pt-2 pb-4 sm:px-8"
             aria-label={isFa ? "منوی موبایل" : "Mobile navigation"}
           >
             <ul>
