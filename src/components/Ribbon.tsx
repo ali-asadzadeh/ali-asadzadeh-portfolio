@@ -16,9 +16,12 @@ const META: Array<{ icon: CraftIconName; to: string }> = [
  *
  * The strip holds exactly two identical copies of the list and travels a full
  * `-50%`. That is the only ratio that loops seamlessly: at the end of the cycle
- * copy B sits precisely where copy A started, so the reset is invisible. The
- * previous version carried four copies but still moved 50%, which sat halfway
- * through the second copy and snapped the eyes back mid-word every cycle.
+ * copy B sits precisely where copy A started, so the reset is invisible.
+ *
+ * The band is a closed loop, not a window with soft edges: it is inset from the
+ * sides with rounded ends, so the moving type simply continues around an
+ * endless belt. The previous version faded the type out at both edges, which
+ * left the first and last words permanently blurred.
  *
  * Type is set one step down from the headline scale so the strip reads as a
  * supporting band rather than a second hero.
@@ -54,21 +57,32 @@ export default function Ribbon() {
 
   return (
     <section
-      className="group/marquee relative flex overflow-hidden border-y border-line bg-card/40 py-4 sm:py-5"
+      className="group/marquee relative px-4 py-0 sm:px-6"
       aria-label={isFa ? "حوزه‌های تخصص" : "Areas of expertise"}
     >
-      {/* The fades are painted *over* the strip in the page colour, so the ends
-          dissolve into the background instead of showing a hard cut. */}
-      <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-20 bg-[linear-gradient(90deg,var(--paper)_0%,var(--paper)_18%,color-mix(in_srgb,var(--paper)_72%,transparent)_55%,transparent_100%)] sm:w-36" />
-      <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-20 bg-[linear-gradient(270deg,var(--paper)_0%,var(--paper)_18%,color-mix(in_srgb,var(--paper)_72%,transparent)_55%,transparent_100%)] sm:w-36" />
-      <div
-        className="expertise-marquee flex w-max items-center group-hover/marquee:[animation-play-state:paused]"
-        dir="ltr"
-      >
-        {/* Two identical halves: the track travels exactly -50%, so the second
-            half lands where the first began and the loop has no visible seam. */}
-        {group(0)}
-        {group(1)}
+      <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-full border border-line bg-card/45 py-3.5 shadow-[inset_0_1px_0_var(--glass-edge)] sm:py-4">
+        {/* No overlays at all: the pill's own `overflow-hidden` and its rounded
+            ends do the cropping, so the type stays at full opacity right up to
+            the curve. Any gradient laid over the ends would re-blur the first
+            and last words, which is exactly what we are avoiding. */}
+        <span
+          className="pointer-events-none absolute inset-y-0 start-0 w-px bg-acc/25"
+          aria-hidden
+        />
+        <span
+          className="pointer-events-none absolute inset-y-0 end-0 w-px bg-acc/25"
+          aria-hidden
+        />
+
+        <div
+          className="expertise-marquee flex w-max items-center group-hover/marquee:[animation-play-state:paused]"
+          dir="ltr"
+        >
+          {/* Two identical halves: the track travels exactly -50%, so the second
+              half lands where the first began and the loop has no visible seam. */}
+          {group(0)}
+          {group(1)}
+        </div>
       </div>
     </section>
   );

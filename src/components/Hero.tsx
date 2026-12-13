@@ -9,34 +9,22 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The session printed by the screen: real commands a developer would type
- * against a real stack, then a summary. Commands are `ltr` and monospaced;
- * their output lines carry the meaning.
+/**
+ * What the terminal types: real code, character for character, against a small
+ * order whose totals actually add up. When the script finishes, the output pane
+ * prints the result — so the reader sees cause and effect rather than a
+ * decorative animation.
  */
-const SESSION: Array<{ cmd: string; out: string; fa: string; en: string }> = [
-  {
-    cmd: "stack --show",
-    out: "React · TypeScript · Laravel · MySQL",
-    fa: "پشته",
-    en: "Stack",
-  },
-  {
-    cmd: "locales --list",
-    out: "fa · en  (RTL/LTR native)",
-    fa: "زبان‌ها",
-    en: "Locales",
-  },
-  {
-    cmd: "deploy --target production",
-    out: "build OK · 214 KB · 1.2s",
-    fa: "انتشار",
-    en: "Deploy",
-  },
-  {
-    cmd: "trade --backtest pine",
-    out: "1,240 runs · documented",
-    fa: "معاملات",
-    en: "Trading",
-  },
+type SessionLine = { code: string; out: string; fa: string; en: string };
+
+const SESSION: SessionLine[] = [
+  { code: "const PRODUCTS = [", out: "", fa: "داده", en: "Data" },
+  { code: "  { id: 'saffron', price: 285_000 },", out: "", fa: "داده", en: "Data" },
+  { code: "  { id: 'barberry', price:  98_000 },", out: "", fa: "داده", en: "Data" },
+  { code: "];", out: "", fa: "داده", en: "Data" },
+  { code: "const total = PRODUCTS.reduce(", out: "", fa: "محاسبه", en: "Compute" },
+  { code: "  (sum, p) => sum + p.price, 0", out: "▸ accumulator grows…", fa: "محاسبه", en: "Compute" },
+  { code: ");", out: "✓ total = 383,000 · 2 items", fa: "نتیجه", en: "Result" },
 ];
 
 type TypeSpec = { text: string; className?: string };
@@ -150,9 +138,9 @@ function LoopingTitle({
  * no typing, no console, just the result.
  */
 function LiveSession({ isFa, reduce }: { isFa: boolean; reduce: boolean }) {
-  const [step, setStep] = useState(reduce ? SESSION.length : 0);
-  const [typed, setTyped] = useState(reduce ? 0 : 0);
-  const [held, setHeld] = useState(0);
+  /** Index of the line being typed; equals SESSION.length when the run is over. */
+  const [line, setLine] = useState(reduce ? SESSION.length : 0);
+  const [typed, setTyped] = useState(0);
 
   useEffect(() => {
     if (reduce) return;
@@ -162,20 +150,24 @@ function LiveSession({ isFa, reduce }: { isFa: boolean; reduce: boolean }) {
 
     const run = async () => {
       while (!cancelled) {
-        setStep(0);
-        setHeld(0);
-        await wait(700);
+        setLine(0);
+        setTyped(0);
+        await wait(600);
         for (let i = 0; i < SESSION.length && !cancelled; i++) {
-          setStep(i);
-          const cmd = SESSION[i].cmd;
-          for (let n = 1; n <= Array.from(cmd).length && !cancelled; n++) {
+          setLine(i);
+          const source = SESSION[i].code;
+          for (let n = 1; n <= Array.from(source).length && !cancelled; n++) {
             setTyped(n);
-            await wait(26);
+            await wait(20);
           }
-          setHeld(i + 1);
-          await wait(620);
+          await wait(220);
         }
-        await wait(2600);
+        // The run is complete: park on the finished frame long enough to read
+        // the verdict before starting over.
+        if (!cancelled) {
+          setLine(SESSION.length);
+          await wait(4200);
+        }
       }
     };
     void run();
@@ -184,15 +176,21 @@ function LiveSession({ isFa, reduce }: { isFa: boolean; reduce: boolean }) {
     };
   }, [reduce]);
 
-  const active = Math.min(step, SESSION.length - 1);
-  const current = SESSION[active];
-  const shown = Array.from(current.cmd)
-    .slice(0, reduce ? current.cmd.length : typed)
+  const finishedLines = Math.min(line, SESSION.length);
+  const isTyping = !reduce && line < SESSION.length;
+  const typingLine = SESSION[Math.min(line, SESSION.length - 1)];
+  const typedNow = Array.from(typingLine.code)
+    .slice(0, typed)
     .join("");
+  const output = SESSION.slice(0, finishedLines)
+    .map((r) => r.out)
+    .filter(Boolean);
+  const done = finishedLines >= SESSION.length;
+  const reported = output.length;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="bento-card bento-rim bento-forest overflow-hidden text-start shadow-[0_40px_90px_-50px_rgba(0,0,0,0.75)]">
+    <div className="mx-auto max-w-4xl">
+      <div className="bento-card bento-rim bento-forest h-[21.5rem] overflow-hidden text-start shadow-[0_40px_90px_-50px_rgba(0,0,0,0.75)]">
         {/* window chrome */}
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
           <span className="flex gap-1.5" aria-hidden>
@@ -200,84 +198,113 @@ function LiveSession({ isFa, reduce }: { isFa: boolean; reduce: boolean }) {
             <span className="size-2 rounded-full bg-[#e2b369]/75" />
             <span className="size-2 rounded-full bg-fresh/75" />
           </span>
-          <span className="font-en ms-2 text-[10px] font-medium tracking-[0.05em] text-mint/55">
+          <span
+            className="font-en ms-2 text-[10px] font-medium tracking-[0.05em] text-mint/55"
+            dir="ltr"
+          >
             ali@asadzadeh — zsh
           </span>
           <span className="ms-auto flex items-center gap-1.5">
-            <span
-              className="live-dot size-1.5 rounded-full bg-fresh"
-              aria-hidden
-            />
+            <span className="live-dot size-1.5 rounded-full bg-fresh" aria-hidden />
             <span className="font-en text-[8px] font-semibold uppercase tracking-[0.22em] text-mint/45">
               live
             </span>
           </span>
         </div>
 
-        {/* the running script */}
         <div
-          className="min-h-[11.5rem] px-4 py-4 font-mono sm:px-5 sm:py-5"
+          className="grid h-[calc(21.5rem-2.83rem)] grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
           dir="ltr"
         >
-          <ol className="space-y-1.5">
-            {SESSION.slice(
-              0,
-              reduce ? SESSION.length : Math.min(held + 1, SESSION.length),
-            ).map((row, i) => {
-              const isCurrent = !reduce && i === active && i >= held;
-              const text = isCurrent ? shown : row.cmd;
-              return (
-                <li key={row.cmd} className="leading-relaxed">
-                  <div className="flex items-baseline gap-2">
-                    <span aria-hidden className="mt-[0.15em] inline-block size-0 shrink-0 self-start border-y-[4px] border-s-[6px] border-y-transparent border-s-fresh" />
-                    <span className="text-[11.5px] text-[#EAF3EC] sm:text-[12.5px]">
-                      {text}
-                    </span>
-                    {isCurrent && (
-                      <motion.span
-                        className="inline-block h-[0.9em] w-[0.42em] shrink-0 self-center bg-fresh"
-                        animate={{ opacity: [1, 1, 0, 0] }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                      />
-                    )}
-                  </div>
-                  {(!isCurrent || held > i) && (
-                    <div className="ms-4 flex items-baseline gap-2 text-[10.5px] text-mint/65 sm:text-[11.5px]">
-                      <span className="text-fresh/70">✓</span>
-                      <span>{row.out}</span>
-                      <span className="ms-auto text-[9.5px] text-mint/45">
-                        {isFa ? row.fa : row.en}
-                      </span>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        {/* the honest summary bar */}
-        <div className="grid grid-cols-2 gap-px border-t border-white/10 bg-white/[0.06] sm:grid-cols-4">
-          {[
-            { k: isFa ? "حوزه" : "Disciplines", v: isFa ? "۶" : "6" },
-            { k: isFa ? "مسیر محصول" : "Product paths", v: isFa ? "۲" : "2" },
-            { k: isFa ? "جهت" : "Direction", v: "RTL" },
-            { k: isFa ? "از" : "Since", v: isFa ? "۲۰۱۶" : "2016" },
-          ].map((item) => (
-            <div
-              key={item.k}
-              className="bg-[#07231a] px-3 py-2.5 text-center sm:px-4 sm:py-3"
-            >
-              <div className="font-en tabular text-[13px] font-extrabold leading-none text-mint sm:text-[15px]">
-                {item.v}
-              </div>
-              <div className="mt-1 text-[9px] text-mint/40">{item.k}</div>
+          {/* the editor */}
+          <div className="flex min-h-0 flex-col border-white/10 sm:border-e">
+            <div className="flex items-center gap-2 px-4 pt-2.5">
+              <span className="font-en rounded bg-white/[0.08] px-1.5 py-0.5 text-[8.5px] font-bold tracking-[0.08em] text-mint/70">
+                checkout.ts
+              </span>
+              <span className="h-px flex-1 bg-white/10" aria-hidden />
             </div>
-          ))}
+
+            <div className="min-h-0 flex-1 overflow-hidden px-4 py-2.5">
+              <pre className="font-mono text-[10px] leading-[1.7] text-[#DCE9DF] sm:text-[11px]">
+                <code>
+                  {SESSION.slice(0, finishedLines).map((row, i) => (
+                    <span key={i} className="block">
+                      <span className="me-2.5 inline-block w-2.5 select-none text-end text-mint/20">
+                        {i + 1}
+                      </span>
+                      {row.code}
+                    </span>
+                  ))}
+                  {isTyping && (
+                    <span className="block">
+                      <span className="me-2.5 inline-block w-2.5 select-none text-end text-mint/20">
+                        {line + 1}
+                      </span>
+                      {typedNow}
+                      <motion.span
+                        className="ms-px inline-block h-[0.9em] w-[0.42em] translate-y-[0.1em] bg-fresh"
+                        animate={{ opacity: [1, 1, 0, 0] }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      />
+                    </span>
+                  )}
+                </code>
+              </pre>
+            </div>
+          </div>
+
+          {/* the output pane — where the run reports back to the reader */}
+          <div className="flex min-h-0 flex-col bg-[#061b14]">
+            <div className="flex items-center gap-2 px-4 pt-2.5">
+              <span
+                className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-fresh/80"
+                dir={isFa ? "rtl" : "ltr"}
+              >
+                {isFa ? "خروجی" : "OUTPUT"}
+              </span>
+              <span className="h-px flex-1 bg-white/10" aria-hidden />
+              <span className="font-en tabular text-[8.5px] text-mint/30" dir="ltr">
+                {reported}/{SESSION.filter((r) => r.out).length}
+              </span>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-hidden px-4 py-2.5">
+              <ul
+                className="space-y-1.5 font-mono text-[9.5px] leading-[1.65] sm:text-[10.5px]"
+                dir="ltr"
+              >
+                {output.map((o, i) => (
+                  <motion.li
+                    key={`${o}-${i}`}
+                    initial={reduce ? false : { opacity: 0, x: -5 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                    className={o.startsWith("✓") ? "text-fresh/90" : "text-mint/55"}
+                  >
+                    {o}
+                  </motion.li>
+                ))}
+                {reported === 0 && (
+                  <li className="text-mint/25" dir={isFa ? "rtl" : "ltr"}>
+                    {isFa ? "در انتظار اجرا…" : "waiting to run…"}
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            <div className="border-t border-white/10 px-4 py-1.5">
+              <span className="text-[8.5px] tracking-[0.04em]" dir={isFa ? "rtl" : "ltr"}>
+                {done ? (
+                  <span className="text-fresh/85 font-bold">
+                    {isFa ? "✓ اجرا با موفقیت تمام شد" : "✓ run finished cleanly"}
+                  </span>
+                ) : (
+                  <span className="text-mint/40">{isFa ? "▸ در حال اجرا…" : "▸ running…"}</span>
+                )}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
