@@ -276,6 +276,209 @@ html[dir="ltr"] li {
   font-variation-settings: "SOFT" 40, "WONK" 1;
 }
 
+/* ---------------------------------- Glass ---------------------------------- */
+/* Used sparingly — header, mobile deck, the occasional floating card. */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 18px 60px -30px rgba(7, 23, 19, 0.42),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 85%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.dark .glass {
+  box-shadow:
+    0 22px 70px -32px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 90%, transparent);
+}
+/* Dark glass — for overlays that sit on imagery or light surfaces, where the
+   default translucent cream would swallow light text. */
+.glass-deep {
+  background: color-mix(in srgb, var(--forest) 72%, transparent);
+  border: 1px solid rgba(185, 228, 208, 0.18);
+  box-shadow: 0 18px 50px -26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(185, 228, 208, 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.glass-tint {
+  position: relative;
+  isolation: isolate;
+}
+.glass-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(120% 90% at 8% -30%, var(--glass-tint), transparent 46%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0.12), transparent 44%);
+}
+.glass-hairline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1.75rem;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--glass-edge), transparent);
+}
+
+/* ---------------------------------- Bento ---------------------------------- */
+/* The grid itself is CSS grid in the page; these are the shared card surfaces. */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.bento-card:hover {
+  border-color: color-mix(in srgb, var(--acc) 34%, var(--line));
+  box-shadow: var(--shadow-lift);
+}
+.bento-deep {
+  border-color: color-mix(in srgb, var(--acc) 26%, transparent);
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--fresh) 18%, transparent), transparent 58%),
+    var(--acc-deep);
+  color: var(--mint);
+}
+.bento-forest {
+  border-color: color-mix(in srgb, var(--mint) 16%, transparent);
+  background:
+    radial-gradient(110% 120% at 88% 0%, rgba(76, 199, 158, 0.16), transparent 56%),
+    var(--forest);
+  color: #eef5ee;
+}
+/* Inner rim light, so cards read as machined surfaces rather than flat boxes. */
+.bento-rim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 46%, transparent);
+}
+.dark .bento-rim::after {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--mint) 10%, transparent);
+}
+
+/* Editorial rules and numeric indexes */
+.rule-hair {
+  height: 1px;
+  background: var(--line);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--acc);
+}
+
+.dotgrid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.link-line {
+  position: relative;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: var(--line-origin, right);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="ltr"] .link-line::after {
+  --line-origin: left;
+}
+.link-line:hover::after,
+a:hover > .link-line::after {
+  transform: scaleX(1);
+}
+
+.live-dot {
+  position: relative;
+}
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--fresh);
+  animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------ Mobile menu -------------------------------- */
+/* A deeper, less uniform forest than the page background, so opening the menu
+   reads as stepping into a different room. Two soft blooms keep the large dark
+   area from looking flat and give the gradient a direction. */
+.menu-forest {
+  background:
+    radial-gradient(38rem 26rem at 88% -6%, rgba(57, 169, 130, 0.22), transparent 62%),
+    radial-gradient(30rem 24rem at 6% 104%, rgba(216, 176, 106, 0.09), transparent 60%),
+    linear-gradient(162deg, #05150f 0%, #072019 46%, #08281e 78%, #051611 100%);
+}
+
+/* The menu's own scrollbar — emerald on glass, not the browser default. */
+.menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 228, 208, 0.28) transparent;
+  overscroll-behavior: contain;
+}
+.menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(185, 228, 208, 0.26);
+  border-radius: 99px;
+  border: 0;
+}
+.menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 228, 208, 0.45);
+}
+
 @keyframes expertise-marquee {
   from {
     transform: translate3d(0, 0, 0);
