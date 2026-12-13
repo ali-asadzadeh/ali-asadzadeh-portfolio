@@ -1,107 +1,150 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------- Fonts ---------------------------------- */
-
+/* Peyda carries the Persian voice. The static weights are self-hosted from
+   `src/assets/fonts/peyda` so they are inlined into the single-file build.
+   `unicode-range` keeps Peyda on Persian/Arabic glyphs only — Latin text and
+   digits fall through to Inter, which is exactly what Peyda's own latin cut
+   does anyway. Inter remains the Latin UI face; Fraunces the editorial display
+   face used on headlines and pull quotes. */
 @font-face {
   font-family: "Peyda";
-  src: url("./assets/fonts/PeydaWeb-Regular.woff") format("woff");
-  font-weight: 400;
+  src: url("./assets/fonts/peyda/PeydaWeb-Thin.woff2") format("woff2");
+  font-weight: 100;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
 }
 @font-face {
   font-family: "Peyda";
-  src: url("./assets/fonts/PeydaWeb-Medium.woff") format("woff");
+  src: url("./assets/fonts/peyda/PeydaWeb-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("./assets/fonts/peyda/PeydaWeb-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("./assets/fonts/peyda/PeydaWeb-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("./assets/fonts/peyda/PeydaWeb-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
 }
 @font-face {
   font-family: "Peyda";
-  src: url("./assets/fonts/PeydaWeb-Bold.woff") format("woff");
+  src: url("./assets/fonts/peyda/PeydaWeb-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("./assets/fonts/peyda/PeydaWeb-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
 }
 @font-face {
   font-family: "Peyda";
-  src: url("./assets/fonts/PeydaWeb-Black.woff") format("woff");
+  src: url("./assets/fonts/peyda/PeydaWeb-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("./assets/fonts/peyda/PeydaWeb-Black.woff2") format("woff2");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
 }
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("./assets/fonts/Vazirmatn-arabic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
-}
-@font-face {
-  font-family: "Inter";
-  src: url("./assets/fonts/Inter-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* ------------------------------- Design tokens ------------------------------ */
 
 :root {
-  --paper: #f5f3ec;
-  --paper-2: #edeade;
-  --card: #fcfaf2;
+  /* Light: warm cream paper, forest ink, one decisive emerald accent. */
+  --paper: #f6f2e8;
+  --paper-2: #efe9db;
+  --card: #fdfbf4;
   --ink: #0a1f19;
-  --ink-2: #3a4a42;
-  --mute: #6d7d72;
-  --line: rgba(10, 31, 25, 0.14);
-  --line-soft: rgba(10, 31, 25, 0.08);
-  --acc: #087455;
-  --acc-deep: #064b38;
+  --ink-2: #35473f;
+  --mute: #6c7a70;
+  --line: rgba(10, 31, 25, 0.13);
+  --line-soft: rgba(10, 31, 25, 0.07);
+  --acc: #0a6b4f;
+  --acc-deep: #064835;
   --fresh: #39a982;
   --mint: #b9e4d0;
-  --mint-fill: #dcefe6;
-  --neutral: #c7bda9;
-  --on-acc: #f5f3ec;
+  --mint-fill: #e2f0e7;
+  --neutral: #cdc2ac;
+  --on-acc: #fbfaf4;
   --forest: #071713;
-  --gold: #b98a3c;
-  --shadow-soft: 0 24px 48px -24px rgba(7, 23, 19, 0.22);
-  --shadow-lift: 0 40px 80px -32px rgba(7, 23, 19, 0.3);
+  --gold: #a8813f;
+  --glass: rgba(252, 250, 243, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-tint: rgba(57, 169, 130, 0.16);
+  --shadow-soft: 0 22px 44px -26px rgba(7, 23, 19, 0.2);
+  --shadow-lift: 0 44px 84px -38px rgba(7, 23, 19, 0.32);
   --dot: rgba(10, 31, 25, 0.16);
   color-scheme: light;
 }
 
 .dark {
-  --paper: #071713;
-  --paper-2: #0a1f19;
-  --card: #0e2820;
-  --ink: #f2f6f2;
-  --ink-2: #c4d2c9;
-  --mute: #9fb5a9;
-  --line: rgba(185, 228, 208, 0.23);
-  --line-soft: rgba(185, 228, 208, 0.13);
-  --acc: #39a982;
-  --acc-deep: #0e3327;
-  --fresh: #4cc79e;
-  --mint: #b9e4d0;
-  --mint-fill: #12362b;
-  --neutral: #3d5248;
-  --on-acc: #071713;
-  --forest: #041009;
-  --gold: #d0a75c;
-  --shadow-soft: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
-  --shadow-lift: 0 44px 90px -30px rgba(0, 0, 0, 0.65);
+  /* Dark: layered forest — deep ground, raised cards, glass catching moonlight. */
+  --paper: #06130f;
+  --paper-2: #0a1d17;
+  --card: #0d251d;
+  --ink: #f2f6f0;
+  --ink-2: #c2d2c7;
+  --mute: #96ae9f;
+  --line: rgba(185, 228, 208, 0.2);
+  --line-soft: rgba(185, 228, 208, 0.1);
+  --acc: #4cc79e;
+  --acc-deep: #0c3125;
+  --fresh: #63d6ae;
+  --mint: #c2ead8;
+  --mint-fill: #12372b;
+  --neutral: #3a4f45;
+  --on-acc: #04120d;
+  --forest: #030d09;
+  --gold: #d8b06a;
+  --glass: rgba(10, 30, 24, 0.72);
+  --glass-edge: rgba(194, 234, 216, 0.14);
+  --glass-tint: rgba(76, 199, 158, 0.14);
+  --shadow-soft: 0 24px 50px -26px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 48px 96px -34px rgba(0, 0, 0, 0.72);
   --dot: rgba(185, 228, 208, 0.18);
   color-scheme: dark;
 }
 
 @theme inline {
+  /* Extra-small phones (≤ 379px, e.g. 360×800 Android). Used by the bottom
+     tab bar and dense page chrome to drop one size step below `sm`. */
+  --breakpoint-xs: 23.75rem;
   --color-paper: var(--paper);
   --color-paper2: var(--paper-2);
   --color-card: var(--card);
@@ -120,10 +163,13 @@
   --color-forest: var(--forest);
   --color-gold: var(--gold);
   --color-dot: var(--dot);
+  --color-glass: var(--glass);
   --shadow-soft: var(--shadow-soft);
   --shadow-lift: var(--shadow-lift);
-  --font-fa: "Peyda", "Vazirmatn", Tahoma, ui-sans-serif, system-ui, sans-serif;
-  --font-en: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-fa: "Peyda", "Vazirmatn Variable", "Vazirmatn", Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --font-en: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Editorial display face — high stroke contrast, used with restraint. */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 /* --------------------------------- Base ------------------------------------ */
@@ -140,6 +186,29 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+/* A barely-there atmospheric wash: warm light in daylight, forest depth at
+   night. Fixed so bento cards can slide over it as the page moves. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 42rem at 88% -12%, color-mix(in srgb, var(--fresh) 9%, transparent), transparent 62%),
+    radial-gradient(52rem 40rem at -8% 18%, color-mix(in srgb, var(--gold) 7%, transparent), transparent 58%);
+}
+.dark body::before {
+  background:
+    radial-gradient(64rem 44rem at 82% -10%, rgba(76, 199, 158, 0.12), transparent 60%),
+    radial-gradient(48rem 36rem at -6% 26%, rgba(216, 176, 106, 0.06), transparent 62%),
+    linear-gradient(168deg, #081a14 0%, #06130f 46%, #05100c 100%);
+}
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 html[dir="rtl"] body {
@@ -185,6 +254,131 @@ html[dir="ltr"] li {
 
 .font-en {
   font-family: var(--font-en);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+/* Italic editorial accents.
+   Fraunces' italic is a *Latin* design: it has no Persian glyphs, so a Persian
+   word set in it falls back to a synthetic oblique — a mechanical slant that
+   loses the letterforms. Persian headlines therefore use the same weight and
+   family as their neighbours and get an emerald underline sweep instead, which
+   marks the word without distorting it. */
+.font-display-italic {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+}
+
+/* ---------------------------------- Glass ---------------------------------- */
+/* Used sparingly — header, mobile deck, the occasional floating card. */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 18px 60px -30px rgba(7, 23, 19, 0.42),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 85%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.dark .glass {
+  box-shadow:
+    0 22px 70px -32px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 90%, transparent);
+}
+/* Dark glass — for overlays that sit on imagery or light surfaces, where the
+   default translucent cream would swallow light text. */
+.glass-deep {
+  background: color-mix(in srgb, var(--forest) 72%, transparent);
+  border: 1px solid rgba(185, 228, 208, 0.18);
+  box-shadow: 0 18px 50px -26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(185, 228, 208, 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.glass-tint {
+  position: relative;
+  isolation: isolate;
+}
+.glass-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(120% 90% at 8% -30%, var(--glass-tint), transparent 46%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0.12), transparent 44%);
+}
+.glass-hairline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1.75rem;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--glass-edge), transparent);
+}
+
+/* ---------------------------------- Bento ---------------------------------- */
+/* The grid itself is CSS grid in the page; these are the shared card surfaces. */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.bento-card:hover {
+  border-color: color-mix(in srgb, var(--acc) 34%, var(--line));
+  box-shadow: var(--shadow-lift);
+}
+.bento-deep {
+  border-color: color-mix(in srgb, var(--acc) 26%, transparent);
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--fresh) 18%, transparent), transparent 58%),
+    var(--acc-deep);
+  color: var(--mint);
+}
+.bento-forest {
+  border-color: color-mix(in srgb, var(--mint) 16%, transparent);
+  background:
+    radial-gradient(110% 120% at 88% 0%, rgba(76, 199, 158, 0.16), transparent 56%),
+    var(--forest);
+  color: #eef5ee;
+}
+/* Inner rim light, so cards read as machined surfaces rather than flat boxes. */
+.bento-rim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 46%, transparent);
+}
+.dark .bento-rim::after {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--mint) 10%, transparent);
+}
+
+/* Editorial rules and numeric indexes */
+.rule-hair {
+  height: 1px;
+  background: var(--line);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .grain {
@@ -252,18 +446,52 @@ a:hover > .link-line::after {
   }
 }
 
+/* ------------------------------ Mobile menu -------------------------------- */
+/* A deeper, less uniform forest than the page background, so opening the menu
+   reads as stepping into a different room. Two soft blooms keep the large dark
+   area from looking flat and give the gradient a direction. */
+.menu-forest {
+  background:
+    radial-gradient(38rem 26rem at 88% -6%, rgba(57, 169, 130, 0.22), transparent 62%),
+    radial-gradient(30rem 24rem at 6% 104%, rgba(216, 176, 106, 0.09), transparent 60%),
+    linear-gradient(162deg, #05150f 0%, #072019 46%, #08281e 78%, #051611 100%);
+}
+
+/* The menu's own scrollbar — emerald on glass, not the browser default. */
+.menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 228, 208, 0.28) transparent;
+  overscroll-behavior: contain;
+}
+.menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(185, 228, 208, 0.26);
+  border-radius: 99px;
+  border: 0;
+}
+.menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 228, 208, 0.45);
+}
+
 @keyframes expertise-marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .expertise-marquee {
-  animation: expertise-marquee 32s linear infinite;
+  animation: expertise-marquee 42s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,6 +5,7 @@ import { BrandMark } from "./BrandMark";
 import { CraftIcon, type CraftIconName } from "./CraftIcon";
 import { NAV_ITEMS } from "./Nav";
 import { Reveal } from "./primitives";
+import Signature from "./Signature";
 
 /** A concise product footer: identity, useful routes, one real contact. */
 export default function Footer() {
@@ -18,11 +19,12 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 bg-paper px-3 py-3 text-ink sm:px-5 sm:py-4" aria-label="Footer">
-      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] border border-white/60 bg-paper/76 shadow-[0_28px_70px_-42px_rgba(7,23,19,0.42),inset_0_1px_0_rgba(255,255,255,0.72)] backdrop-blur-2xl backdrop-saturate-150 dark:border-mint/15 dark:bg-[#071713]/76 dark:shadow-[0_30px_80px_-44px_rgba(0,0,0,0.76),inset_0_1px_0_rgba(185,228,208,0.12)] sm:rounded-[2.35rem]">
+      <div className="glass glass-tint relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] sm:rounded-[2.35rem]">
         <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25" aria-hidden />
+        <div className="dotgrid pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(60%_80%_at_85%_0%,black,transparent)]" aria-hidden />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-9 py-9 lg:grid-cols-12 lg:items-center lg:py-11">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid gap-8 py-8 sm:gap-9 sm:py-9 lg:grid-cols-12 lg:items-center lg:py-11">
             <Reveal className="lg:col-span-7">
               <div className="flex items-start gap-4 sm:gap-5">
                 <BrandMark className="mt-1 !size-12 rounded-2xl sm:!size-14" />
@@ -42,7 +44,7 @@ export default function Footer() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-2 gap-7 border-t border-line pt-7 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-9 lg:pt-0">
+            <div className="grid grid-cols-2 gap-5 border-t border-line pt-6 sm:gap-7 sm:pt-7 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-9 lg:pt-0">
               <Reveal delay={0.08}>
                 <h3 className="font-en text-[9px] font-bold uppercase tracking-[0.26em] text-acc">{isFa ? "مسیرها" : "Explore"}</h3>
                 <nav className="mt-3 grid gap-1.5" aria-label={isFa ? "مسیرهای فوتر" : "Footer navigation"}>
@@ -90,23 +92,17 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center justify-between gap-5 sm:justify-end">
+          {/* On phones the signature is the last thing on the page, centred and
+              on its own line. From `sm` up it moves inline to the reading end
+              of the row, keeping its original treatment. */}
+          <div className="flex flex-col gap-4 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <div className="flex items-center justify-between gap-5 sm:justify-start">
               <span className="text-[10px] text-mute">© {yearLocal} — {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}</span>
-              <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
+              <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
                 <ArrowUp size={13} />
               </a>
             </div>
-            <div className="group/signature flex w-fit items-center gap-1.5" dir="ltr" aria-label="Design and Development Team, Ali Asadzadeh">
-              <CraftIcon name="frontend" size={14} className="text-acc transition-transform duration-300 group-hover/signature:-rotate-6" />
-              <p className="font-en text-[10px] leading-none sm:text-[11px]">
-                <span className="font-medium tracking-[0.01em] text-mute">Design &amp; Development Team . </span>
-                <span className="relative inline-block font-[800] tracking-tight text-ink">
-                  Ali Asadzadeh
-                  <span className="absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-[#D0A75C]/90" aria-hidden />
-                </span>
-              </p>
-            </div>
+            <Signature align="center" className="w-full border-t border-line/60 pt-3.5 sm:w-auto sm:border-0 sm:pt-0" />
           </div>
         </div>
       </div>

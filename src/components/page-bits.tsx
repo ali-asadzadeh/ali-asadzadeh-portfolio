@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
 import type { CoverArt as CoverKind } from "@/data/articles";
-import { Kicker, Reveal } from "./primitives";
+import { Reveal } from "./primitives";
 import { cn } from "@/utils/cn";
 
 /* ------------------------------- Page header ------------------------------- */
@@ -12,33 +12,60 @@ export function PageHead({
   kickerEn,
   title,
   lede,
+  index,
   children,
 }: {
   kicker: string;
   kickerEn: string;
   title: string;
   lede?: string;
+  /** Editorial folio number, e.g. "02". */
+  index?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 sm:pt-40">
-      <div className="max-w-3xl">
-        <Reveal>
-          <Kicker en={kickerEn}>{kicker}</Kicker>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1 className="mt-5 text-balance text-4xl font-black leading-[1.3] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-        </Reveal>
-        {lede ? (
-          <Reveal delay={0.16}>
-            <p className="mt-6 max-w-xl text-[15px] text-ink2 sm:text-base">{lede}</p>
+    <header className="relative overflow-x-clip">
+      <div className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-72 opacity-40 [mask-image:radial-gradient(55%_80%_at_75%_0%,black,transparent)]" aria-hidden />
+      <div className="relative mx-auto max-w-[1380px] px-5 pt-20 sm:px-8 sm:pt-24">
+        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-x-16">
+          <div className="max-w-3xl">
+            <Reveal>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                {index && (
+                  <span className="tabular font-en text-[11px] font-semibold tracking-[0.18em] text-mute">{index}</span>
+                )}
+                <span className="h-px w-7 bg-acc/55" aria-hidden />
+                <span className="text-[12px] font-bold tracking-tight text-acc">{kicker}</span>
+                <span className="font-en text-[10px] font-medium uppercase tracking-[0.26em] text-mute">{kickerEn}</span>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="mt-5 text-balance text-[clamp(2rem,5vw,3.9rem)] font-black leading-[1.24] tracking-[-0.025em] text-ink">
+                {title}
+              </h1>
+            </Reveal>
+            {lede ? (
+              <Reveal delay={0.16}>
+                <p className="mt-5 max-w-xl text-[14.5px] leading-[1.9] text-ink2">{lede}</p>
+              </Reveal>
+            ) : null}
+            {children}
+          </div>
+          {/* Editorial marginalia — folio + hairline, desktop only. */}
+          <Reveal delay={0.2} className="hidden lg:block">
+            <div className="border-t border-line pt-4">
+              <div className="font-display text-[clamp(2.6rem,3.4vw,3.4rem)] font-normal leading-none text-ink/15" dir="ltr">
+                {index ?? "·"}
+              </div>
+              <p className="mt-3 text-[10.5px] leading-relaxed text-mute">
+                Ali Asadzadeh — Digital Craft<br />
+                <span className="font-en uppercase tracking-[0.2em]">{kickerEn}</span>
+              </p>
+            </div>
           </Reveal>
-        ) : null}
-        {children}
+        </div>
       </div>
-    </div>
+    </header>
   );
 }
 
@@ -79,7 +106,7 @@ export function ArticleArt({ kind, className }: { kind: CoverKind; className?: s
         className="absolute inset-0 opacity-70"
         style={{ backgroundImage: "radial-gradient(rgba(185,228,208,0.14) 1px, transparent 1.4px)", backgroundSize: "18px 18px" }}
       />
-      <svg viewBox="0 0 400 220" className="relative w-full" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 400 220" className="relative w-full" preserveAspectRatio="xMidYMid slice" style={{ direction: "ltr" }}>
         <defs>
           <linearGradient id={`ag-${kind}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#39A982" stopOpacity="0.5" />

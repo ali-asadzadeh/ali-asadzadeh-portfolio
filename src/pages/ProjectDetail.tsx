@@ -33,7 +33,7 @@ export default function ProjectDetail() {
         }}
       />
 
-      <header className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 sm:pt-40">
+      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
         <Reveal>
           <Breadcrumbs
             items={[
@@ -49,7 +49,7 @@ export default function ProjectDetail() {
               <Kicker en={`CASE STUDY — ${project.year}`}>{isFa ? "مطالعه موردی" : "Case study"}</Kicker>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="font-en mt-4 text-6xl font-black tracking-tight text-ink sm:text-7xl" dir="ltr">
+              <h1 className="font-en mt-4 text-5xl font-black tracking-tight text-ink sm:text-7xl" dir="ltr">
                 Cafshan<span className="text-fresh">.</span>
               </h1>
             </Reveal>
@@ -64,9 +64,9 @@ export default function ProjectDetail() {
                 [isFa ? "وضعیت" : "Status", isFa ? "منتشر شده" : "Live"],
                 [isFa ? "سال" : "Year", project.year],
               ].map(([k, v]) => (
-                <div key={k as string} className="bg-card px-3 py-4">
+                <div key={k as string} className="min-w-0 bg-card px-2 py-4 sm:px-3">
                   <dt className="text-[10px] text-mute">{k}</dt>
-                  <dd className="mt-1 text-[12.5px] font-black text-ink">{v}</dd>
+                  <dd className="mt-1 break-words text-[12px] font-black text-ink sm:text-[12.5px]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -77,7 +77,7 @@ export default function ProjectDetail() {
       {/* hero visual — dual theme */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8" aria-label={isFa ? "پیش‌نمایش" : "Preview"}>
         <div className="relative">
-          <div className="dotgrid pointer-events-none absolute -inset-8 opacity-50 [mask-image:radial-gradient(60%_60%_at_40%_40%,black,transparent)]" aria-hidden />
+          <div className="dotgrid pointer-events-none absolute -inset-2 opacity-50 [mask-image:radial-gradient(60%_60%_at_40%_40%,black,transparent)] sm:-inset-8" aria-hidden />
           <Reveal>
             <div className="relative">
               <span className="absolute -top-3 start-5 z-20 rounded-full border border-line bg-card px-3 py-1 text-[10px] font-bold text-acc shadow-soft">

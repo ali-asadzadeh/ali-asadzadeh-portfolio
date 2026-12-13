@@ -46,7 +46,7 @@ export default function TradingDetail() {
         }}
       />
 
-      <header className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 sm:pt-40">
+      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
         <Reveal>
           <Breadcrumbs
             items={[
@@ -135,10 +135,10 @@ export default function TradingDetail() {
           <div className="space-y-5 lg:sticky lg:top-28">
             <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-3xl border border-line bg-card">
-                <div className="border-b border-line bg-paper2 px-7 py-4">
+                <div className="border-b border-line bg-paper2 px-5 py-4 sm:px-7">
                   <h3 className="text-[14px] font-black text-ink">{isFa ? "مشخصات و ثبت درخواست" : "Specs & order request"}</h3>
                 </div>
-                <dl className="divide-y divide-linesoft px-7">
+                <dl className="divide-y divide-linesoft px-5 sm:px-7">
                   {[
                     [isFa ? "پلتفرم" : "Platform", product.platform === "tradingview-pine" ? "TradingView — Pine Script" : "MetaTrader — EA", true],
                     [isFa ? "بازارها" : "Markets", product.markets.join(" · "), true],
@@ -148,12 +148,12 @@ export default function TradingDetail() {
                     [isFa ? "وضعیت" : "Status", c.tagline, false],
                   ].map(([k, v, ltr]) => (
                     <div key={k as string} className="flex items-center justify-between gap-4 py-3.5">
-                      <dt className="text-[11.5px] text-mute">{k}</dt>
-                      <dd className="text-[12.5px] font-bold text-ink" dir={ltr ? "ltr" : undefined}>{v}</dd>
+                      <dt className="shrink-0 text-[11.5px] text-mute">{k}</dt>
+                      <dd className="min-w-0 break-words text-end text-[12px] font-bold text-ink sm:text-[12.5px]" dir={ltr ? "ltr" : undefined}>{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="px-7 pb-7">
+                <div className="px-5 pb-6 sm:px-7 sm:pb-7">
                   <a
                     href="https://t.me/asadzadeh_ali"
                     target="_blank"

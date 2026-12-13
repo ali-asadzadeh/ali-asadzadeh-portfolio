@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppProvider } from "./app-context";
 import Footer from "./components/Footer";
+import MobileTabBar from "./components/MobileTabBar";
 import Nav from "./components/Nav";
 import { AdminShell } from "./components/dash/admin-shell";
 import { AccountShell } from "./components/dash/account-shell";
@@ -140,6 +141,9 @@ function ChromeDecider() {
         <AnimatedRoutes />
       </div>
       {!isPanel && <Footer />}
+      {/* Clearance so the floating bottom tab bar never covers footer content. */}
+      {!isPanel && <div className="h-[84px] lg:hidden" aria-hidden />}
+      {!isPanel && <MobileTabBar />}
     </>
   );
 }

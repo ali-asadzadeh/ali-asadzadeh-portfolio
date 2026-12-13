@@ -35,6 +35,7 @@ export default function ArticlesPage() {
         }}
       />
       <PageHead
+        index="04"
         kicker={isFa ? "مقالات" : "Articles"}
         kickerEn="JOURNAL"
         title={isFa ? "یادداشت‌های تخصصی با محتوای واقعی." : "Technical notes with real substance."}
@@ -48,7 +49,7 @@ export default function ArticlesPage() {
         <Reveal>
           <Link
             to={`/articles/${featured.slug}`}
-            className="group grid overflow-hidden rounded-3xl border border-line bg-card transition-all duration-500 hover:border-acc/35 hover:shadow-lift lg:grid-cols-12"
+            className="bento-card bento-rim group grid overflow-hidden lg:grid-cols-12"
           >
             <div className="lg:col-span-6">
               <ArticleArt kind={featured.cover} className="h-full min-h-56 rounded-none border-0 lg:border-e lg:border-line" />
@@ -81,7 +82,7 @@ export default function ArticlesPage() {
             <Reveal key={a.slug} delay={0.08 + i * 0.06}>
               <Link
                 to={`/articles/${a.slug}`}
-                className="group grid gap-6 rounded-3xl border border-line bg-card p-6 transition-all duration-500 hover:-translate-y-0.5 hover:border-acc/35 hover:shadow-soft sm:grid-cols-12 sm:items-center sm:p-7"
+                className="bento-card group grid gap-6 p-5 transition-all duration-500 hover:-translate-y-0.5 sm:grid-cols-12 sm:items-center sm:p-6"
               >
                 <div className="sm:col-span-3">
                   <ArticleArt kind={a.cover} className="aspect-[16/9]" />

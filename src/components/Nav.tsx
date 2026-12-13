@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpLeft, ArrowUpRight, Menu, Moon, Send, Sun, UserRound, X } from "lucide-react";
+import { Moon, Send, Sun, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useApp } from "@/app-context";
 import { cn } from "@/utils/cn";
 import { BrandMark } from "./BrandMark";
 import { CraftIcon, type CraftIconName } from "./CraftIcon";
+import MobileMenu from "./MobileMenu";
 
 interface NavItem {
   to: string;
@@ -108,8 +109,6 @@ export default function Nav() {
     };
   }, [open]);
 
-  const Arrow = isFa ? ArrowUpLeft : ArrowUpRight;
-
   return (
     <>
       <motion.header
@@ -120,15 +119,14 @@ export default function Nav() {
       >
         <div
           className={cn(
-            "relative mx-auto flex max-w-[1380px] items-center justify-between gap-4 overflow-hidden rounded-[1.35rem] border px-3.5 transition-all duration-500 sm:px-5",
-            "border-white/55 bg-paper/72 shadow-[0_14px_50px_-24px_rgba(7,23,19,0.35),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-2xl backdrop-saturate-150",
-            "dark:border-mint/15 dark:bg-[#071713]/72 dark:shadow-[0_18px_60px_-28px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(185,228,208,0.12)]",
-            scrolled ? "py-2.5" : "py-3",
+            "glass glass-tint relative mx-auto flex max-w-[1380px] items-center justify-between gap-2 rounded-[1.4rem] px-3 transition-all duration-500 sm:gap-4 sm:px-5",
+            scrolled
+              ? "py-2.5 shadow-[0_22px_60px_-30px_rgba(7,23,19,0.5),inset_0_1px_0_var(--glass-edge)]"
+              : "py-3",
           )}
         >
-          {/* Ambient tint + a thin specular reflection make the glass feel physical. */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_-40%,rgba(57,169,130,0.18),transparent_32%),linear-gradient(105deg,rgba(255,255,255,0.15),transparent_42%)] dark:bg-[radial-gradient(circle_at_12%_-40%,rgba(76,199,158,0.18),transparent_32%),linear-gradient(105deg,rgba(185,228,208,0.05),transparent_42%)]" aria-hidden />
-          <div className="pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25" aria-hidden />
+          {/* Specular hairline along the top edge — the physical tell of glass. */}
+          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25" aria-hidden />
           <div className="relative">
             <Wordmark />
           </div>
@@ -203,105 +201,22 @@ export default function Nav() {
             </Link>
             <button
               onClick={() => setOpen(true)}
-              aria-label="Menu"
-              className="flex size-9 items-center justify-center rounded-full border border-linesoft bg-card/45 text-ink transition-colors hover:border-acc xl:hidden"
+              aria-label={isFa ? "باز کردن منو" : "Open menu"}
+              aria-expanded={open}
+              className="group/menu relative flex h-9 w-10 items-center justify-center gap-[3px] rounded-full border border-linesoft bg-card/45 text-ink transition-colors duration-300 hover:border-acc hover:text-acc xl:hidden"
             >
-              <Menu size={17} />
+              {/* Two bars, uneven lengths — a mark rather than a generic burger. */}
+              <span className="flex flex-col items-end gap-[5px]" aria-hidden>
+                <span className="block h-[1.6px] w-[15px] rounded-full bg-current transition-all duration-300 group-hover/menu:w-[11px]" />
+                <span className="block h-[1.6px] w-[10px] rounded-full bg-current transition-all duration-300 group-hover/menu:w-[15px]" />
+              </span>
+              <span className="absolute end-1.5 top-1.5 size-1 rounded-full bg-fresh opacity-70" aria-hidden />
             </button>
           </div>
         </div>
       </motion.header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, clipPath: isFa ? "circle(0% at 8% 5%)" : "circle(0% at 92% 5%)" }}
-            animate={{ opacity: 1, clipPath: "circle(145% at 50% 50%)" }}
-            exit={{ opacity: 0, clipPath: isFa ? "circle(0% at 8% 5%)" : "circle(0% at 92% 5%)" }}
-            transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-[linear-gradient(155deg,#04120e_0%,#071f18_58%,#0b3024_100%)]"
-            role="dialog"
-            aria-modal="true"
-          >
-            {/* A tiny live-looking chart makes the command deck feel technical. */}
-            <svg viewBox="0 0 260 120" className="pointer-events-none absolute -bottom-5 -end-10 w-72 opacity-[0.13]" aria-hidden>
-              <path d="M5 100C55 90 75 98 112 71s73-17 140-55" fill="none" stroke="#B9E4D0" strokeWidth="1" strokeDasharray="4 6" />
-              {[28, 54, 80, 106, 132, 158, 184, 210, 236].map((x, i) => {
-                const y = 88 - i * 7;
-                return <g key={x}><line x1={x} x2={x} y1={y - 12} y2={y + 13} stroke="#39A982" /><rect x={x - 3} y={y - 6} width="6" height="12" rx="1" fill="#39A982" /></g>;
-              })}
-            </svg>
-
-            <div className="relative flex items-center justify-between px-5 py-5 sm:px-8">
-              <span className="flex items-center gap-2.5">
-                <BrandMark className="!size-11 border-mint/25" />
-                <span>
-                  <span className="block text-[15px] font-black text-[#F2F7F2]">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</span>
-                  <span className="font-en mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.28em] text-mint/55">Navigation Deck</span>
-                </span>
-              </span>
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close"
-                className="flex size-10 items-center justify-center rounded-xl border border-mint/20 bg-mint/[0.06] text-mint transition-colors hover:bg-mint/10"
-              >
-                <X size={17} />
-              </button>
-            </div>
-            <div className="relative flex items-center gap-3 px-5 pb-3 pt-2 sm:px-8">
-              <span className="font-en text-[9px] font-bold uppercase tracking-[0.3em] text-fresh">Index / 07</span>
-              <span className="h-px flex-1 bg-mint/12" />
-              <span className="text-[10px] font-bold text-mint/55">{isFa ? "انتخاب مسیر" : "Choose a route"}</span>
-            </div>
-
-            <nav className="relative flex flex-1 flex-col justify-center gap-1.5 overflow-y-auto px-5 py-2 sm:px-8" aria-label="Mobile">
-              {[...NAV_ITEMS, { to: "/contact", fa: "تماس با من", en: "Contact", icon: "contact" as CraftIconName }].map((item, i) => (
-                <motion.div
-                  key={item.to}
-                  initial={{ opacity: 0, x: isFa ? 24 : -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i + 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <NavLink
-                    to={item.to}
-                    end={item.to === "/"}
-                    className={({ isActive }) => cn(
-                      "group flex items-center justify-between rounded-2xl border px-3 py-2.5 transition-all duration-300",
-                      isActive ? "border-mint bg-mint text-forest shadow-[0_14px_34px_-18px_rgba(57,169,130,0.65)]" : "border-mint/10 bg-mint/[0.035] text-[#F2F7F2] hover:border-mint/25 hover:bg-mint/[0.07]",
-                    )}
-                  >
-                    <span className="flex items-center gap-3 text-[17px] font-black transition-colors sm:text-xl">
-                      <span className={cn("flex size-9 items-center justify-center rounded-xl border", location.pathname === item.to ? "border-forest/10 bg-forest/10" : "border-mint/10 bg-mint/[0.06] text-fresh")}>
-                        <CraftIcon name={item.icon} size={20} />
-                      </span>
-                      {isFa ? item.fa : item.en}
-                    </span>
-                    <span className="flex items-center gap-3">
-                      <span className={cn("font-en text-[9px] font-bold tracking-[0.2em]", location.pathname === item.to ? "text-forest/55" : "text-mint/50")}>0{i + 1}</span>
-                      <Arrow size={16} className={cn("transition-transform duration-300 group-hover:-translate-y-0.5", location.pathname === item.to ? "text-forest" : "text-mint/55")} />
-                    </span>
-                  </NavLink>
-                </motion.div>
-              ))}
-            </nav>
-            <div className="relative flex items-center justify-between gap-2.5 border-t border-mint/10 px-5 pb-6 pt-4 sm:px-8">
-              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex-1">
-                <Link
-                  to="/contact"
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-fresh text-[13px] font-black text-forest"
-                >
-                  <Send size={15} className="rtl:-scale-x-100" />
-                  {isFa ? "شروع همکاری" : "Start a project"}
-                </Link>
-              </motion.div>
-              <Link to="/account" aria-label={isFa ? "حساب کاربری" : "Account"} className="flex size-11 items-center justify-center rounded-xl border border-mint/20 bg-mint/[0.05] text-mint">
-                <UserRound size={16} />
-              </Link>
-              <LangToggle className="border-mint/25 [&_.bg-acc]:bg-mint [&_.text-onacc]:text-forest" />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>
   );
 }

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
 import { CandleCard } from "@/components/mockups";
 import { Reveal } from "@/components/primitives";
+import { Bento, BentoCell, CellLabel, EditorialHead } from "@/components/bento";
+import { PageHead } from "@/components/page-bits";
 import { tradingProducts, upcomingMetaTrader } from "@/data/products";
 import { breadcrumbLd, Seo } from "@/seo";
 
@@ -26,66 +28,116 @@ export default function TradingPage() {
         }}
       />
       {/* hero */}
-      <div className="relative overflow-x-clip bg-forest pb-20 pt-32 text-[#ECF3EC] sm:pt-40">
-        <div className="pointer-events-none absolute -top-32 start-1/4 size-[480px] rounded-full opacity-20" style={{ background: "radial-gradient(circle, rgba(57,169,130,0.55), transparent 60%)" }} aria-hidden />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-mint" aria-hidden />
-                <span className="text-sm font-bold text-mint">{isFa ? "فروشگاه استراتژی‌ها" : "Strategy store"}</span>
-                <span className="font-en text-[10px] font-medium uppercase tracking-[0.22em] text-mint/70">TRADING PRODUCTS</span>
+      <div className="relative overflow-x-clip">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+          <PageHead
+            index="06"
+            kicker={isFa ? "فروشگاه استراتژی‌ها" : "Strategy store"}
+            kickerEn="TRADING PRODUCTS"
+            title={isFa ? "ابزارها و استراتژی‌هایی برای تصمیم‌گیری ساختارمندتر در بازار." : "Tools and strategies for more structured market decisions."}
+            lede={isFa
+              ? "در این بخش، استراتژی‌ها و ابزارهای معاملاتی توسعه‌یافته را با جزئیات، منطق عملکرد و شرایط استفاده معرفی می‌کنم — بدون وعده‌ی سود یا درآمد تضمینی."
+              : "This is where I publish the trading tools I build: strategies and utilities with documented logic, stated conditions of use, and a strict no-profit-promises policy."}
+          />
+
+          <Bento className="mt-12 sm:mt-14">
+            <BentoCell span={7} tone="deep" className="justify-between p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <CellLabel tone="mint">BTC/USDT · EA</CellLabel>
+                <span className="font-en rounded-full bg-white/10 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-mint">LIVE LOGIC</span>
               </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-5 text-balance text-4xl font-black leading-[1.4] tracking-tight text-[#F2F7F2] sm:text-5xl">
-                {isFa ? "ابزارها و استراتژی‌هایی برای تصمیم‌گیری ساختارمندتر در بازار." : "Tools and strategies for more structured market decisions."}
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#A9C0B3]">
-                {isFa
-                  ? "در این بخش، استراتژی‌ها و ابزارهای معاملاتی توسعه‌یافته را با جزئیات، منطق عملکرد و شرایط استفاده معرفی می‌کنم — بدون وعده‌ی سود یا درآمد تضمینی."
-                  : "This is where I publish the trading tools I build: strategies and utilities with documented logic, stated conditions of use, and a strict no-profit-promises policy."}
-              </p>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <div className="mt-8 flex flex-wrap gap-6">
+              <div className="mt-6">
+                <CandleCard className="!rotate-0" />
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-4">
+                {[
+                  { k: isFa ? "قواعد ورود" : "Entry rules", v: "3" },
+                  { k: isFa ? "مدیریت ریسک" : "Risk rules", v: "2" },
+                  { k: isFa ? "بک‌تست" : "Backtests", v: "1,240" },
+                ].map((m) => (
+                  <span key={m.k} className="flex items-baseline gap-2">
+                    <span className="tabular font-en text-[15px] font-bold text-mint">{m.v}</span>
+                    <span className="text-[11px] text-mint/60">{m.k}</span>
+                  </span>
+                ))}
+              </div>
+            </BentoCell>
+            <BentoCell span={5} className="justify-between p-5 sm:p-6">
+              <div>
+                <CellLabel>{isFa ? "اصول انتشار" : "Publishing principles"}</CellLabel>
+                <p className="mt-3 text-[13.5px] leading-[1.9] text-ink2">
+                  {isFa
+                    ? "هر ابزار با مستندات کامل، شرایط استفاده و سلب مسئولیت منتشر می‌شود. اگر چیزی هنوز آماده نیست، همین‌جا صادقانه اعلام می‌شود."
+                    : "Every tool ships with full documentation, terms of use and a risk disclaimer. If something isn't ready yet, it says so — right here."}
+                </p>
+                <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+                  {[
+                    { k: isFa ? "زبان" : "Language", v: "Pine Script" },
+                    { k: isFa ? "پلتفرم" : "Platform", v: "TradingView" },
+                  ].map((d) => (
+                    <div key={d.k} className="bg-paper2 px-3 py-2.5">
+                      <dt className="text-[10px] text-mute">{d.k}</dt>
+                      <dd className="font-en mt-0.5 text-[11.5px] font-bold text-ink" dir="ltr">{d.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="mt-4 grid grid-cols-1 gap-2 border-t border-line pt-4 sm:grid-cols-3">
                 {[
                   { icon: FileText, fa: "مستندات کامل", en: "Full documentation" },
                   { icon: ShieldCheck, fa: "مجوز شفاف", en: "Clear licensing" },
                   { icon: Wallet, fa: "بدون وعده‌ی سود", en: "No profit promises" },
                 ].map((f) => (
-                  <span key={f.en} className="flex items-center gap-2 text-[12.5px] font-bold text-mint/85">
-                    <f.icon size={15} className="text-fresh" />
+                  <li key={f.en} className="flex items-center gap-2 text-[11.5px] font-bold leading-snug text-ink2">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-mintfill text-acc">
+                      <f.icon size={12} />
+                    </span>
                     {isFa ? f.fa : f.en}
-                  </span>
+                  </li>
                 ))}
+                </ul>
+                <div className="mt-5 border-t border-line pt-4">
+                  <CellLabel>{isFa ? "در مسیر انتشار" : "Release path"}</CellLabel>
+                  <ol className="mt-3 space-y-2">
+                    {[
+                      { fa: "توسعه و بک‌تست", en: "Build & backtest" },
+                      { fa: "مستندسازی و قیمت‌گذاری", en: "Document & price" },
+                    ].map((st, si) => (
+                      <li key={st.en} className="flex items-center gap-2.5 text-[11.5px] text-ink2">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-paper2 text-[9.5px] font-bold text-mute">{si + 1}</span>
+                        {isFa ? st.fa : st.en}
+                        <span className="ms-auto h-px flex-1 bg-line/60" aria-hidden />
+                        <Hourglass size={10} className="shrink-0 text-mute" />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
-            </Reveal>
-          </div>
-          <Reveal delay={0.2} className="lg:col-span-5">
-            <CandleCard className="rotate-[1.2deg]" />
-          </Reveal>
+              <p className="mt-5 flex items-start gap-2 rounded-xl bg-amber-500/[0.08] p-3 text-[11.5px] leading-relaxed text-ink2">
+                <AlertTriangle size={13} className="mt-0.5 shrink-0 text-gold" />
+                {isFa ? "معامله ریسک دارد؛ هیچ نتیجه‌ای تضمین‌شده نیست." : "Trading carries risk; no outcome is guaranteed."}
+              </p>
+            </BentoCell>
+          </Bento>
         </div>
       </div>
 
       {/* products */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8" aria-label={isFa ? "محصولات" : "Products"}>
         <Reveal>
-          <h2 className="flex items-center gap-4 text-2xl font-black tracking-tight text-ink">
-            {isFa ? "محصولات" : "Products"}
-            <span className="h-px flex-1 bg-line" aria-hidden />
-            <span className="font-en text-[10px] font-semibold uppercase tracking-[0.24em] text-mute">CATALOG</span>
-          </h2>
+          <EditorialHead
+            kicker={isFa ? "محصولات" : "Products"}
+            kickerEn="CATALOG"
+            title={isFa ? "استراتژی‌ها و ابزارهای آمادهٔ انتشار یا منتشرشده." : "Strategies and tools — released, or nearly there."}
+            lede={isFa ? "هر محصول با مستندات و شرایط استفاده‌ی مشخص؛ بدون قفل پنهان." : "Each product with documented logic and clear terms — no hidden locks."}
+          />
         </Reveal>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {tradingProducts.map((p, i) => {
             const c = isFa ? p.fa : p.en;
             return (
               <Reveal key={p.slug} delay={i * 0.08}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:border-acc/35 hover:shadow-soft">
-                  <div className="flex items-center justify-between">
+                <article className="bento-card group relative flex h-full flex-col overflow-hidden p-5 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="flex items-center gap-2 rounded-full bg-mintfill px-3.5 py-1.5 text-[11px] font-bold text-acc">
                       <Hourglass size={12} />
                       {c.tagline}
@@ -94,7 +146,7 @@ export default function TradingPage() {
                       {p.platform === "tradingview-pine" ? "TradingView · Pine Script" : "MetaTrader · EA"}
                     </span>
                   </div>
-                  <h3 className="mt-7 text-2xl font-black tracking-tight text-ink">{c.name}</h3>
+                  <h3 className="mt-6 text-xl font-black tracking-tight text-ink sm:text-2xl">{c.name}</h3>
                   <p className="mt-4 flex-1 text-[13.5px] leading-relaxed text-ink2">{c.desc}</p>
                   <ul className="mt-5 space-y-2">
                     {c.features.map((f) => (
@@ -105,23 +157,23 @@ export default function TradingPage() {
                     ))}
                   </ul>
                   <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line text-center">
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "بازارها" : "Markets"}</div>
-                      <div className="font-en mt-0.5 text-[11.5px] font-bold text-ink" dir="ltr">{p.markets.join(" · ")}</div>
+                      <div className="font-en mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]" dir="ltr">{p.markets.join(" · ")}</div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "تایم‌فریم‌ها" : "Timeframes"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">
                         {p.timeframes.length ? p.timeframes.join(" · ") : isFa ? "هنگام انتشار" : "At release"}
                       </div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "مجوز" : "License"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">{c.license}</div>
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">{c.license}</div>
                     </div>
-                    <div className="bg-paper px-3 py-3">
+                    <div className="min-w-0 bg-paper px-2 py-3 sm:px-3">
                       <div className="text-[10px] text-mute">{isFa ? "قیمت" : "Price"}</div>
-                      <div className="mt-0.5 text-[11.5px] font-bold text-ink">
+                      <div className="mt-0.5 break-words text-[11px] font-bold text-ink sm:text-[11.5px]">
                         {p.priceIRT ? `${p.priceIRT.toLocaleString("fa-IR")} ${isFa ? "تومان" : "IRT"}` : isFa ? "هنگام انتشار" : "At release"}
                       </div>
                     </div>
@@ -145,7 +197,7 @@ export default function TradingPage() {
 
           {/* MetaTrader upcoming */}
           <Reveal delay={0.16}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-paper2 p-8">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-paper2 p-6 sm:p-8">
               <div className="dotgrid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_60%_at_70%_20%,black,transparent)]" aria-hidden />
               <div className="relative">
                 <span className="flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-[11px] font-bold text-mute">
@@ -174,7 +226,7 @@ export default function TradingPage() {
 
         {/* how ordering works */}
         <Reveal delay={0.1}>
-          <div className="mt-16 rounded-3xl border border-line bg-card p-8 sm:p-10">
+          <div className="mt-12 rounded-3xl border border-line bg-card p-6 sm:mt-16 sm:p-10">
             <h2 className="text-xl font-black tracking-tight text-ink">
               {isFa ? "فرآیند ثبت درخواست و خرید" : "How ordering works"}
             </h2>
@@ -200,7 +252,7 @@ export default function TradingPage() {
 
         {/* disclaimer */}
         <Reveal delay={0.12}>
-          <div className="mt-10 rounded-3xl border border-gold/30 bg-gold/[0.06] p-8 sm:p-10" role="note" aria-label={isFa ? "سلب مسئولیت" : "Disclaimer"}>
+          <div className="mt-8 rounded-3xl border border-gold/30 bg-gold/[0.06] p-6 sm:mt-10 sm:p-10" role="note" aria-label={isFa ? "سلب مسئولیت" : "Disclaimer"}>
             <div className="flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-xl bg-gold/15 text-gold">
                 <AlertTriangle size={18} />
