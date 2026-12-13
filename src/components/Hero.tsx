@@ -4,11 +4,72 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
 import { cn } from "@/utils/cn";
-import { BrowserFrame, CodeCard, StorefrontUI } from "./mockups";
 import { CellLabel } from "./bento";
-import { CraftIcon } from "./CraftIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * What the build log streams. Each row is a real part of the practice rather
+ * than decoration, and the mix spans interface, data, locale and tooling so the
+ * block reads as a survey of the work in one glance.
+ */
+const BUILD_LOG: Array<{
+  mark: string;
+  tone: string;
+  file: string;
+  fa: string;
+  en: string;
+  ms?: string;
+}> = [
+  {
+    mark: "+",
+    tone: "text-fresh",
+    file: "src/components/ProductCard.tsx",
+    fa: "رابط",
+    en: "UI",
+    ms: "12ms",
+  },
+  {
+    mark: "+",
+    tone: "text-fresh",
+    file: "src/lib/rtlDirection.ts",
+    fa: "راست‌چین",
+    en: "RTL",
+    ms: "3ms",
+  },
+  {
+    mark: "+",
+    tone: "text-fresh",
+    file: "app/Http/Controllers/CheckoutController.php",
+    fa: "بک‌اند",
+    en: "API",
+    ms: "8ms",
+  },
+  {
+    mark: "→",
+    tone: "text-[#E2B369]",
+    file: "db/migrations/2026_01_cafshan_orders.sql",
+    fa: "پایگاه‌داده",
+    en: "DB",
+    ms: "21ms",
+  },
+  {
+    mark: "+",
+    tone: "text-fresh",
+    file: "src/styles/tokens.css",
+    fa: "سیستم طراحی",
+    en: "Design",
+    ms: "4ms",
+  },
+  {
+    mark: "→",
+    tone: "text-[#E2B369]",
+    file: "sitemap.xml · structured data",
+    fa: "سئو",
+    en: "SEO",
+    ms: "9ms",
+  },
+];
 
 type TypeSpec = { text: string; className?: string };
 
@@ -107,34 +168,6 @@ function LoopingTitle({
         );
       })}
     </>
-  );
-}
-
-/* --------------------------- mini bento stat tiles -------------------------- */
-
-function HairlineStat({
-  value,
-  label,
-  index,
-}: {
-  value: string;
-  label: string;
-  index: string;
-}) {
-  return (
-    <div className="flex flex-col justify-between gap-3 p-4 sm:p-5">
-      <span className="font-en tabular text-[9.5px] font-semibold tracking-[0.22em] text-mute">
-        {index}
-      </span>
-      <div>
-        <div className="tabular font-en text-[1.55rem] font-extrabold leading-none tracking-[-0.03em] text-ink">
-          {value}
-        </div>
-        <div className="mt-1.5 text-[10.5px] leading-snug text-mute">
-          {label}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -328,107 +361,133 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-[1380px] px-5 pb-14 sm:px-8 sm:pb-16">
-        {/* ---------------- bento collage ---------------- */}
+        {/* ---------------- the live build log ----------------
+            Replaces the old bento collage. Where that repeated a storefront
+            card the page already shows twice below, this continues the
+            terminal metaphor the headline opens with: a console that streams
+            what the practice actually consists of. */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...ease, delay: reduce ? 0 : 0.8 }}
-          className="mt-10 grid grid-cols-6 gap-3.5 sm:mt-12 sm:gap-4 sm:grid-cols-12"
+          className="mt-12 sm:mt-14"
         >
-          {/* the shipped thing — wide */}
-          <div className="bento-card bento-rim col-span-6 flex flex-col justify-between gap-5 p-4 sm:col-span-7 sm:p-5 sm:row-span-2">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <CellLabel tone="acc">
-                  {isFa ? "آخرین محصول" : "Latest release"}
-                </CellLabel>
-                <h2
-                  className="font-display mt-2 text-[1.6rem] font-semibold leading-none text-ink sm:text-[1.9rem]"
-                  dir="ltr"
+          <div className="bento-card bento-rim bento-forest overflow-hidden">
+            {/* console chrome */}
+            <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 sm:px-5">
+              <span className="flex gap-1.5" aria-hidden>
+                <span className="size-2 rounded-full bg-[#e5766c]/70" />
+                <span className="size-2 rounded-full bg-[#e2b369]/70" />
+                <span className="size-2 rounded-full bg-fresh/70" />
+              </span>
+              <span className="font-en ms-2 text-[10px] font-medium tracking-[0.06em] text-mint/60">
+                ali@asadzadeh — {isFa ? "گزارش ساخت" : "build log"}
+              </span>
+              <span className="ms-auto flex items-center gap-1.5">
+                <span
+                  className="live-dot size-1.5 rounded-full bg-fresh"
+                  aria-hidden
+                />
+                <span className="font-en text-[8.5px] font-semibold uppercase tracking-[0.2em] text-mint/50">
+                  live
+                </span>
+              </span>
+            </div>
+
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem]">
+              {/* the log */}
+              <ol className="min-w-0 divide-y divide-white/[0.06]" dir="ltr">
+                {BUILD_LOG.map((row, i) => (
+                  <motion.li
+                    key={row.file}
+                    initial={reduce ? false : { opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{
+                      delay: reduce ? 0 : 0.05 * i,
+                      duration: 0.45,
+                      ease: EASE,
+                    }}
+                    className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03] sm:px-5"
+                  >
+                    <span className="font-en tabular shrink-0 text-[9px] text-mint/30">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={cn(
+                        "shrink-0 font-en text-[11px] font-bold",
+                        row.tone,
+                      )}
+                      aria-hidden
+                    >
+                      {row.mark}
+                    </span>
+                    <span className="font-en min-w-0 flex-1 truncate text-[11.5px] tracking-tight text-[#EAF3EC] transition-colors group-hover:text-mint">
+                      {row.file}
+                    </span>
+                    {row.ms && (
+                      <span className="font-en tabular shrink-0 text-[9.5px] text-mint/25">
+                        {row.ms}
+                      </span>
+                    )}
+                    <span className="shrink-0 text-end text-[9.5px] text-mint/40 sm:w-16">
+                      {isFa ? row.fa : row.en}
+                    </span>
+                  </motion.li>
+                ))}
+              </ol>
+
+              {/* the summary panel */}
+              <div className="flex flex-col justify-between gap-5 border-t border-white/10 p-4 sm:p-5 lg:border-s lg:border-t-0">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <CellLabel tone="mint">{isFa ? "جمع‌بندی" : "Summary"}</CellLabel>
+                    <span className="h-px flex-1 bg-white/10" aria-hidden />
+                  </div>
+                  <p className="mt-3 text-[12px] leading-[1.8] text-mint/60">
+                    {isFa
+                      ? "از رابط تا زیرساخت؛ یک محصول کامل، با یک استاندارد."
+                      : "Interface through to infrastructure — one product, one standard."}
+                  </p>
+                </div>
+
+                <dl className="my-1 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/[0.07]">
+                  {[
+                    {
+                      k: isFa ? "حوزه تخصص" : "Disciplines",
+                      v: isFa ? "۶" : "6",
+                    },
+                    {
+                      k: isFa ? "مسیر محصول" : "Product paths",
+                      v: isFa ? "۲" : "2",
+                    },
+                    { k: isFa ? "جهت‌گیری" : "Direction", v: "RTL" },
+                    { k: isFa ? "از" : "Since", v: isFa ? "۲۰۱۶" : "2016" },
+                  ].map((stat) => (
+                    <div key={stat.k} className="bg-[#08241b] px-3 py-2.5">
+                      <dt className="text-[9.5px] leading-tight text-mint/40">
+                        {stat.k}
+                      </dt>
+                      <dd className="font-en tabular mt-1 text-[15px] font-extrabold leading-none text-mint">
+                        {stat.v}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <Link
+                  to="/projects"
+                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-mint px-4 py-2.5 text-[11.5px] font-black text-forest transition-transform duration-300 hover:scale-[1.02]"
                 >
-                  Cafshan<span className="text-fresh">.</span>
-                </h2>
-                <p className="mt-2 max-w-xs text-[12.5px] leading-relaxed text-ink2">
-                  {isFa
-                    ? "فروشگاه زعفران و زرشک خراسان جنوبی — ساخته‌شده برای اعتماد در اولین نگاه."
-                    : "A saffron & barberry storefront from South Khorasan — built to earn trust on sight."}
-                </p>
-              </div>
-              <span className="hidden shrink-0 rounded-full border border-line bg-paper px-2.5 py-1 text-[9.5px] font-bold text-acc sm:inline-block">
-                {isFa ? "منتشر شده" : "Live"}
-              </span>
-            </div>
-            <Link
-              to="/projects/cafshan"
-              className="group relative -mb-6 overflow-hidden rounded-t-xl transition-transform duration-700 hover:-translate-y-1 sm:-mb-7"
-              aria-label="Cafshan case study"
-            >
-              <BrowserFrame url="cafshan — storefront">
-                <StorefrontUI compact />
-              </BrowserFrame>
-            </Link>
-          </div>
-
-          {/* code craft — tall */}
-          <div className="bento-card bento-rim col-span-6 flex flex-col p-4 sm:col-span-5 sm:p-5">
-            <CellLabel>{isFa ? "دست‌نوشته‌ها" : "The craft"}</CellLabel>
-            <p className="mt-2 text-[13px] font-bold leading-snug text-ink">
-              {isFa
-                ? "کدی که می‌شود به آن برگشت."
-                : "Code you can come back to."}
-            </p>
-            <div
-              className="relative mt-3 -mb-5 flex-1 overflow-hidden rounded-t-xl"
-              dir="ltr"
-            >
-              <CodeCard label={t.hero.codeLabel} className="h-full" />
-            </div>
-          </div>
-
-          {/* stat trio */}
-          <div className="col-span-6 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-[1.6rem] border border-line bg-card sm:col-span-5">
-            <HairlineStat
-              index="01"
-              value={isFa ? "۶" : "6"}
-              label={isFa ? "حوزه تخصص" : "Disciplines"}
-            />
-            <HairlineStat
-              index="02"
-              value={isFa ? "۲" : "2"}
-              label={isFa ? "مسیر محصول" : "Product paths"}
-            />
-            <HairlineStat
-              index="03"
-              value="RTL"
-              label={isFa ? "بومی و راست‌چین" : "Native RTL"}
-            />
-          </div>
-
-          {/* trading accent — deep forest */}
-          <Link
-            to="/trading"
-            className="bento-card bento-rim bento-deep group col-span-6 flex items-center justify-between gap-4 p-4 sm:col-span-12 sm:p-5"
-          >
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mint/15 text-mint transition-transform duration-500 group-hover:rotate-6">
-                <CraftIcon name="trading" size={17} />
-              </span>
-              <div>
-                <div className="text-[13px] font-bold text-[#F4F8F3]">
-                  {isFa ? "استراتژی‌های معاملاتی" : "Trading strategies"}
-                </div>
-                <div className="mt-0.5 text-[11px] text-mint/65">
-                  {isFa
-                    ? "Pine Script و MetaTrader — مستند، شفاف، بدون وعده سود."
-                    : "Pine Script & MetaTrader — documented, honest, no profit promises."}
-                </div>
+                  {isFa ? "دیدن کارها" : "See the work"}
+                  <Arrow
+                    size={13}
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5"
+                  />
+                </Link>
               </div>
             </div>
-            <Arrow
-              size={16}
-              className="shrink-0 text-mint/80 transition-transform duration-300 group-hover:-translate-y-0.5"
-            />
-          </Link>
+          </div>
         </motion.div>
       </div>
     </section>
