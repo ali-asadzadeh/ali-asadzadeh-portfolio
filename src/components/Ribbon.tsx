@@ -57,12 +57,16 @@ export default function Ribbon() {
       className="group/marquee relative flex overflow-hidden border-y border-line bg-card/40 py-3.5 sm:py-4"
       aria-label={isFa ? "حوزه‌های تخصص" : "Areas of expertise"}
     >
-      <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent sm:w-28" />
-      <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-16 bg-gradient-to-l from-paper to-transparent sm:w-28" />
+      {/* The fades are painted *over* the strip in the page colour, so the ends
+          dissolve into the background instead of showing a hard cut. */}
+      <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-20 bg-[linear-gradient(90deg,var(--paper)_0%,var(--paper)_18%,color-mix(in_srgb,var(--paper)_72%,transparent)_55%,transparent_100%)] sm:w-36" />
+      <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-20 bg-[linear-gradient(270deg,var(--paper)_0%,var(--paper)_18%,color-mix(in_srgb,var(--paper)_72%,transparent)_55%,transparent_100%)] sm:w-36" />
       <div
         className="expertise-marquee flex w-max items-center group-hover/marquee:[animation-play-state:paused]"
         dir="ltr"
       >
+        {/* Two identical halves: the track travels exactly -50%, so the second
+            half lands where the first began and the loop has no visible seam. */}
         {group(0)}
         {group(1)}
       </div>

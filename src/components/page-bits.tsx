@@ -26,7 +26,7 @@ export function PageHead({
   return (
     <header className="relative overflow-x-clip">
       <div className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-72 opacity-40 [mask-image:radial-gradient(55%_80%_at_75%_0%,black,transparent)]" aria-hidden />
-      <div className="relative mx-auto max-w-[1380px] px-5 pt-28 sm:px-8 sm:pt-36">
+      <div className="relative mx-auto max-w-[1380px] px-5 pt-20 sm:px-8 sm:pt-24">
         <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-x-16">
           <div className="max-w-3xl">
             <Reveal>

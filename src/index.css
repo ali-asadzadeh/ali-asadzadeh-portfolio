@@ -280,11 +280,88 @@ html[dir="rtl"] .font-display-italic {
   font-family: inherit;
   font-style: normal;
   font-variation-settings: normal;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--fresh) 55%, transparent);
-  text-decoration-thickness: 0.075em;
-  text-underline-offset: 0.16em;
-  text-decoration-skip-ink: none;
+}
+
+/* --------------------------- Accent mark (++word++) -------------------------- */
+/*
+ * The emphasis device for Persian (and a lighter one for Latin). A drawn line
+ * under a word reads as a spelling correction, so instead the word gets a
+ * typographic "plus pair" — the ++ of a markup language a developer would
+ * actually type — with cross strokes and a soft mint bloom behind the glyphs.
+ * Purely decorative, set in a pseudo-element so it never enters the text.
+ */
+.accent-mark {
+  position: relative;
+  display: inline-block;
+  /* Room on both sides so the plus pairs never touch a neighbouring word or
+     the full stop that usually follows. */
+  margin-inline: 0.62em 0.66em;
+  padding-inline: 0.16em;
+  isolation: isolate;
+}
+
+/* the bloom behind the word */
+.accent-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.08em 0 0.04em;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, var(--fresh) 16%, transparent);
+  transform: skewX(-9deg) scaleY(0.94);
+}
+
+/* the opening ++ and closing ++ */
+.accent-mark::after {
+  content: "++";
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.44em;
+  letter-spacing: 0;
+  vertical-align: super;
+  position: absolute;
+  inset-inline-end: -0.4em;
+  top: 0.3em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--fresh) 88%, var(--acc));
+}
+
+.accent-mark-open {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.44em;
+  letter-spacing: 0;
+  vertical-align: super;
+  margin-inline-end: 0.12em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--fresh) 85%, var(--acc));
+}
+
+/* on deep forest surfaces the mark switches to mint */
+.on-forest .accent-mark::before {
+  background: color-mix(in srgb, var(--mint) 20%, transparent);
+}
+.on-forest .accent-mark::after,
+.on-forest .accent-mark-open {
+  color: var(--mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accent-mark::after,
+  .accent-mark-open {
+    animation: accent-blink 6s ease-in-out infinite;
+  }
+}
+
+@keyframes accent-blink {
+  0%,
+  84%,
+  100% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.35;
+  }
 }
 
 /* ---------------------------------- Glass ---------------------------------- */

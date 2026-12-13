@@ -107,12 +107,44 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative overflow-x-clip" aria-label="Hero">
-      {/* atmosphere */}
-      <div className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-[34rem] opacity-[0.55] [mask-image:radial-gradient(60%_70%_at_70%_10%,black,transparent)]" aria-hidden />
+      {/* ---------------------------- atmosphere ---------------------------- */}
+      {/* 1. an aurora: two slow-drifting colour fields, masked so they never
+             become a flat wash across the whole page */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <motion.div
+          className="absolute -top-[18rem] end-[-12rem] size-[46rem] rounded-full blur-[70px]"
+          style={{ background: "radial-gradient(circle, rgba(57,169,130,0.30), rgba(57,169,130,0) 62%)" }}
+          animate={reduce ? undefined : { scale: [1, 1.08, 1], x: [0, -22, 0], y: [0, 18, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -top-[6rem] start-[-10rem] size-[34rem] rounded-full blur-[64px]"
+          style={{ background: "radial-gradient(circle, rgba(168,129,63,0.20), rgba(168,129,63,0) 64%)" }}
+          animate={reduce ? undefined : { scale: [1, 1.12, 1], x: [0, 26, 0] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
 
-      <div className="relative mx-auto max-w-[1380px] px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+      {/* 2. a hairline measure grid — the drawing board under the type */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[38rem] opacity-[0.5] [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+        aria-hidden
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px)",
+          backgroundSize: "clamp(80px, 8.33vw, 138px) 100%",
+        }}
+      />
+
+      {/* 3. the dot field, kept for texture */}
+      <div className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-[34rem] opacity-[0.45] [mask-image:radial-gradient(58%_70%_at_72%_8%,black,transparent)]" aria-hidden />
+
+      {/* 4. a hairline horizon that the composition sits on */}
+      <div className="pointer-events-none absolute inset-x-0 top-[26rem] hidden h-px bg-gradient-to-r from-transparent via-line to-transparent lg:block" aria-hidden />
+
+      <div className="relative mx-auto max-w-[1380px] px-5 pb-14 pt-24 sm:px-8 sm:pb-16 sm:pt-28">
         {/* ---------------- editorial masthead ---------------- */}
-        <div className="grid gap-x-10 gap-y-9 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-y-0">
+        <div className="relative grid gap-x-10 gap-y-9 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-end">
           <div>
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -134,8 +166,8 @@ export default function Hero() {
               className={cn(
                 "mt-6 text-balance font-black tracking-[-0.028em] text-ink",
                 isFa
-                  ? "text-[clamp(2.3rem,5.9vw,4.4rem)] leading-[1.24]"
-                  : "text-[clamp(2.2rem,5.2vw,4rem)] leading-[1.06]",
+                  ? "text-[clamp(2.45rem,6.6vw,5rem)] leading-[1.2]"
+                  : "text-[clamp(2.3rem,5.9vw,4.6rem)] leading-[1.02]",
               )}
             >
               <LoopingTitle
@@ -151,10 +183,10 @@ export default function Hero() {
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...ease, delay: reduce ? 0 : 0.65 }}
-              className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+              className="mt-8 grid gap-6 border-t border-line/70 pt-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8"
             >
-              <p className="max-w-md text-[14.5px] leading-[1.9] text-ink2">{t.hero.intro}</p>
-              <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <p className="max-w-lg text-[14px] leading-[1.85] text-ink2">{t.hero.intro}</p>
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   to="/projects"
                   className="group relative inline-flex h-11 items-center gap-2.5 overflow-hidden rounded-full bg-acc px-6 text-[13px] font-bold text-onacc transition-transform duration-300 hover:scale-[1.03]"
@@ -183,7 +215,7 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...ease, delay: reduce ? 0 : 0.5 }}
-            className="relative border-s-2 border-acc/45 ps-5 sm:ps-6 lg:mt-16"
+            className="relative border-s-2 border-acc/45 ps-5 sm:ps-6 lg:self-start lg:mt-1"
           >
             <div className="flex items-center gap-2.5">
               <span className="font-en text-[8.5px] font-bold uppercase tracking-[0.34em] text-acc">Editor’s note</span>
@@ -212,6 +244,22 @@ export default function Hero() {
               </span>
               <span className="text-[11px] font-bold text-ink2">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</span>
               <span className="font-en ms-auto text-[8.5px] uppercase tracking-[0.22em] text-mute">Since 2016</span>
+            </div>
+
+            {/* a quiet scroll cue closes the column */}
+            <div className="mt-12 hidden items-center gap-3 lg:flex">
+              <span className="relative h-9 w-px overflow-hidden bg-line" aria-hidden>
+                <motion.span
+                  className="absolute inset-x-0 top-0 h-3 bg-acc"
+                  animate={reduce ? undefined : { y: [0, 24, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </span>
+              <span className="font-en text-[8px] font-semibold uppercase leading-[1.9] tracking-[0.3em] text-mute/60">
+                {isFa ? "اسکرول" : "Scroll"}
+                <br />
+                2016 — 2026
+              </span>
             </div>
           </motion.aside>
         </div>

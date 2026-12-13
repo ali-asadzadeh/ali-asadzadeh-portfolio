@@ -28,7 +28,7 @@ export default function TradingPage() {
         }}
       />
       {/* hero */}
-      <div className="relative overflow-x-clip pt-24 sm:pt-28">
+      <div className="relative overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <PageHead
             index="06"

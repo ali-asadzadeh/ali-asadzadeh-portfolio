@@ -92,14 +92,17 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="order-2 flex items-center justify-between gap-5 sm:order-1 sm:justify-end">
+          {/* On phones the signature is the last thing on the page, centred and
+              on its own line. From `sm` up it moves inline to the reading end
+              of the row, keeping its original treatment. */}
+          <div className="flex flex-col gap-4 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <div className="flex items-center justify-between gap-5 sm:justify-start">
               <span className="text-[10px] text-mute">© {yearLocal} — {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}</span>
-              <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
+              <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
                 <ArrowUp size={13} />
               </a>
             </div>
-            <Signature align="center" className="order-1 w-full sm:order-2 sm:w-auto" />
+            <Signature align="center" className="w-full border-t border-line/60 pt-3.5 sm:w-auto sm:border-0 sm:pt-0" />
           </div>
         </div>
       </div>

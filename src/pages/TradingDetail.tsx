@@ -46,7 +46,7 @@ export default function TradingDetail() {
         }}
       />
 
-      <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-40">
+      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
         <Reveal>
           <Breadcrumbs
             items={[

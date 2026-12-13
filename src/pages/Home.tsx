@@ -11,6 +11,7 @@ import { articles, readingTime } from "@/data/articles";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { personLd, Seo, websiteLd } from "@/seo";
+import Accent from "@/components/Accent";
 import { cn } from "@/utils/cn";
 import { CraftIcon, type CraftIconName } from "@/components/CraftIcon";
 
@@ -57,9 +58,9 @@ export default function Home() {
           kickerEn="WHAT I ACTUALLY DO"
           title={
             isFa ? (
-              <>شش حوزه، یک <span className="font-display-italic text-acc">استاندارد</span>.</>
+              <>شش حوزه، یک <Accent className="text-acc">استاندارد</Accent>.</>
             ) : (
-              <>Six disciplines, one <span className="font-display-italic text-acc">standard</span>.</>
+              <>Six disciplines, one <Accent className="text-acc">standard</Accent>.</>
             )
           }
           lede={
@@ -226,9 +227,9 @@ export default function Home() {
               kickerEn="THE PERSON BEHIND IT"
               title={
                 isFa ? (
-                  <>در مرزِ <span className="font-display-italic text-acc">طراحی</span> و مهندسی.</>
+                  <>در مرزِ <Accent className="text-acc">طراحی</Accent> و مهندسی.</>
                 ) : (
-                  <>Where design meets <span className="font-display-italic text-acc">engineering</span>.</>
+                  <>Where design meets <Accent className="text-acc">engineering</Accent>.</>
                 )
               }
             />
@@ -378,9 +379,9 @@ export default function Home() {
           <Reveal delay={0.06}>
             <h2 className="mx-auto mt-4 max-w-2xl text-balance text-[clamp(1.7rem,3.6vw,2.7rem)] font-black leading-[1.35] tracking-tight text-[#F4F8F3]">
               {isFa ? (
-                <>پروژه بعدی شما می‌تواند از <span className="font-display-italic text-mint">همین‌جا</span> شروع شود.</>
+                <>پروژه بعدی شما می‌تواند از <Accent className="text-mint">همین‌جا</Accent> شروع شود.</>
               ) : (
-                <>Your next project starts <span className="font-display-italic text-mint">right here</span>.</>
+                <>Your next project starts <Accent className="text-mint">right here</Accent>.</>
               )}
             </h2>
           </Reveal>

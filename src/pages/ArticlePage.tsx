@@ -158,7 +158,7 @@ export default function ArticlePage() {
         <div className="h-full bg-gradient-to-r from-acc via-fresh to-mint shadow-[0_0_10px_rgba(57,169,130,0.5)] transition-[width] duration-150" style={{ width: `${progress}%` }} />
       </div>
 
-      <header className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 sm:pt-40">
+      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <Breadcrumbs
