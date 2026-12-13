@@ -295,14 +295,33 @@ export default function Hero() {
           />
         </h1>
 
-        <motion.p
+        {/* The intro is set as a statement rather than a paragraph: a hairline
+            on each side frames it like a pull quote, and the key phrases carry
+            the accents so the sentence can be read in one glance. */}
+        <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...ease, delay: reduce ? 0 : 0.7 }}
-          className="mt-8 max-w-xl text-[14.5px] leading-[1.9] text-ink2"
+          className="mt-9 flex w-full max-w-2xl items-center gap-4 sm:gap-6"
         >
-          {t.hero.intro}
-        </motion.p>
+          <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-acc/45 sm:block" aria-hidden />
+          <p className="text-[15.5px] leading-[1.75] text-balance text-ink2 sm:text-[17px] sm:leading-[1.7]">
+            {isFa ? (
+              <>
+                از <b className="font-black text-ink">طراحی رابط</b> تا{" "}
+                <b className="font-black text-ink">توسعه زیرساخت</b> — ایده‌ها را به محصولاتی{" "}
+                <b className="font-black text-acc">کاربردی، زیبا و قابل توسعه</b> تبدیل می‌کنم.
+              </>
+            ) : (
+              <>
+                From <b className="font-black text-ink">interface design</b> to{" "}
+                <b className="font-black text-ink">web infrastructure</b> — ideas become products
+                that are <b className="font-black text-acc">useful, beautiful and built to last</b>.
+              </>
+            )}
+          </p>
+          <span className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-acc/45 sm:block" aria-hidden />
+        </motion.div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -312,52 +331,27 @@ export default function Hero() {
         >
           <Link
             to="/projects"
-            className="group relative inline-flex h-11 items-center gap-2.5 overflow-hidden rounded-full bg-acc px-6 text-[13px] font-bold text-onacc transition-transform duration-300 hover:scale-[1.03]"
+            className="group relative inline-flex h-[3.15rem] items-center gap-2.5 overflow-hidden rounded-full bg-accdeep ps-5 pe-1.5 text-[13px] font-black text-onacc shadow-[0_18px_40px_-22px_rgba(6,72,53,0.85)] transition-transform duration-300 hover:scale-[1.03]"
           >
             <span
-              className="absolute inset-0 -translate-x-full bg-fresh/35 transition-transform duration-500 group-hover:translate-x-0 rtl:translate-x-full rtl:group-hover:-translate-x-0"
+              className="absolute inset-0 -translate-x-full bg-fresh/25 transition-transform duration-500 group-hover:translate-x-0 rtl:translate-x-full rtl:group-hover:-translate-x-0"
               aria-hidden
             />
-            <FolderGit2 size={15} className="relative" />
-            <span className="relative">{t.hero.ctaWork}</span>
+            <FolderGit2 size={16} className="relative" />
+            <span className="relative whitespace-nowrap">{t.hero.ctaWork}</span>
+            <span className="relative ms-1.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-mint text-forest transition-transform duration-300 group-hover:rotate-45">
+              <Arrow size={14} />
+            </span>
           </Link>
           <Link
             to="/contact"
-            className="group inline-flex h-11 items-center gap-2 text-[13px] font-bold text-ink"
+            className="group inline-flex h-[3.15rem] items-center gap-2.5 rounded-full border border-line bg-card/60 ps-5 pe-4 text-[13px] font-bold text-ink transition-colors duration-300 hover:border-acc hover:text-acc"
           >
-            <span className="link-line">{t.hero.ctaStart}</span>
-            <span className="flex size-8 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:border-acc group-hover:bg-acc group-hover:text-onacc">
-              <Arrow size={13} />
-            </span>
+            <span>{t.hero.ctaStart}</span>
+            <Arrow size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
           </Link>
         </motion.div>
 
-        {/* a quiet status line closes the composition */}
-        <motion.ul
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ ...ease, delay: reduce ? 0 : 0.9 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-9"
-        >
-          {(isFa
-            ? [
-                { k: "از ۲۰۱۶", v: "در حال ساختن" },
-                { k: "بیرجند", v: "خراسان جنوبی" },
-                { k: "RTL", v: "بومی، نه الحاقی" },
-              ]
-            : [
-                { k: "Since 2016", v: "still shipping" },
-                { k: "Birjand", v: "South Khorasan" },
-                { k: "RTL", v: "native, not retrofitted" },
-              ]
-          ).map((item) => (
-            <li key={item.k} className="flex items-center gap-2 text-[10.5px]">
-              <span className="size-1 rounded-full bg-fresh/70" aria-hidden />
-              <span className="font-bold text-ink2">{item.k}</span>
-              <span className="text-mute">{item.v}</span>
-            </li>
-          ))}
-        </motion.ul>
       </div>
 
       <div className="relative mx-auto max-w-[1380px] px-5 pb-14 sm:px-8 sm:pb-16">

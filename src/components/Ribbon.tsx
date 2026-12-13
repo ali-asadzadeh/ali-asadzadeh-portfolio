@@ -54,9 +54,29 @@ export default function Ribbon() {
 
   return (
     <section
-      className="group/marquee relative flex overflow-hidden border-y border-line bg-card/40 py-3.5 sm:py-4"
+      // The bands are given a diagonal cut. A rotating/skewing wrapper would
+      // slice the text and need bleed beyond the section, so instead the whole
+      // band is clipped with a slanted top and bottom edge — the type itself
+      // stays perfectly horizontal and legible, only the frame is raked.
+      className="group/marquee relative flex overflow-hidden bg-card/50 py-9 sm:py-11"
       aria-label={isFa ? "حوزه‌های تخصص" : "Areas of expertise"}
+      style={{
+        clipPath:
+          "polygon(0 0, 100% 1.4rem, 100% 100%, 0 calc(100% - 1.4rem))",
+      }}
     >
+      {/* Two slanted hairlines trace the cut, so the diagonal reads as drawn
+          rather than cropped. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-acc/30 to-transparent"
+        style={{ transform: "rotate(0.72deg)", transformOrigin: "left top" }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-acc/30 to-transparent"
+        style={{ transform: "rotate(-0.72deg)", transformOrigin: "left bottom" }}
+        aria-hidden
+      />
       {/* The fades are painted *over* the strip in the page colour, so the ends
           dissolve into the background instead of showing a hard cut. */}
       <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-20 bg-[linear-gradient(90deg,var(--paper)_0%,var(--paper)_18%,color-mix(in_srgb,var(--paper)_72%,transparent)_55%,transparent_100%)] sm:w-36" />
