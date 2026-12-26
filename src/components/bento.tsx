@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/utils/cn";
+import { gsap, reduceMotion } from "@/utils/gsap";
 import { Reveal } from "./primitives";
+import { useApp } from "@/app-context";
+import { faDigits } from "@/utils/digits";
 
 /* ------------------------------- Bento grid -------------------------------- */
 
@@ -18,8 +21,49 @@ export function Bento({
   children: ReactNode;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The cells rise in one after another as the grid reaches the viewport.
+  // Same observer approach as Reveal, so a grid that is already above the
+  // viewport after a route change still shows.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || reduceMotion()) return;
+    const tween = gsap.fromTo(
+      Array.from(el.children),
+      { y: 34, autoAlpha: 0, scale: 0.985 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        scale: 1,
+        duration: 0.95,
+        ease: "power3.out",
+        stagger: 0.09,
+        clearProps: "transform,visibility,opacity",
+        paused: true,
+      },
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
+            tween.play();
+            io.disconnect();
+          }
+        }
+      },
+      { rootMargin: "0px 0px -14% 0px", threshold: 0 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      tween.kill();
+    };
+  }, []);
+
   return (
     <div
+      ref={ref}
       className={cn(
         "grid gap-3.5 sm:gap-4",
         // Six columns on phones and tablets, twelve from lg up. The fractional
@@ -86,11 +130,11 @@ export function BentoCell({
  * one is exactly the ragged rhythm the bento layout is meant to avoid.
  */
 const SPAN = {
-  2: "col-span-6 lg:col-span-2",
-  3: "col-span-6 lg:col-span-3",
-  4: "col-span-6 lg:col-span-4",
+  2: "col-span-3 lg:col-span-2",
+  3: "col-span-3 lg:col-span-3",
+  4: "col-span-3 lg:col-span-4",
   5: "col-span-6 lg:col-span-5",
-  6: "col-span-6 lg:col-span-6",
+  6: "col-span-3 lg:col-span-6",
   7: "col-span-6 lg:col-span-7",
   8: "col-span-6 lg:col-span-8",
   12: "col-span-6 lg:col-span-12",
@@ -172,6 +216,7 @@ export function EditorialHead({
   action?: ReactNode;
   className?: string;
 }) {
+  const { isFa } = useApp();
   return (
     <div
       className={cn(
@@ -189,12 +234,12 @@ export function EditorialHead({
         >
           {index && (
             <span className={cn("tabular font-en text-[11px] tracking-[0.18em]", invert ? "text-mint/60" : "text-mute")}>
-              {index}
+              {isFa ? faDigits(index) : index}
             </span>
           )}
           <span className={cn("h-px w-7", invert ? "bg-mint/50" : "bg-acc/55")} aria-hidden />
           <span className={cn("tracking-tight", invert ? "text-mint" : "text-acc")}>{kicker}</span>
-          {kickerEn && (
+          {kickerEn && !isFa && (
             <span
               className={cn(
                 "font-en text-[10px] font-medium uppercase tracking-[0.26em]",

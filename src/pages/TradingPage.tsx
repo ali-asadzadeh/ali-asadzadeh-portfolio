@@ -7,6 +7,7 @@ import { Bento, BentoCell, CellLabel, EditorialHead } from "@/components/bento";
 import { PageHead } from "@/components/page-bits";
 import { tradingProducts, upcomingMetaTrader } from "@/data/products";
 import { breadcrumbLd, Seo } from "@/seo";
+import { faDigits } from "@/utils/digits";
 
 export default function TradingPage() {
   const { isFa } = useApp();
@@ -19,7 +20,7 @@ export default function TradingPage() {
           path: "/trading",
           titleFa: "استراتژی‌های معاملاتی — علی اسدزاده",
           titleEn: "Trading Tools & Strategies — Ali Asadzadeh",
-          descFa: "ابزارها و استراتژی‌های معاملاتی توسعه‌یافته با Pine Script و MetaTrader؛ با مستندات شفاف، منطق مشخص و سلب مسئولیت کامل.",
+          descFa: "ابزارها و استراتژی‌های معاملاتی توسعه‌یافته با پاین‌اسکریپت و متاتریدر؛ با مستندات شفاف، منطق مشخص و سلب مسئولیت کامل.",
           descEn: "Trading strategies and tools built with Pine Script and MetaTrader — documented logic, clear licensing, and honest risk disclosure.",
           jsonLd: [breadcrumbLd([
             { name: isFa ? "خانه" : "Home", path: "/" },
@@ -43,8 +44,8 @@ export default function TradingPage() {
           <Bento className="mt-12 sm:mt-14">
             <BentoCell span={7} tone="deep" className="justify-between p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <CellLabel tone="mint">BTC/USDT · EA</CellLabel>
-                <span className="font-en rounded-full bg-white/10 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-mint">LIVE LOGIC</span>
+                <CellLabel tone="mint">{isFa ? "بیت‌کوین/تتر · اکسپرت" : "BTC/USDT · EA"}</CellLabel>
+                <span className="font-en rounded-full bg-white/10 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-mint">{isFa ? "منطق زنده" : "LIVE LOGIC"}</span>
               </div>
               <div className="mt-6">
                 <CandleCard className="!rotate-0" />
@@ -53,7 +54,7 @@ export default function TradingPage() {
                 {[
                   { k: isFa ? "قواعد ورود" : "Entry rules", v: "3" },
                   { k: isFa ? "مدیریت ریسک" : "Risk rules", v: "2" },
-                  { k: isFa ? "بک‌تست" : "Backtests", v: "1,240" },
+                  { k: isFa ? "بک‌تست" : "Backtests", v: isFa ? "۱٬۲۴۰" : "1,240" },
                 ].map((m) => (
                   <span key={m.k} className="flex items-baseline gap-2">
                     <span className="tabular font-en text-[15px] font-bold text-mint">{m.v}</span>
@@ -72,8 +73,8 @@ export default function TradingPage() {
                 </p>
                 <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
                   {[
-                    { k: isFa ? "زبان" : "Language", v: "Pine Script" },
-                    { k: isFa ? "پلتفرم" : "Platform", v: "TradingView" },
+                    { k: isFa ? "زبان" : "Language", v: isFa ? "پاین‌اسکریپت" : "Pine Script" },
+                    { k: isFa ? "پلتفرم" : "Platform", v: isFa ? "تریدینگ‌ویو" : "TradingView" },
                   ].map((d) => (
                     <div key={d.k} className="bg-paper2 px-3 py-2.5">
                       <dt className="text-[10px] text-mute">{d.k}</dt>
@@ -122,7 +123,7 @@ export default function TradingPage() {
       </div>
 
       {/* products */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8" aria-label={isFa ? "محصولات" : "Products"}>
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8" aria-label={isFa ? "محصولات" : "Products"}>
         <Reveal>
           <EditorialHead
             kicker={isFa ? "محصولات" : "Products"}
@@ -143,7 +144,7 @@ export default function TradingPage() {
                       {c.tagline}
                     </span>
                     <span className="font-en rounded-md border border-line px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-mute" dir="ltr">
-                      {p.platform === "tradingview-pine" ? "TradingView · Pine Script" : "MetaTrader · EA"}
+                      {p.platform === "tradingview-pine" ? (isFa ? "تریدینگ‌ویو · پاین‌اسکریپت" : "TradingView · Pine Script") : (isFa ? "متاتریدر · اکسپرت" : "MetaTrader · EA")}
                     </span>
                   </div>
                   <h3 className="mt-6 text-xl font-black tracking-tight text-ink sm:text-2xl">{c.name}</h3>
@@ -237,7 +238,7 @@ export default function TradingPage() {
                 { n: "۳/۳", fa: "پرداخت و تحویل فایل‌ها به‌همراه راهنمای نصب", en: "Payment, delivery and the setup guide" },
               ].map((s, i) => (
                 <div key={s.en} className="relative">
-                  <span className="font-en text-[10px] font-bold tracking-[0.2em] text-fresh">STEP {i + 1}</span>
+                  <span className="font-en text-[10px] font-bold tracking-[0.2em] text-fresh">{isFa ? `مرحله ${faDigits(i + 1)}` : `STEP ${i + 1}`}</span>
                   <p className="mt-2.5 text-[13.5px] font-medium leading-relaxed text-ink">{isFa ? s.fa : s.en}</p>
                 </div>
               ))}

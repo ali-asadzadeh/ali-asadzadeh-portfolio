@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Send, Sun, UserRound } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LayoutDashboard, Moon, Send, Sun, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useApp } from "@/app-context";
@@ -31,11 +31,11 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
       <BrandMark compact className="transition-transform duration-500 group-hover:rotate-6" />
       {!compact && (
         <span className="leading-none">
-          <span className="block text-[15px] font-black tracking-tight text-ink">
+          <span className="block whitespace-nowrap text-[15px] font-black tracking-tight text-ink">
             {isFa ? "علی اسدزاده" : "Ali Asadzadeh"}
           </span>
-          <span className="font-en mt-1 block text-[8px] font-semibold uppercase tracking-[0.3em] text-mute">
-            {isFa ? "Ali Asadzadeh" : "Digital Craft"}
+          <span className="font-en mt-1 hidden whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.3em] text-mute 2xl:block">
+            Software &amp; Trading Tools
           </span>
         </span>
       )}
@@ -75,13 +75,13 @@ export function LangToggle({ className }: { className?: string }) {
   return (
     <button
       onClick={toggleLang}
-      aria-label="Switch language / تغییر زبان"
+      aria-label={lang === "fa" ? "تغییر زبان" : "Switch language"}
       className={cn(
         "flex h-9 items-center gap-1 rounded-full border border-line px-1.5 text-[11px] font-bold transition-colors duration-300 hover:border-acc",
         className,
       )}
     >
-      <span className={cn("rounded-full px-2.5 py-1 transition-colors duration-300", lang === "fa" ? "bg-acc text-onacc" : "text-mute")}>فا</span>
+      <span className={cn("rounded-full px-2.5 py-1 transition-colors duration-300", lang === "fa" ? "bg-acc text-onacc" : "text-mute")}>{lang === "fa" ? "فا" : "FA"}</span>
       <span className={cn("font-en rounded-full px-2.5 py-1 transition-colors duration-300", lang === "en" ? "bg-acc text-onacc" : "text-mute")}>EN</span>
     </button>
   );
@@ -91,6 +91,8 @@ export default function Nav() {
   const { isFa } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hoverTo, setHoverTo] = useState<string | null>(null);
+  const reduce = useReducedMotion();
   const location = useLocation();
 
   useEffect(() => {
@@ -131,52 +133,71 @@ export default function Nav() {
             <Wordmark />
           </div>
 
-          <nav className="relative hidden items-center gap-1 xl:flex" aria-label="Main">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                className="relative px-3.5 py-2 text-[13px] font-bold"
-              >
-                {({ isActive }) => (
-                  <span className={cn("inline-flex items-center transition-[gap,color] duration-300", isActive ? "gap-1.5 text-acc" : "gap-1 text-ink2 hover:text-ink")}>
-                    <span className={cn("flex size-4.5 items-center justify-center transition-colors duration-300", isActive ? "text-acc" : "text-mute")}>
-                      <CraftIcon name={item.icon} size={14} className="shrink-0" />
-                    </span>
-                    <span className="relative pb-1">
-                      {isFa ? item.fa : item.en}
+          <nav className="relative hidden items-center gap-1 xl:flex" aria-label="Main" onPointerLeave={() => setHoverTo(null)}>
+            {NAV_ITEMS.map((item) => {
+              const hovered = hoverTo === item.to;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === "/"}
+                  onPointerEnter={() => setHoverTo(item.to)}
+                  onFocus={() => setHoverTo(item.to)}
+                  onBlur={() => setHoverTo(null)}
+                  className="group relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-2.5 text-[14.5px] font-bold"
+                >
+                  {({ isActive }) => (
+                    <>
+                      {/* Active: a filled pill that glides to the current page (no underline). */}
                       {isActive && (
-                        <motion.svg
-                          layoutId="public-nav-ink-line"
-                          viewBox="0 0 100 10"
-                          preserveAspectRatio="none"
-                          className="pointer-events-none absolute -bottom-1 inset-x-0 h-[9px] w-full overflow-visible text-acc"
+                        <motion.span
+                          layoutId="public-nav-active"
                           aria-hidden
-                        >
-                          <motion.path
-                            d="M3 6.7C18 7.8 30 4.2 46 5.7S71 7.9 97 4.8"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.55"
-                            strokeLinecap="round"
-                            vectorEffect="non-scaling-stroke"
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            animate={{ pathLength: 1, opacity: 0.95 }}
-                            transition={{ pathLength: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.2 } }}
-                          />
-                        </motion.svg>
+                          className="pointer-events-none absolute inset-0 rounded-full border border-acc/25 bg-acc/10 shadow-[inset_0_1px_0_var(--glass-edge)]"
+                          transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                        />
                       )}
-                    </span>
-                  </span>
-                )}
-              </NavLink>
-            ))}
+                      {/* Hover: one glass pill that glides between items. */}
+                      <AnimatePresence>
+                        {hovered && (
+                          <motion.span
+                            layoutId="public-nav-hover"
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 rounded-full border border-linesoft bg-mintfill/60 shadow-[inset_0_1px_0_var(--glass-edge)]"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                          />
+                        )}
+                      </AnimatePresence>
+                      <span className={cn("relative inline-flex items-center transition-[gap,color] duration-300", isActive ? "gap-1 text-acc" : "gap-0.5 text-ink2 group-hover:text-ink")}>
+                        <span className={cn("hidden size-4 items-center justify-center transition-colors duration-300 xl:flex", isActive ? "text-acc" : "text-mute group-hover:text-acc")}>
+                          <CraftIcon name={item.icon} size={15} className="shrink-0" />
+                        </span>
+                        <span className="relative pb-1">
+                          {isFa ? item.fa : item.en}
+                        </span>
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
 
           <div className="relative flex items-center gap-2">
             <LangToggle className="hidden border-linesoft bg-card/45 sm:flex" />
             <ThemeToggle className="border-linesoft bg-card/45" />
+            {/* Admin entry: a dashboard glyph beside the account icon. Unauthenticated visitors are sent to sign-in. */}
+            <Link
+              to="/admin"
+              aria-label={isFa ? "ورود به پنل مدیریت" : "Admin panel"}
+              title={isFa ? "ورود به پنل مدیریت" : "Admin panel"}
+              className="hidden size-9 items-center justify-center rounded-full border border-linesoft bg-card/45 text-ink2 transition-all duration-300 hover:-translate-y-0.5 hover:border-acc hover:text-acc xl:flex"
+            >
+              <LayoutDashboard size={16} />
+            </Link>
             <Link
               to="/account"
               aria-label={isFa ? "حساب کاربری" : "My account"}
@@ -188,7 +209,7 @@ export default function Nav() {
             <Link
               to="/contact"
               className={cn(
-                "hidden h-9 items-center gap-2 rounded-full ps-1.5 pe-4 text-[12.5px] font-bold transition-all duration-300 md:flex",
+                "hidden h-9 items-center gap-2 whitespace-nowrap rounded-full ps-1.5 pe-4 text-[12.5px] font-bold transition-all duration-300 md:flex",
                 location.pathname === "/contact"
                   ? "bg-acc text-onacc"
                   : "bg-accdeep text-mint hover:scale-[1.03]",

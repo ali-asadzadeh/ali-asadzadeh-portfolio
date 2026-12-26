@@ -24,7 +24,8 @@ const TABS: TabItem[] = [
 
 /**
  * Floating glass bottom tab bar for phones & tablets.
- * - Same glass language as the floating header (paper/78, blur, specular line).
+ * - Every tab shows its icon with its name underneath, so the destination is
+ *   clear without a tap or a hover.
  * - Pinned: it stays put through the whole scroll so navigation is always one
  *   tap away. Only the entrance is animated.
  * - Sits under the full-screen mobile menu (z-80) so the deck always wins.
@@ -42,26 +43,19 @@ export default function MobileTabBar() {
       style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       aria-label={isFa ? "ناوبری پایین" : "Bottom navigation"}
     >
-      <div
-        className={cn(
-          "glass glass-tint relative mx-auto max-w-md overflow-hidden rounded-[1.45rem] px-2 py-2",
-        )}
-      >
+      <div className="glass glass-tint relative mx-auto max-w-md overflow-hidden rounded-[1.45rem] px-1.5 py-1.5">
         <div
           className="pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25"
           aria-hidden
         />
 
-        <div className="relative flex items-stretch justify-between gap-0.5 xs:gap-1">
+        <div className="relative flex items-stretch justify-between gap-0.5">
           {TABS.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className="group/tab flex flex-1 min-w-0">
+            <NavLink key={item.to} to={item.to} end={item.end} className="group/tab flex min-w-0 flex-1">
               {({ isActive }) => (
                 <span
                   className={cn(
-                    // The compact bar shows icons only; the label is an overlay
-                    // that appears on hover/focus, so the bar stays short while
-                    // the name is still one gesture away.
-                    "relative flex w-full min-w-0 flex-col items-center justify-center rounded-xl px-0.5 py-2.5 transition-all duration-300 active:scale-95 xs:px-1",
+                    "relative flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-2 transition-colors duration-300 active:scale-95",
                     isActive ? "text-onacc" : "text-mute hover:text-ink2",
                   )}
                 >
@@ -74,26 +68,9 @@ export default function MobileTabBar() {
                     />
                   )}
                   <span className="relative flex items-center justify-center">
-                    <span className="xs:hidden">
-                      <CraftIcon name={item.icon} size={18} />
-                    </span>
-                    <span className="hidden xs:block">
-                      <CraftIcon name={item.icon} size={20} />
-                    </span>
+                    <CraftIcon name={item.icon} size={18} />
                   </span>
-                  {/* Label tooltip: appears above the icon on hover/focus. It must
-                      live inside the bar (which is `overflow-hidden`), so it floats
-                      over the icon rather than dropping below the bar. */}
-                  <span
-                    className={cn(
-                      "pointer-events-none absolute bottom-[calc(100%-2px)] start-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap",
-                      "rounded-md px-2 py-[3px] text-[9px] font-bold leading-[1.5]",
-                      "bg-accdeep text-mint shadow-[0_6px_18px_-8px_rgba(0,0,0,0.45)]",
-                      "opacity-0 transition-[opacity,transform] duration-200",
-                      "group-hover/tab:translate-y-0 group-hover/tab:opacity-100",
-                      "group-focus-visible/tab:translate-y-0 group-focus-visible/tab:opacity-100",
-                    )}
-                  >
+                  <span className="relative block max-w-full whitespace-nowrap text-[10px] font-bold leading-[1.5] pb-px">
                     {isFa ? item.fa : item.en}
                   </span>
                 </span>

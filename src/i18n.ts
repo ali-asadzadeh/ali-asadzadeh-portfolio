@@ -27,7 +27,7 @@ export const fa = {
     "توسعه بک‌اند",
     "فروشگاه اینترنتی",
     "سئو و بهینه‌سازی",
-    "ابزارهای ترید",
+    "توسعه ابزارهای معاملاتی",
     "ربات‌های پیام‌رسان",
   ],
   about: {
@@ -72,7 +72,7 @@ export const fa = {
       { t: "\n  </Card>\n);", c: "tx" },
     ],
     serpTitle: "کافشان | زعفران، زرشک و عناب اصیل خراسان جنوبی",
-    serpUrl: "cafshan › products › saffron",
+    serpUrl: "کافشان › محصولات › زعفران",
     serpDesc: "خرید مستقیم زعفران سرگل، زرشک پفکی و عناب درجه یک از تولیدکنندگان خراسان جنوبی با ارسال سریع.",
     seoMetrics: [
       { k: "Performance", v: "۹۸" },
@@ -84,7 +84,7 @@ export const fa = {
       { m: "POST", p: "/api/orders", s: "201 Created" },
       { m: "GET", p: "/api/orders/{id}", s: "200 OK" },
     ],
-    candleLabel: "BTC/USDT — استراتژی خودکار",
+    candleLabel: "بیت‌کوین/تتر — استراتژی خودکار",
     chatLabel: "ربات فروش تلگرام",
   },
 };
@@ -121,7 +121,7 @@ export const en: Dict = {
     "Backend Development",
     "E-commerce",
     "SEO & Optimization",
-    "Trading Tools",
+    "Trading Tools Development",
     "Messaging Bots",
   ],
   about: {
@@ -166,7 +166,7 @@ export const en: Dict = {
       { t: "\n  </Card>\n);", c: "tx" },
     ],
     serpTitle: "Cafshan | Saffron, Barberry & Jujube of South Khorasan",
-    serpUrl: "cafshan › products › saffron",
+    serpUrl: "کافشان › محصولات › زعفران",
     serpDesc: "Buy Sargol saffron, puffed barberry and premium jujube directly from South Khorasan producers, fast delivery.",
     seoMetrics: [
       { k: "Performance", v: "98" },

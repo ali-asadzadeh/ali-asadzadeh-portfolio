@@ -8,6 +8,7 @@ import { Bento, BentoCell, BentoLink, CellLabel } from "@/components/bento";
 import { CraftIcon, type CraftIconName } from "@/components/CraftIcon";
 import { projects, worksSeoMeta } from "@/data/projects";
 import { breadcrumbLd, Seo } from "@/seo";
+import { faDigits } from "@/utils/digits";
 
 export default function ProjectsPage() {
   const { isFa, lang } = useApp();
@@ -36,20 +37,20 @@ export default function ProjectsPage() {
           : "Instead of a long, shallow list, I prefer going deep — real projects with their details, challenges and solutions."}
       />
 
-      <section className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 sm:py-16" aria-label={isFa ? "پروژه شاخص" : "Featured project"}>
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-16" aria-label={isFa ? "پروژه شاخص" : "Featured project"}>
         <Bento>
           {/* visual pair */}
           <BentoCell span={7} className="justify-between p-4 sm:p-5">
             <div className="dotgrid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(70%_60%_at_50%_20%,black,transparent)]" aria-hidden />
             <div className="relative flex items-center justify-between">
-              <CellLabel tone="acc">01 / CASE STUDY — {cafshan.year}</CellLabel>
+              <CellLabel tone="acc">{isFa ? `۰۱ / مطالعه موردی — ${faDigits(cafshan.year)}` : `01 / CASE STUDY — ${cafshan.year}`}</CellLabel>
               <span className="rounded-full border border-line bg-paper px-2.5 py-1 text-[9.5px] font-bold text-acc">{isFa ? "منتشر شده" : "Live"}</span>
             </div>
             <Link to={`/projects/${cafshan.slug}`} className="relative mt-5 block transition-transform duration-700 hover:-translate-y-1" aria-label="Cafshan storefront">
               <span className="mb-2 inline-block rounded-full border border-line bg-paper px-2.5 py-1 text-[9.5px] font-bold text-acc">
                 {isFa ? "تم روشن و تاریک" : "Light & dark themes"}
               </span>
-              <BrowserFrame url="cafshan — saffron · barberry · jujube">
+              <BrowserFrame url={isFa ? "کافشان · زعفران، زرشک، عناب" : "cafshan — saffron · barberry · jujube"}>
                 <StorefrontUI />
               </BrowserFrame>
             </Link>
@@ -60,7 +61,7 @@ export default function ProjectsPage() {
             <div>
               <CellLabel>{isFa ? "مطالعه موردی" : "Case study"}</CellLabel>
               <h2 className="font-display mt-3 text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-[0.92] tracking-[-0.025em] text-ink" dir="ltr">
-                Cafshan<span className="text-fresh">.</span>
+                {isFa ? "کافشان" : "Cafshan"}<span className="text-fresh">.</span>
               </h2>
               <p className="mt-3 text-[12.5px] font-bold leading-relaxed text-acc">{c.tag}</p>
               <p className="mt-4 text-[13.5px] leading-[1.9] text-ink2">{c.summary}</p>
@@ -96,12 +97,12 @@ export default function ProjectsPage() {
               <h2 className="text-[13px] font-black uppercase tracking-[0.14em] text-ink">
                 {isFa ? "در صف انتشار" : "Next in line"}
               </h2>
-              <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">Honest pipeline</span>
+              <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">{isFa ? "مسیر شفاف" : "Honest pipeline"}</span>
             </div>
           </Reveal>
           <Bento className="mt-4">
             {[
-              { fa: "ابزارهای ترید و اتوماسیون", en: "Trading & automation tools", d: { fa: "استراتژی‌های Pine Script و اکسپرت‌های MetaTrader؛ مستندات آن‌ها در بخش استراتژی‌های معاملاتی منتشر می‌شود.", en: "Pine Script strategies and MetaTrader EAs — documented in the trading section." }, to: "/trading", icon: "trading" as CraftIconName },
+              { fa: "ابزارهای ترید و اتوماسیون", en: "Trading & automation tools", d: { fa: "استراتژی‌های پاین‌اسکریپت و اکسپرت‌های متاتریدر؛ مستندات آن‌ها در بخش استراتژی‌های معاملاتی منتشر می‌شود.", en: "Pine Script strategies and MetaTrader EAs — documented in the trading section." }, to: "/trading", icon: "trading" as CraftIconName },
               { fa: "ربات‌های پیام‌رسان", en: "Messaging bots", d: { fa: "ربات‌های تلگرام، بله و اینستاگرام برای پاسخ‌گویی و فروش؛ مطالعات موردی پس از انتشار اینجا اضافه می‌شوند.", en: "Telegram, Bale and Instagram bots; case studies will be added here after release." }, to: "/services", icon: "bot" as CraftIconName },
               { fa: "همکاری‌های تازه", en: "New engagements", d: { fa: "پروژه‌های فعلی پس از اتمام و با اجازه‌ی کارفرما با جزئیات کامل معرفی می‌شوند — نه قبل از آن.", en: "Current projects will be presented with full detail once finished — and with the client's permission, not before." }, to: "/contact", icon: "services" as CraftIconName },
             ].map((slot, i) => (
@@ -110,7 +111,7 @@ export default function ProjectsPage() {
                   <span className="flex size-9 items-center justify-center rounded-xl bg-paper text-acc">
                     <CraftIcon name={slot.icon} size={16} />
                   </span>
-                  <span className="font-en text-[9.5px] font-semibold tracking-[0.2em] text-mute">0{i + 2} / NEXT</span>
+                  <span className="font-en text-[9.5px] font-semibold tracking-[0.2em] text-mute">{isFa ? `۰${faDigits(i + 2)} / بعدی` : `0${i + 2} / NEXT`}</span>
                 </div>
                 <div className="mt-6">
                   <h3 className="text-[15px] font-black leading-snug tracking-tight text-ink">{isFa ? slot.fa : slot.en}</h3>

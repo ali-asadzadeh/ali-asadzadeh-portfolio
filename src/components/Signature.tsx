@@ -5,7 +5,8 @@ import { cn } from "@/utils/cn";
 import { CraftIcon } from "./CraftIcon";
 
 /**
- * The footer signature: "Design & Development Team . Ali Asadzadeh".
+ * The footer signature: "Design & Development · Ali Asadzadeh". Always Latin text,
+ * set in the Latin font in both languages (a brand line, like the logo).
  *
  * Two behaviours, both requested explicitly:
  *  - the golden hairline under the name is revealed on hover (no hover, no line);
@@ -95,9 +96,9 @@ export default function Signature({
         <CraftIcon name="frontend" size={14} />
       </motion.span>
 
-      <p className="font-en text-[10px] leading-none sm:text-[11px]">
+      <p className="font-en text-[10px] leading-none sm:text-[11px]" style={{ fontFamily: "var(--font-en)" }}>
         <span className={cn("font-medium tracking-[0.01em]", invert ? "text-mint/45" : "text-mute")}>
-          Design &amp; Development Team <span className={invert ? "text-mint/30" : "text-mute/60"}>.</span>{" "}
+          {"Design & Development"} <span className={invert ? "text-mint/30" : "text-mute/60"}>·</span>{" "}
         </span>
 
         <span
@@ -116,7 +117,7 @@ export default function Signature({
             )}
             style={{ transformOrigin: "top center", willChange: "transform" }}
           >
-            Ali Asadzadeh
+            {"Ali Asadzadeh"}
           </motion.span>
 
           {/* The hairline lives under the name and only surfaces on hover. */}

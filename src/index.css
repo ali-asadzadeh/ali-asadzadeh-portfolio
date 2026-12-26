@@ -488,8 +488,22 @@ a:hover > .link-line::after {
   }
 }
 
+@keyframes expertise-band-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The band fades in after a short pause on load; the belt starts moving once it is visible. */
+.expertise-band {
+  animation: expertise-band-in 1.6s ease-out 0.8s both;
+}
+
 .expertise-marquee {
-  animation: expertise-marquee 42s linear infinite;
+  animation: expertise-marquee 64s linear infinite 2.2s;
   will-change: transform;
   backface-visibility: hidden;
 }
@@ -505,8 +519,36 @@ a:hover > .link-line::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .expertise-band {
+    animation: none !important;
+    opacity: 1 !important;
+  }
   .expertise-marquee {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* Persian (RTL) pages: anything marked font-en that carries Persian text uses the Persian font. */
+html[dir="rtl"] .font-en {
+  font-family: var(--font-fa);
+}
+
+/* Persian chart and cover labels inside SVG use the Persian font too. */
+html[dir="rtl"] svg text {
+  font-family: var(--font-fa);
+}
+
+/* Phones: no text below 12px. Tiny labels were hard to read. */
+@media (max-width: 639px) {
+  .text-\[8px\],
+  .text-\[8\.5px\],
+  .text-\[9px\],
+  .text-\[9\.5px\],
+  .text-\[10px\],
+  .text-\[10\.5px\],
+  .text-\[11px\],
+  .text-\[11\.5px\] {
+    font-size: 12px;
   }
 }

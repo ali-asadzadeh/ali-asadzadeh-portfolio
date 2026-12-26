@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/page-bits";
 import { Kicker, Reveal } from "@/components/primitives";
 import { projects } from "@/data/projects";
 import { breadcrumbLd, Seo } from "@/seo";
+import { faDigits } from "@/utils/digits";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -33,7 +34,7 @@ export default function ProjectDetail() {
         }}
       />
 
-      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
+      <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
           <Breadcrumbs
             items={[
@@ -50,7 +51,7 @@ export default function ProjectDetail() {
             </Reveal>
             <Reveal delay={0.1}>
               <h1 className="font-en mt-4 text-5xl font-black tracking-tight text-ink sm:text-7xl" dir="ltr">
-                Cafshan<span className="text-fresh">.</span>
+                {isFa ? "کافشان" : "Cafshan"}<span className="text-fresh">.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.14}>
@@ -62,7 +63,7 @@ export default function ProjectDetail() {
               {[
                 [isFa ? "نوع" : "Type", isFa ? "فروشگاهی" : "E-commerce"],
                 [isFa ? "وضعیت" : "Status", isFa ? "منتشر شده" : "Live"],
-                [isFa ? "سال" : "Year", project.year],
+                [isFa ? "سال" : "Year", isFa ? faDigits(project.year) : project.year],
               ].map(([k, v]) => (
                 <div key={k as string} className="min-w-0 bg-card px-2 py-4 sm:px-3">
                   <dt className="text-[10px] text-mute">{k}</dt>
@@ -84,7 +85,7 @@ export default function ProjectDetail() {
                 {isFa ? "تم روشن" : "Light theme"}
               </span>
               <div className="-rotate-[0.6deg]">
-                <BrowserFrame url="cafshan — storefront · RTL">
+                <BrowserFrame url={isFa ? "فروشگاه کافشان · راست‌چین" : "cafshan — storefront · RTL"}>
                   <StorefrontUI />
                 </BrowserFrame>
               </div>
@@ -101,7 +102,7 @@ export default function ProjectDetail() {
                 {isFa ? "تم تاریک" : "Dark theme"}
               </span>
               <div className="rotate-[1.4deg]">
-                <BrowserFrame url="cafshan — dark theme" dark>
+                <BrowserFrame url={isFa ? "کافشان · تم تاریک" : "cafshan — dark theme"} dark>
                   <StorefrontUI dark compact />
                 </BrowserFrame>
               </div>
@@ -158,7 +159,7 @@ export default function ProjectDetail() {
             <div className="lg:sticky lg:top-28 space-y-5">
               <Reveal delay={0.1}>
                 <div className="rounded-3xl border border-line bg-card p-7">
-                  <h3 className="font-en text-[10px] font-semibold uppercase tracking-[0.26em] text-mute">Stack & craft</h3>
+                  <h3 className="font-en text-[10px] font-semibold uppercase tracking-[0.26em] text-mute">{isFa ? "فناوری‌ها" : "Stack & craft"}</h3>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {c.stack.map((s) => (
                       <span key={s} className="font-en rounded-full border border-linesoft bg-paper px-3 py-1 text-[11px] font-semibold text-ink2" dir="auto">{s}</span>

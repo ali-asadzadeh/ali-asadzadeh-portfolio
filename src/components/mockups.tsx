@@ -89,6 +89,7 @@ export function BrowserFrame({
 /* ------------------------------ storefront UI ------------------------------ */
 
 function ProductThumb({ kind }: { kind: number }) {
+  const { isFa } = useApp();
   const art =
     kind === 0
       ? "radial-gradient(circle at 35% 30%, #F4A259 0%, #BC3B2A 42%, #6E1423 100%)"
@@ -108,17 +109,19 @@ function ProductThumb({ kind }: { kind: number }) {
         className="absolute bottom-1.5 start-1.5 rounded-full px-1.5 py-0.5 text-[7px] font-bold"
         style={{ background: "rgba(255,255,255,0.85)", color: "#5a1c12" }}
       >
-        {kind === 0 ? "Saffron" : kind === 1 ? "Barberry" : "Jujube"}
+        {kind === 0 ? (isFa ? "زعفران" : "Saffron") : kind === 1 ? (isFa ? "زرشک" : "Barberry") : isFa ? "عناب" : "Jujube"}
       </span>
     </div>
   );
 }
 
 export function StorefrontUI({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
-  const m = dicts.fa.mock; // Cafshan is a real Persian shop — its UI stays authentically RTL
+  const { isFa } = useApp();
+  // Cafshan is a real Persian shop: Persian mode shows its RTL UI, English mode shows the English copy, LTR.
+  const m = isFa ? dicts.fa.mock : dicts.en.mock;
   const s = dark ? DUZ : LIZ;
   return (
-    <div dir="rtl" style={{ background: s.bg, color: s.ink }}>
+    <div dir={isFa ? "rtl" : "ltr"} style={{ background: s.bg, color: s.ink }}>
       {/* navbar */}
       <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
@@ -377,12 +380,12 @@ const CANDLES: Array<[number, number, number, number, boolean]> = [
 ];
 
 export function CandleCard({ className }: { className?: string }) {
-  const { t } = useApp();
+  const { t, isFa } = useApp();
   return (
     <div className={cn("overflow-hidden rounded-2xl border", className)} style={{ background: "#081C15", borderColor: "rgba(185,228,208,0.16)", boxShadow: "0 30px 60px -30px rgba(4,16,9,0.45)" }}>
       <div className="flex items-center justify-between border-b px-3.5 py-2.5" style={{ borderColor: "rgba(185,228,208,0.10)" }}>
         <span className="font-en text-[9px] font-semibold tracking-wide" style={{ color: "#9DB9AB" }}>{t.mock.candleLabel}</span>
-        <span className="font-en rounded px-1.5 py-0.5 text-[7px] font-black tracking-wider" style={{ background: "rgba(76,199,158,0.16)", color: "#4CC79E" }}>EA</span>
+        <span className="font-en rounded px-1.5 py-0.5 text-[7px] font-black tracking-wider" style={{ background: "rgba(76,199,158,0.16)", color: "#4CC79E" }}>{isFa ? "اکسپرت" : "EA"}</span>
       </div>
       <svg viewBox="0 0 230 90" className="w-full" aria-hidden>
         {[20, 42, 64].map((y) => (

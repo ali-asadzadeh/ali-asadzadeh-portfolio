@@ -46,7 +46,7 @@ export default function TradingDetail() {
         }}
       />
 
-      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
+      <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
           <Breadcrumbs
             items={[
@@ -85,7 +85,7 @@ export default function TradingDetail() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 lg:grid-cols-12">
+      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-12 sm:px-8 lg:grid-cols-12">
         <div className="space-y-10 lg:col-span-7">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
@@ -140,7 +140,7 @@ export default function TradingDetail() {
                 </div>
                 <dl className="divide-y divide-linesoft px-5 sm:px-7">
                   {[
-                    [isFa ? "پلتفرم" : "Platform", product.platform === "tradingview-pine" ? "TradingView — Pine Script" : "MetaTrader — EA", true],
+                    [isFa ? "پلتفرم" : "Platform", (product.platform === "tradingview-pine" ? (isFa ? "تریدینگ‌ویو — پاین‌اسکریپت" : "TradingView — Pine Script") : (isFa ? "متاتریدر — اکسپرت" : "MetaTrader — EA")), true],
                     [isFa ? "بازارها" : "Markets", product.markets.join(" · "), true],
                     [isFa ? "تایم‌فریم‌ها" : "Timeframes", product.timeframes.length ? product.timeframes.join(" · ") : isFa ? "هنگام انتشار" : "At release", false],
                     [isFa ? "نوع مجوز" : "License", c.license, false],

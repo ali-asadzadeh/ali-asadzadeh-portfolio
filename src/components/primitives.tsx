@@ -1,8 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { gsap, reduceMotion } from "@/utils/gsap";
 import { cn } from "@/utils/cn";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { useApp } from "@/app-context";
 
 export function Reveal({
   children,
@@ -17,28 +16,67 @@ export function Reveal({
   className?: string;
   once?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+
+  // GSAP tween, started when the block reaches the viewport. An IntersectionObserver
+  // decides when to start it. It reads the element's current position, so blocks
+  // that are already above the viewport (after a route change) still show.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || reduceMotion()) return;
+    const tween = gsap.fromTo(
+      el,
+      { y, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 1,
+        delay,
+        ease: "power3.out",
+        clearProps: "transform,visibility,opacity",
+        paused: true,
+      },
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const above = e.boundingClientRect.top < 0;
+          if (e.isIntersecting || above) {
+            tween.play();
+            if (once) io.disconnect();
+          } else if (!once) {
+            tween.reverse();
+          }
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      tween.kill();
+    };
+  }, [delay, y, once]);
+
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-70px" }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function Kicker({ en, children, invert = false }: { en: string; children: ReactNode; invert?: boolean }) {
+  const { isFa } = useApp();
   return (
     <div className="flex items-center gap-3">
       <span className={cn("h-px w-8", invert ? "bg-mint" : "bg-acc")} aria-hidden />
       <span className={cn("text-sm font-bold tracking-tight", invert ? "text-mint" : "text-acc")}>{children}</span>
-      <span className={cn("font-en text-[10px] font-medium uppercase tracking-[0.22em]", invert ? "text-mint/70" : "text-mute")}>
-        {en}
-      </span>
+      {/* The English kicker is an EN-only decoration; Persian pages show nothing Latin. */}
+      {!isFa && (
+        <span className={cn("font-en text-[10px] font-medium uppercase tracking-[0.22em]", invert ? "text-mint/70" : "text-mute")}>
+          {en}
+        </span>
+      )}
     </div>
   );
 }

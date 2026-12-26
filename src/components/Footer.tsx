@@ -1,109 +1,217 @@
-import { ArrowUp } from "lucide-react";
+import { CreditCard, MapPin, Send, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
+import { cn } from "@/utils/cn";
 import { BrandMark } from "./BrandMark";
 import { CraftIcon, type CraftIconName } from "./CraftIcon";
 import { NAV_ITEMS } from "./Nav";
-import { Reveal } from "./primitives";
 import Signature from "./Signature";
 
-/** A concise product footer: identity, useful routes, one real contact. */
+/**
+ * Reserved places for the trust marks. Set `src` (and an optional `href`) once
+ * the real assets exist. For Enamad, the official code from enamad.ir must be
+ * used unchanged, and it must be placed on the exact domain it was issued for.
+ * Until then each frame shows a neutral placeholder. Nothing is faked here.
+ */
+export const TRUST_MARKS: Record<"enamad" | "gateway", { src: string | null; href: string | null }> = {
+  enamad: { src: null, href: null },
+  gateway: { src: null, href: null },
+};
+
+/** Official Enamad logo files start at 150 x 150 px, so the frame matches that size. */
+function TrustFrame({ kind }: { kind: "enamad" | "gateway" }) {
+  const { isFa } = useApp();
+  const mark = TRUST_MARKS[kind];
+  const Icon = kind === "enamad" ? ShieldCheck : CreditCard;
+  const title = kind === "enamad" ? (isFa ? "اینماد" : "Enamad") : isFa ? "درگاه پرداخت" : "Payment gateway";
+  const pending =
+    kind === "enamad" ? (isFa ? "کد رسمی در انتظار" : "Official code pending") : isFa ? "لوگو در انتظار" : "Logo pending";
+  const frame = "flex size-[120px] shrink-0 items-center justify-center rounded-2xl sm:size-[150px]";
+
+  if (mark.src) {
+    const img = <img src={mark.src} alt={title} className="size-full object-contain" loading="lazy" />;
+    return mark.href ? (
+      <a
+        href={mark.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={title}
+        className={cn(frame, "bg-card/60 p-2 ring-1 ring-linesoft transition-transform duration-300 hover:-translate-y-0.5")}
+      >
+        {img}
+      </a>
+    ) : (
+      <span className={cn(frame, "bg-card/60 p-2 ring-1 ring-linesoft")} title={title}>
+        {img}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      role="img"
+      aria-label={`${title}: ${pending}`}
+      className={cn(frame, "flex-col gap-2 border border-dashed border-line px-3 text-center text-mute")}
+    >
+      <Icon size={22} aria-hidden />
+      <span className="text-[12px] font-bold text-ink2">{title}</span>
+      <span className="text-[10px] text-mute">{pending}</span>
+    </span>
+  );
+}
+
+/** Social networks. Only Telegram has a real link so far. The others stay visible
+ *  but disabled until their real link or number is provided. */
+const SOCIALS: Array<{
+  id: CraftIconName;
+  label: { fa: string; en: string };
+  href: string | null;
+  pending: { fa: string; en: string };
+}> = [
+  { id: "telegram", label: { fa: "تلگرام", en: "Telegram" }, href: "https://t.me/asadzadeh_ali", pending: { fa: "", en: "" } },
+  { id: "instagram", label: { fa: "اینستاگرام", en: "Instagram" }, href: null, pending: { fa: "لینک هنوز ثبت نشده", en: "Link not provided yet" } },
+  { id: "bale", label: { fa: "بله", en: "Bale" }, href: null, pending: { fa: "لینک هنوز ثبت نشده", en: "Link not provided yet" } },
+  { id: "phone", label: { fa: "تماس تلفنی", en: "Phone" }, href: null, pending: { fa: "شماره تماس هنوز ثبت نشده", en: "Phone number not provided yet" } },
+];
+
+/** Footer: a glass panel in the same material as the header. Top: identity and
+ *  trust marks. Middle: routes and connect. Bottom: legal line and signature. Colours follow the light and dark themes. */
 export default function Footer() {
   const { isFa, lang } = useApp();
-  const year = new Date().getFullYear();
+  const year = 2027;
   const yearLocal = lang === "fa" ? String(year).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) : String(year);
-  const routes = [
-    ...NAV_ITEMS.map((item) => ({ to: item.to, label: isFa ? item.fa : item.en, icon: item.icon })),
-    { to: "/contact", label: isFa ? "تماس" : "Contact", icon: "contact" as CraftIconName },
+
+  const heading = "font-en text-[10px] font-bold uppercase tracking-[0.26em] text-acc";
+  const link =
+    "group inline-flex w-fit items-center gap-2.5 text-[14px] font-bold text-ink2 transition-colors duration-300 hover:text-acc";
+  const routes: Array<{ to: string; fa: string; en: string; icon: CraftIconName }> = [
+    ...NAV_ITEMS.map((item) => ({ to: item.to, fa: item.fa, en: item.en, icon: item.icon })),
+    { to: "/contact", fa: "تماس", en: "Contact", icon: "contact" },
   ];
 
   return (
-    <footer className="relative z-10 bg-paper px-3 py-3 text-ink sm:px-5 sm:py-4" aria-label="Footer">
-      <div className="glass glass-tint relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] sm:rounded-[2.35rem]">
-        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25" aria-hidden />
-        <div className="dotgrid pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(60%_80%_at_85%_0%,black,transparent)]" aria-hidden />
+    <footer className="relative z-10 bg-paper px-3 pb-3 pt-4 text-ink sm:px-5 sm:pb-5" aria-label="Footer">
+      <div className="glass glass-tint mx-auto max-w-[1380px] overflow-hidden rounded-[2rem] sm:rounded-[2.4rem]">
+        {/* Specular hairline along the top edge, as in the header. */}
+        <div
+          className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-mint/25"
+          aria-hidden
+        />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="grid gap-8 py-8 sm:gap-9 sm:py-9 lg:grid-cols-12 lg:items-center lg:py-11">
-            <Reveal className="lg:col-span-7">
-              <div className="flex items-start gap-4 sm:gap-5">
-                <BrandMark className="mt-1 !size-12 rounded-2xl sm:!size-14" />
-                <div>
-                  <span className="font-en text-[9px] font-semibold uppercase tracking-[0.3em] text-acc">Independent Digital Craft</span>
-                  <h2 className="mt-2.5 max-w-xl text-balance text-xl font-black leading-[1.65] tracking-tight text-ink sm:text-[23px]">
-                    {isFa
-                      ? "طراحی رابط، مهندسی نرم‌افزار و ساخت ابزارهای دیجیتال؛ در یک مسیر منسجم."
-                      : "Interface design, software engineering and digital tools — built as one coherent system."}
-                  </h2>
-                  <p className="mt-2 max-w-lg text-[12.5px] leading-relaxed text-ink2">
-                    {isFa
-                      ? "برنامه‌نویس و تریدر ساکن بیرجند، خراسان جنوبی؛ با تمرکز بر محصولاتی سریع، قابل توسعه و قابل اتکا."
-                      : "Developer and trader based in Birjand, South Khorasan — focused on fast, extensible and dependable products."}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-2 gap-5 border-t border-line pt-6 sm:gap-7 sm:pt-7 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-9 lg:pt-0">
-              <Reveal delay={0.08}>
-                <h3 className="font-en text-[9px] font-bold uppercase tracking-[0.26em] text-acc">{isFa ? "مسیرها" : "Explore"}</h3>
-                <nav className="mt-3 grid gap-1.5" aria-label={isFa ? "مسیرهای فوتر" : "Footer navigation"}>
-                  {routes.map((route) => (
-                    <Link key={route.to} to={route.to} className="group flex w-fit items-center gap-2 text-[12px] font-medium text-ink2 transition-colors hover:text-acc">
-                      <CraftIcon name={route.icon} size={15} className="text-acc/75 transition-transform group-hover:-translate-y-0.5" />
-                      {route.label}
-                    </Link>
-                  ))}
-                </nav>
-              </Reveal>
-              <Reveal delay={0.13}>
-                <h3 className="font-en text-[9px] font-bold uppercase tracking-[0.26em] text-acc">{isFa ? "ارتباط" : "Connect"}</h3>
-                <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
-                  {isFa ? "برای پروژه، محصول معاملاتی یا سؤال فنی." : "Projects, trading products or a technical question."}
-                </p>
-                <div className="mt-3 grid gap-2">
-                  <Link to="/login?preview=customer" className="flex items-center gap-2 rounded-xl border border-line bg-card/45 px-3 py-2 text-[11.5px] font-black text-ink2 transition-all hover:border-acc hover:text-acc">
-                    <CraftIcon name="account" size={16} className="text-acc" />
-                    {isFa ? "مشاهده پنل کاربری" : "View customer panel"}
-                  </Link>
-                  <Link to="/login?preview=admin" className="flex items-center gap-2 rounded-xl border border-acc/30 bg-mintfill/55 px-3 py-2 text-[11.5px] font-black text-acc transition-all hover:bg-mintfill">
-                    <CraftIcon name="overview" size={16} />
-                    {isFa ? "مشاهده پنل مدیریت" : "View admin panel"}
-                  </Link>
-                </div>
-                <div className="mt-3 flex items-center gap-2" aria-label={isFa ? "شبکه‌های اجتماعی" : "Social links"}>
-                  <a href="https://t.me/asadzadeh_ali" target="_blank" rel="noreferrer" title="Telegram" className="flex size-8 items-center justify-center rounded-full bg-acc text-onacc transition-transform hover:-translate-y-0.5">
-                    <CraftIcon name="telegram" size={16} />
-                  </a>
-                  <span title={isFa ? "لینک اینستاگرام هنوز ثبت نشده" : "Instagram link not provided yet"} aria-disabled="true" className="flex size-8 items-center justify-center rounded-full border border-line text-mute opacity-60">
-                    <CraftIcon name="instagram" size={16} />
-                  </span>
-                  <span title={isFa ? "لینک بله هنوز ثبت نشده" : "Bale link not provided yet"} aria-disabled="true" className="flex size-8 items-center justify-center rounded-full border border-line text-mute opacity-60">
-                    <CraftIcon name="bale" size={16} />
-                  </span>
-                  <span title={isFa ? "شماره تماس هنوز ثبت نشده" : "Phone number not provided yet"} aria-disabled="true" className="flex size-8 items-center justify-center rounded-full border border-line text-mute opacity-60">
-                    <CraftIcon name="phone" size={16} />
-                  </span>
-                </div>
-                <p className="mt-2 text-[9.5px] leading-relaxed text-mute">
-                  {isFa ? "شماره تماس و لینک اینستاگرام و بله پس از دریافت اطلاعات واقعی فعال می‌شوند." : "Phone, Instagram and Bale activate once the real contact details are provided."}
-                </p>
-              </Reveal>
+        {/* ── top: identity and trust marks ── */}
+        <div className="relative flex flex-col gap-6 border-b border-line px-5 py-6 sm:px-10 sm:py-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-4">
+            <BrandMark className="!size-12 rounded-2xl" />
+            <div className="min-w-0">
+              <p className="text-[18px] font-black tracking-tight text-ink">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</p>
+              <p className="mt-1.5 hidden max-w-sm text-[13px] leading-relaxed text-ink2 sm:block">
+                {isFa
+                  ? "ساخت وب‌سایت، فروشگاه و ابزارهای معاملاتی، با تمرکز بر دقت و قابلیت اعتماد."
+                  : "Websites, online shops and trading tools, built with care and reliability."}
+              </p>
+              {/* Terms text is not written yet. Until it is, this stays a non-clickable placeholder. */}
+              <span
+                role="img"
+                aria-label={isFa ? "قوانین و مقررات: متن هنوز منتشر نشده" : "Terms and conditions: text not published yet"}
+                title={isFa ? "متن هنوز منتشر نشده" : "Text not published yet"}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-dashed border-line px-3 py-1 text-[12px] font-bold text-mute"
+              >
+                {isFa ? "قوانین و مقررات" : "Terms & conditions"}
+                <span className="text-[10px] font-normal opacity-80">{isFa ? "(در انتظار)" : "(pending)"}</span>
+              </span>
             </div>
           </div>
 
-          {/* On phones the signature is the last thing on the page, centred and
-              on its own line. From `sm` up it moves inline to the reading end
-              of the row, keeping its original treatment. */}
-          <div className="flex flex-col gap-4 border-t border-line py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-            <div className="flex items-center justify-between gap-5 sm:justify-start">
-              <span className="text-[10px] text-mute">© {yearLocal} — {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}</span>
-              <a href="#top" aria-label={isFa ? "بازگشت به بالا" : "Back to top"} className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-card/45 text-acc transition-all hover:-translate-y-0.5 hover:border-acc">
-                <ArrowUp size={13} />
-              </a>
-            </div>
-            <Signature align="center" className="w-full border-t border-line/60 pt-3.5 sm:w-auto sm:border-0 sm:pt-0" />
+          <div className="flex items-center gap-4 sm:gap-5" role="group" aria-label={isFa ? "نمادهای اعتماد" : "Trust marks"}>
+            <TrustFrame kind="enamad" />
+            <TrustFrame kind="gateway" />
           </div>
+        </div>
+
+        {/* ── middle: routes and connect ── */}
+        <div className="relative grid grid-cols-2 gap-x-6 gap-y-8 px-5 py-7 sm:gap-x-10 sm:px-10 sm:py-9 lg:gap-16">
+          <nav aria-label={isFa ? "مسیرهای فوتر" : "Footer navigation"}>
+            <p className={heading}>{isFa ? "مسیرها" : "Explore"}</p>
+            <ul className="mt-3 grid gap-2 sm:gap-2.5">
+              {routes.map((route) => (
+                <li key={route.to}>
+                  <Link to={route.to} className={link}>
+                    {/* Sized in em so the icon always matches the 14px label beside it. */}
+                    <span className="flex size-[1.4em] shrink-0 items-center justify-center text-acc/75 transition-colors duration-300 group-hover:text-acc [&_svg]:size-full">
+                      <CraftIcon name={route.icon} size={24} strokeWidth={1.9} />
+                    </span>
+                    {isFa ? route.fa : route.en}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className={heading}>{isFa ? "ارتباط" : "Connect"}</p>
+            <ul className="mt-3 flex flex-nowrap items-center gap-1.5 sm:gap-2.5" aria-label={isFa ? "شبکه‌های اجتماعی" : "Social links"}>
+              {SOCIALS.map((s) => {
+                const name = isFa ? s.label.fa : s.label.en;
+                const base = "flex size-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:size-10";
+                if (s.href) {
+                  return (
+                    <li key={s.id}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={name}
+                        title={name}
+                        className={cn(base, "border-accdeep bg-accdeep text-mint hover:-translate-y-0.5")}
+                      >
+                        <CraftIcon name={s.id} size={16} strokeWidth={1.8} />
+                      </a>
+                    </li>
+                  );
+                }
+                const pending = isFa ? s.pending.fa : s.pending.en;
+                return (
+                  <li key={s.id}>
+                    <span
+                      role="img"
+                      aria-label={`${name}: ${pending}`}
+                      title={`${name} — ${pending}`}
+                      aria-disabled="true"
+                      className={cn(base, "border-line text-mute opacity-60")}
+                    >
+                      <CraftIcon name={s.id} size={16} strokeWidth={1.8} />
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <ul className="mt-5 grid gap-2.5">
+              <li className="flex items-center gap-2.5 text-[13px] font-bold text-ink2">
+                <MapPin size={15} className="shrink-0 text-acc/75" aria-hidden />
+                {isFa ? "بیرجند، ایران" : "Birjand, Iran"}
+              </li>
+              <li>
+                <a
+                  href="https://t.me/asadzadeh_ali"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2.5 text-[13px] font-bold text-ink2 transition-colors duration-300 hover:text-acc"
+                  dir="ltr"
+                >
+                  <Send size={15} className="shrink-0 text-acc/75 transition-colors duration-300 group-hover:text-acc" aria-hidden />
+                  t.me/asadzadeh_ali
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* ── bottom: legal line and signature, centred ── */}
+        <div className="relative flex flex-col items-center justify-center gap-3 border-t border-line px-5 py-5 text-center sm:flex-row sm:gap-5 sm:px-10 sm:py-6">
+          <span className="text-[12px] text-mute">
+            © {yearLocal} — {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}
+          </span>
+          <Signature align="center" />
         </div>
       </div>
     </footer>

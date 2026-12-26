@@ -9,6 +9,7 @@ import { articleLd, breadcrumbLd, personLd, Seo } from "@/seo";
 import { cn } from "@/utils/cn";
 import { CraftIcon } from "@/components/CraftIcon";
 import { BrandMark } from "@/components/BrandMark";
+import { faDigits } from "@/utils/digits";
 
 function formatDate(iso: string, lang: "fa" | "en") {
   return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", {
@@ -19,6 +20,7 @@ function formatDate(iso: string, lang: "fa" | "en") {
 }
 
 function BlockRenderer({ b }: { b: Block }) {
+  const { isFa } = useApp();
   switch (b.t) {
     case "lead":
       return (
@@ -50,7 +52,7 @@ function BlockRenderer({ b }: { b: Block }) {
       return (
         <div className="overflow-hidden rounded-2xl border border-mint/15 bg-[#081C15]" dir="ltr">
           <div className="flex items-center justify-between border-b border-mint/10 px-5 py-2.5">
-            <span className="font-en text-[9px] font-semibold uppercase tracking-[0.22em] text-[#6E8A7C]">Pine Script · v5</span>
+            <span className="font-en text-[9px] font-semibold uppercase tracking-[0.22em] text-[#6E8A7C]">{isFa ? "پاین ۵" : "Pine Script · v5"}</span>
             <span className="flex gap-1.5">
               <span className="size-2 rounded-full bg-[#E5645C]" />
               <span className="size-2 rounded-full bg-[#E0A94A]" />
@@ -158,7 +160,7 @@ export default function ArticlePage() {
         <div className="h-full bg-gradient-to-r from-acc via-fresh to-mint shadow-[0_0_10px_rgba(57,169,130,0.5)] transition-[width] duration-150" style={{ width: `${progress}%` }} />
       </div>
 
-      <header className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-32">
+      <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-40">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <Breadcrumbs
@@ -187,7 +189,7 @@ export default function ArticlePage() {
               )}
               <span className="font-en inline-flex items-center gap-1.5" dir="ltr">
                 <CraftIcon name="articles" size={13} />
-                {mins} min read
+                {isFa ? `${faDigits(mins)} دقیقه مطالعه` : `${mins} min read`}
               </span>
             </div>
           </Reveal>

@@ -1,4 +1,5 @@
 import { ArrowUpLeft, ArrowUpRight, Check, Hourglass } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/app-context";
 import Hero from "@/components/Hero";
@@ -13,6 +14,7 @@ import { services } from "@/data/services";
 import { personLd, Seo, websiteLd } from "@/seo";
 import { cn } from "@/utils/cn";
 import { CraftIcon, type CraftIconName } from "@/components/CraftIcon";
+import { faDigits } from "@/utils/digits";
 
 /* The six practice areas that lead the services bento. */
 const PRACTICE: Array<{ id: string; icon: CraftIconName }> = [
@@ -23,6 +25,14 @@ const PRACTICE: Array<{ id: string; icon: CraftIconName }> = [
   { id: "automation", icon: "bot" },
   { id: "ui", icon: "frontend" },
 ];
+
+/* Scroll reveal for each homepage section. Content starts 24px low and
+ * transparent, and rises into place the first time its top edge enters the
+ * viewport. The effect runs once per section. Reduced motion shows the content
+ * at once. */
+function SectionReveal({ children }: { children: ReactNode }) {
+  return <Reveal y={28}>{children}</Reveal>;
+}
 
 export default function Home() {
   const { isFa, lang } = useApp();
@@ -50,7 +60,8 @@ export default function Home() {
       <Ribbon />
 
       {/* ═══════════════════ 02 — Practice bento ═══════════════════ */}
-      <section className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-24" aria-label={isFa ? "حوزه‌های تخصص" : "Practice"}>
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-24" aria-label={isFa ? "حوزه‌های تخصص" : "Practice"}>
+<SectionReveal>
         <EditorialHead
           index="02"
           kicker={isFa ? "حوزه‌های تخصص" : "Practice"}
@@ -83,7 +94,7 @@ export default function Home() {
                 to="/services"
                 span={4}
                 tone={i === 0 ? "deep" : "card"}
-                className={cn("p-5 sm:p-6", "min-h-[13.5rem]")}
+                className={cn("col-span-6 p-5 sm:p-6", "min-h-0 sm:min-h-[13.5rem]")}
                 label={p.content.title}
               >
                 <span
@@ -95,7 +106,7 @@ export default function Home() {
                   <CraftIcon name={p.icon} size={18} />
                 </span>
                 <div className="mt-auto pt-6">
-                  <CellLabel tone={i === 0 ? "mint" : "mute"}>{p.content.en}</CellLabel>
+                  {!isFa && <CellLabel tone={i === 0 ? "mint" : "mute"}>{p.content.en}</CellLabel>}
                   <h3 className={cn("mt-2 text-[16px] font-black leading-snug tracking-tight", i === 0 ? "text-[#F4F8F3]" : "text-ink")}>
                     {p.content.title}
                   </h3>
@@ -107,10 +118,12 @@ export default function Home() {
             );
           })}
         </Bento>
+</SectionReveal>
       </section>
 
       {/* ═══════════════════ 03 — Selected work ═══════════════════ */}
-      <section className="relative overflow-hidden bg-paper2 py-20 sm:py-24" aria-label={isFa ? "پروژه منتخب" : "Selected work"}>
+      <section className="relative overflow-hidden bg-paper2 py-14 sm:py-24" aria-label={isFa ? "پروژه منتخب" : "Selected work"}>
+<SectionReveal>
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <EditorialHead
             index="03"
@@ -130,13 +143,13 @@ export default function Home() {
             <BentoCell span={7} className="justify-between p-4 sm:p-5">
               <div className="dotgrid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(70%_60%_at_50%_20%,black,transparent)]" aria-hidden />
               <div className="relative flex items-center justify-between">
-                <CellLabel tone="acc">01 — {cafshan.year}</CellLabel>
+                <CellLabel tone="acc">{isFa ? `۰۱ — ${faDigits(cafshan.year)}` : `01 — ${cafshan.year}`}</CellLabel>
                 <span className="rounded-full border border-line bg-paper px-2.5 py-1 text-[9.5px] font-bold text-acc">
                   {isFa ? "تم روشن" : "Light"}
                 </span>
               </div>
               <Link to="/projects/cafshan" className="relative mt-4 block transition-transform duration-700 hover:-translate-y-1" aria-label="Cafshan">
-                <BrowserFrame url="cafshan — saffron · barberry · jujube">
+                <BrowserFrame url={isFa ? "کافشان · زعفران، زرشک، عناب" : "cafshan — saffron · barberry · jujube"}>
                   <StorefrontUI compact />
                 </BrowserFrame>
               </Link>
@@ -147,7 +160,7 @@ export default function Home() {
               <div>
                 <CellLabel>{isFa ? "مطالعه موردی" : "Case study"}</CellLabel>
                 <h3 className="font-display mt-3 text-[2.1rem] font-semibold leading-[0.95] tracking-[-0.02em] text-ink" dir="ltr">
-                  Cafshan<span className="text-fresh">.</span>
+                  {isFa ? "کافشان" : "Cafshan"}<span className="text-fresh">.</span>
                 </h3>
                 <p className="mt-3 text-[12.5px] font-bold leading-relaxed text-acc">{cafshan[lang].tag}</p>
                 <p className="mt-4 text-[13.5px] leading-[1.85] text-ink2">{cafshan[lang].summary}</p>
@@ -177,7 +190,7 @@ export default function Home() {
                 icon: "trading" as CraftIconName,
                 fa: "ابزارهای ترید و اتوماسیون",
                 en: "Trading & automation",
-                d: { fa: "استراتژی‌های Pine Script و اکسپرت‌های MetaTrader — در دست توسعه و مستندسازی.", en: "Pine Script strategies and MetaTrader EAs — in development and documentation." },
+                d: { fa: "استراتژی‌های پاین‌اسکریپت و اکسپرت‌های متاتریدر — در دست توسعه و مستندسازی.", en: "Pine Script strategies and MetaTrader EAs — in development and documentation." },
                 to: "/trading",
               },
               {
@@ -206,7 +219,7 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="mt-5">
-                  <CellLabel>0{i + 2} / NEXT</CellLabel>
+                  <CellLabel>{isFa ? `۰${faDigits(i + 2)} / بعدی` : `0${i + 2} / NEXT`}</CellLabel>
                   <h3 className="mt-2 text-[15px] font-black leading-snug tracking-tight text-ink">{isFa ? slot.fa : slot.en}</h3>
                   <p className="mt-2 flex-1 text-[12px] leading-relaxed text-ink2">{isFa ? slot.d.fa : slot.d.en}</p>
                 </div>
@@ -214,10 +227,12 @@ export default function Home() {
             ))}
           </Bento>
         </div>
+</SectionReveal>
       </section>
 
       {/* ═══════════════════ 04 — Editorial about ═══════════════════ */}
-      <section className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-24" aria-label={isFa ? "درباره من" : "About"}>
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-24" aria-label={isFa ? "درباره من" : "About"}>
+<SectionReveal>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-center">
           <div>
             <EditorialHead
@@ -255,17 +270,19 @@ export default function Home() {
               <BigStat value={isFa ? "۲" : "2"} label={isFa ? "مسیر محصول" : "Product paths"} />
             </BentoCell>
             <BentoCell span={6} className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
-              <BigStat value="RTL" label={isFa ? "طراحی بومی راست‌چین" : "Native RTL design"} />
+              <BigStat value={isFa ? "راست‌چین" : "RTL"} label={isFa ? "طراحی بومی راست‌چین" : "Native RTL design"} />
             </BentoCell>
             <BentoCell span={6} tone="forest" className="min-h-[6.5rem] justify-center p-5 sm:min-h-[8.5rem]">
               <BigStat tone="mint" value={isFa ? "۳+" : "3+"} label={isFa ? "مقاله تخصصی" : "Technical essays"} />
             </BentoCell>
           </Bento>
         </div>
+</SectionReveal>
       </section>
 
       {/* ═══════════════════ 05 — Trading ═══════════════════ */}
-      <section className="mx-auto max-w-[1380px] px-5 pb-20 sm:px-8 sm:pb-24" aria-label={isFa ? "محصولات معاملاتی" : "Trading"}>
+      <section className="mx-auto max-w-[1380px] px-5 pb-14 sm:px-8 sm:pb-24" aria-label={isFa ? "محصولات معاملاتی" : "Trading"}>
+<SectionReveal>
         <Bento>
           <BentoCell span={7} tone="forest" className="justify-between p-6 sm:p-8">
             <div className="pointer-events-none absolute -top-28 end-0 size-80 rounded-full opacity-30" style={{ background: "radial-gradient(circle, rgba(76,199,158,0.5), transparent 62%)" }} aria-hidden />
@@ -276,7 +293,7 @@ export default function Home() {
               </h2>
               <p className="mt-3 max-w-sm text-[13px] leading-[1.85] text-[#A9C0B3]">
                 {isFa
-                  ? "اولین استراتژی Pine Script و اکسپرت MetaTrader در مرحله نهایی توسعه و مستندسازی هستند — بدون هیچ وعده‌ی سود."
+                  ? "اولین استراتژی پاین‌اسکریپت و اکسپرت متاتریدر در مرحله نهایی توسعه و مستندسازی هستند — بدون هیچ وعده‌ی سود."
                   : "The first Pine Script strategy and MetaTrader EA are in final testing — with zero profit promises."}
               </p>
             </div>
@@ -313,15 +330,17 @@ export default function Home() {
               </svg>
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-              <span className="font-en text-[9.5px] uppercase tracking-[0.2em] text-mute">BTC / USDT</span>
-              <span className="font-en tabular text-[11px] font-bold text-acc">+18.4%</span>
+              <span className="font-en text-[9.5px] uppercase tracking-[0.2em] text-mute">{isFa ? "بیت‌کوین / تتر" : "BTC / USDT"}</span>
+              <span className="font-en tabular text-[11px] font-bold text-acc">{isFa ? "+۱۸٫۴٪" : "+18.4%"}</span>
             </div>
           </BentoCell>
         </Bento>
+</SectionReveal>
       </section>
 
       {/* ═══════════════════ 06 — Journal ═══════════════════ */}
-      <section className="border-y border-line bg-paper2 py-20 sm:py-24" aria-label={isFa ? "مقالات" : "Journal"}>
+      <section className="border-y border-line bg-paper2 py-14 sm:py-24" aria-label={isFa ? "مقالات" : "Journal"}>
+<SectionReveal>
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <EditorialHead
             index="06"
@@ -338,18 +357,19 @@ export default function Home() {
 
           <Bento className="mt-10">
             {articles.map((a, i) => (
-              <BentoLink key={a.slug} to={`/articles/${a.slug}`} span={4} arrow={false} className="p-0">
-                <div className="relative">
-                  <ArticleArt kind={a.cover} className="rounded-none border-0 border-b border-line" />
-                  <span className="absolute start-4 top-4 rounded-full bg-forest/80 px-2.5 py-1 text-[9.5px] font-bold text-mint backdrop-blur-sm">
+              <BentoLink key={a.slug} to={`/articles/${a.slug}`} span={4} arrow={false} className="col-span-6 flex-row p-0 sm:flex-col">
+                {/* Phones: a compact row (thumbnail left, text right). From sm up: the stacked card. */}
+                <div className="relative w-[7.5rem] shrink-0 sm:w-auto">
+                  <ArticleArt kind={a.cover} className="h-full rounded-none border-0 sm:border-b sm:border-line" />
+                  <span className="absolute start-2 top-2 rounded-full bg-forest/80 px-2 py-0.5 text-[8.5px] font-bold text-mint backdrop-blur-sm sm:start-4 sm:top-4 sm:px-2.5 sm:py-1 sm:text-[9.5px]">
                     {a.category[lang]}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
                   <div className="flex items-center gap-2 text-[10px] text-mute">
-                    <span className="font-en tabular">0{i + 1}</span>
+                    <span className="font-en tabular">{isFa ? `۰${faDigits(i + 1)}` : `0${i + 1}`}</span>
                     <span className="h-px w-4 bg-line" aria-hidden />
-                    <span>{readingTime(a, lang)} {isFa ? "دقیقه" : "min read"}</span>
+                    <span>{isFa ? `${faDigits(readingTime(a, lang))} دقیقه` : `${readingTime(a, lang)} min read`}</span>
                   </div>
                   <h3 className="mt-3 text-[15px] font-black leading-[1.65] tracking-tight text-ink transition-colors group-hover:text-acc">
                     {a[lang].title}
@@ -364,40 +384,98 @@ export default function Home() {
             ))}
           </Bento>
         </div>
+</SectionReveal>
       </section>
 
-      {/* ═══════════════════ 07 — Contact ═══════════════════ */}
-      <section className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8 sm:py-24" aria-label={isFa ? "ارتباط" : "Contact"}>
-        <BentoCell tone="deep" span={12} className="relative items-center px-6 py-14 text-center sm:px-12 sm:py-16">
-          <div className="pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_80%_at_50%_0%,black,transparent)]">
-            <div className="dotgrid h-full w-full" aria-hidden />
-          </div>
-          <Reveal>
-            <CellLabel tone="mint">07 — {isFa ? "شروع همکاری" : "START A PROJECT"}</CellLabel>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="mx-auto mt-4 max-w-2xl text-balance text-[clamp(1.7rem,3.6vw,2.7rem)] font-black leading-[1.35] tracking-tight text-[#F4F8F3]">
-              {isFa ? (
-                <>پروژه بعدی شما می‌تواند از <span className="text-mint">همین‌جا</span> شروع شود.</>
+      {/* ═══════════════════ 07 — Start a project ═══════════════════ */}
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-24" aria-label={isFa ? "شروع همکاری" : "Start a project"}>
+        <SectionReveal>
+          <EditorialHead
+            index="07"
+            kicker={isFa ? "شروع همکاری" : "Start a project"}
+            kickerEn="START A PROJECT"
+            title={
+              isFa ? (
+                <>پروژه بعدی شما از <span className="text-acc">همین‌جا</span> شروع می‌شود.</>
               ) : (
-                <>Your next project starts <span className="text-mint">right here</span>.</>
-              )}
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 max-w-md text-[13.5px] leading-relaxed text-mint/70">
-              {isFa
-                ? "برای سفارش پروژه‌های وب یا اطلاع از محصولات معاملاتی، فقط یک پیام فاصله دارید."
-                : "Web builds or trading tools — either way, you're one message from a straight answer."}
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <Link to="/contact" className="mt-7 inline-flex h-11 items-center gap-2.5 rounded-full bg-mint px-6 text-[13px] font-bold text-forest transition-transform duration-300 hover:scale-[1.04]">
-              {isFa ? "شروع گفت‌وگو" : "Start the conversation"}
-              <Arrow size={15} />
-            </Link>
-          </Reveal>
-        </BentoCell>
+                <>Your next project starts <span className="text-acc">right here</span>.</>
+              )
+            }
+            lede={
+              isFa
+                ? "برای ساخت وب‌سایت، فروشگاه یا ابزار معاملاتی، همین که هدف پروژه را بنویسید کافی است."
+                : "For a website, a shop or a trading tool, a short note about the goal is enough to start."
+            }
+          />
+
+          <div className="mt-12 grid gap-3.5 sm:gap-4 lg:grid-cols-12">
+            <BentoCell tone="forest" span={7} className="justify-between gap-10 p-6 sm:p-9">
+              <div>
+                <CellLabel tone="mint">{isFa ? "پیام اولیه" : "The first message"}</CellLabel>
+                <h3 className="mt-3 text-[1.5rem] font-black leading-tight tracking-tight text-[#F4F8F3] sm:text-[1.9rem]">
+                  {isFa ? "برای شروع، این سه مورد را بنویسید" : "Include these three things"}
+                </h3>
+                <ol className="mt-7 grid gap-3">
+                  {(isFa
+                    ? ["هدف پروژه و مخاطب آن", "یک نمونه یا سایت مرجع، در صورت وجود", "بازه زمانی و بودجه تقریبی"]
+                    : ["The goal of the project and its audience", "A reference site or example, if you have one", "A rough timeline and budget"]
+                  ).map((line, i) => (
+                    <li key={line} className="flex items-center gap-3.5 text-[14px] font-bold text-[#F4F8F3]/90">
+                      <span className="font-en flex size-7 shrink-0 items-center justify-center rounded-full bg-mint/15 text-[11px] font-bold tabular-nums text-mint">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {line}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex h-11 w-fit items-center gap-2.5 rounded-full bg-mint px-6 text-[13px] font-bold text-forest transition-transform duration-300 hover:scale-[1.04]"
+              >
+                {isFa ? "شروع گفت‌وگو" : "Start the conversation"}
+                <Arrow size={15} />
+              </Link>
+            </BentoCell>
+
+            <BentoCell tone="card" span={5} className="gap-4 p-6 sm:p-9">
+              <CellLabel tone="acc">{isFa ? "کانال‌های تماس" : "Channels"}</CellLabel>
+              <Link
+                to="/contact"
+                className="group flex items-center gap-4 rounded-2xl border border-line bg-paper/60 p-4 transition-colors duration-300 hover:border-acc"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-mintfill text-acc">
+                  <CraftIcon name="contact" size={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[14px] font-black text-ink">{isFa ? "فرم تماس" : "Contact form"}</span>
+                  <span className="font-en block text-[12px] text-mute" dir="ltr">/contact</span>
+                </span>
+                <Arrow size={15} className="text-acc transition-transform duration-300 group-hover:-translate-y-0.5" />
+              </Link>
+              <a
+                href="https://t.me/asadzadeh_ali"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border border-line bg-paper/60 p-4 transition-colors duration-300 hover:border-acc"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-mintfill text-acc">
+                  <CraftIcon name="telegram" size={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[14px] font-black text-ink">{isFa ? "تلگرام" : "Telegram"}</span>
+                  <span className="font-en block text-[12px] text-mute" dir="ltr">t.me/asadzadeh_ali</span>
+                </span>
+                <ArrowUpRight size={15} className="text-acc transition-transform duration-300 group-hover:-translate-y-0.5" />
+              </a>
+              <p className="mt-auto pt-2 text-[12.5px] leading-relaxed text-mute">
+                {isFa
+                  ? "هر کانالی که راحت‌ترید انتخاب کنید. پیام شما به همان صندوق ورودی می‌رسد."
+                  : "Use whichever channel is easier for you."}
+              </p>
+            </BentoCell>
+          </div>
+        </SectionReveal>
       </section>
     </>
   );

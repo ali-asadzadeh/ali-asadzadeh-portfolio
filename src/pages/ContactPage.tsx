@@ -32,7 +32,7 @@ export default function ContactPage() {
           : "Telegram is the fastest route — I usually answer quickly. One sentence about what you need is enough to start."}
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20" aria-label={isFa ? "مسیرهای ارتباط" : "Channels"}>
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-20" aria-label={isFa ? "مسیرهای ارتباط" : "Channels"}>
         <div className="grid gap-5 lg:grid-cols-2">
           {/* web projects */}
           <Reveal>
@@ -87,7 +87,7 @@ export default function ContactPage() {
                   : "Release news, licensing terms, pre-orders, or a custom trading-tool commission — this is the right thread."}
               </p>
               <div className="relative mt-6 flex flex-wrap gap-1.5">
-                {["Pine Script", "TradingView", "MetaTrader", "EA"].map((x) => (
+                {(isFa ? ["پاین‌اسکریپت", "تریدینگ‌ویو", "متاتریدر", "اکسپرت"] : ["Pine Script", "TradingView", "MetaTrader", "EA"]).map((x) => (
                   <span key={x} className="font-en rounded-full border border-mint/20 px-3 py-1 text-[11px] font-medium text-mint/85" dir="ltr">{x}</span>
                 ))}
               </div>

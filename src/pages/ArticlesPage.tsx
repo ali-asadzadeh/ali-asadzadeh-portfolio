@@ -5,6 +5,7 @@ import { ArticleArt, PageHead } from "@/components/page-bits";
 import { Reveal } from "@/components/primitives";
 import { articles, readingTime } from "@/data/articles";
 import { breadcrumbLd, Seo } from "@/seo";
+import { faDigits } from "@/utils/digits";
 
 function formatDate(iso: string, lang: "fa" | "en") {
   return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", {
@@ -26,7 +27,7 @@ export default function ArticlesPage() {
           path: "/articles",
           titleFa: "مقالات — علی اسدزاده",
           titleEn: "Articles — Ali Asadzadeh",
-          descFa: "مقالات تخصصی درباره استراتژی‌های معاملاتی، مدیریت ریسک و Pine Script؛ نوشته علی اسدزاده.",
+          descFa: "مقالات تخصصی درباره استراتژی‌های معاملاتی، مدیریت ریسک و پاین‌اسکریپت؛ نوشته علی اسدزاده.",
           descEn: "Technical articles on trading strategies, risk management and Pine Script — by Ali Asadzadeh.",
           jsonLd: [breadcrumbLd([
             { name: isFa ? "خانه" : "Home", path: "/" },
@@ -40,11 +41,11 @@ export default function ArticlesPage() {
         kickerEn="JOURNAL"
         title={isFa ? "یادداشت‌های تخصصی با محتوای واقعی." : "Technical notes with real substance."}
         lede={isFa
-          ? "محور فعلاً ابزارسازی معاملاتی است: از ارزیابی استراتژی و مدیریت ریسک تا Pine Script. هر مقاله کامل، مستقل و بدون تکرار کلیدواژه نوشته شده."
+          ? "محور فعلاً ابزارسازی معاملاتی است: از ارزیابی استراتژی و مدیریت ریسک تا پاین‌اسکریپت. هر مقاله کامل، مستقل و بدون تکرار کلیدواژه نوشته شده."
           : "The current focus is trading tooling — from strategy evaluation and risk management to Pine Script. Each piece is complete, independent and free of keyword stuffing."}
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8" aria-label={isFa ? "فهرست مقالات" : "Article list"}>
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8" aria-label={isFa ? "فهرست مقالات" : "Article list"}>
         {/* featured */}
         <Reveal>
           <Link
@@ -91,7 +92,7 @@ export default function ArticlesPage() {
                   <div className="flex flex-wrap items-center gap-3 text-[10.5px] text-mute">
                     <span className="rounded-full bg-mintfill px-2.5 py-0.5 font-bold text-acc">{a.category[lang]}</span>
                     <time dateTime={a.dateISO}>{formatDate(a.dateISO, lang)}</time>
-                    <span className="font-en" dir="ltr">{readingTime(a, lang)} min read</span>
+                    <span className="font-en" dir="ltr">{isFa ? `${faDigits(readingTime(a, lang))} دقیقه مطالعه` : `${readingTime(a, lang)} min read`}</span>
                   </div>
                   <h2 className="mt-3 text-[17px] font-black leading-[1.7] tracking-tight text-ink transition-colors group-hover:text-acc sm:text-lg">
                     {a[lang].title}

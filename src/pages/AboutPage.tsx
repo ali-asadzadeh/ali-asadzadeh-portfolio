@@ -5,6 +5,8 @@ import { PageHead } from "@/components/page-bits";
 import { Reveal } from "@/components/primitives";
 import { breadcrumbLd, personLd, Seo } from "@/seo";
 import { CraftIcon, type CraftIconName } from "@/components/CraftIcon";
+import { faDigits } from "@/utils/digits";
+import { faTerm } from "@/utils/fa-terms";
 
 const PRINCIPLE_ICONS: CraftIconName[] = ["seo", "automation", "account", "backend"];
 
@@ -20,7 +22,7 @@ const SKILLS = [
     items: ["PHP", "Laravel", "MySQL", "Livewire"],
   },
   {
-    fa: "CMS و سئو",
+    fa: "سی‌ام‌اس و سئو",
     en: "CMS & SEO",
     items: ["WordPress", "Technical SEO", "Content Management"],
   },
@@ -64,7 +66,7 @@ export default function AboutPage() {
         lede={isFa ? "معرفی کامل‌تر مسیر حرفه‌ای، رویکرد حل مسئله و ابزارهایی که با آن‌ها محصول می‌سازم." : "A fuller look at my professional journey, problem-solving approach and the tools I build products with."}
       />
 
-      <section className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 sm:py-20" aria-label={isFa ? "معرفی" : "Bio"}>
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-20" aria-label={isFa ? "معرفی" : "Bio"}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* ---------------- portrait + facts ---------------- */}
           <div className="lg:col-span-4">
@@ -80,7 +82,7 @@ export default function AboutPage() {
                   <figcaption className="glass-deep absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl px-4 py-3 text-[#F2F7F2]">
                     <span>
                       <span className="block text-[11px] font-black">{isFa ? "علی اسدزاده" : "Ali Asadzadeh"}</span>
-                      <span className="font-en mt-0.5 block text-[8px] uppercase tracking-[0.2em] text-mint/70">Developer & Trader</span>
+                      {!isFa && <span className="font-en mt-0.5 block text-[8px] uppercase tracking-[0.2em] text-mint/70">Developer & Trader</span>}
                     </span>
                     <CraftIcon name="account" size={19} className="text-fresh" />
                   </figcaption>
@@ -143,7 +145,7 @@ export default function AboutPage() {
               <Reveal>
                 <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
                   <h2 className="text-[13px] font-black uppercase tracking-[0.14em] text-ink">{a.principlesTitle}</h2>
-                  <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">How I work</span>
+                  {!isFa && <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">How I work</span>}
                 </div>
               </Reveal>
               <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
@@ -156,7 +158,7 @@ export default function AboutPage() {
                           <span className="flex size-9 items-center justify-center rounded-xl bg-mintfill text-acc transition-transform duration-500 group-hover:-rotate-6">
                             <CraftIcon name={icon} size={16} />
                           </span>
-                          <span className="font-en tabular text-[9.5px] font-semibold tracking-[0.2em] text-mute">0{i + 1}</span>
+                          <span className="font-en tabular text-[9.5px] font-semibold tracking-[0.2em] text-mute">{isFa ? `۰${faDigits(i + 1)}` : `0${i + 1}`}</span>
                         </div>
                         <h3 className="mt-4 text-[14px] font-black text-ink">{p.title}</h3>
                         <p className="mt-1.5 text-[12.5px] leading-[1.85] text-mute">{p.desc}</p>
@@ -174,7 +176,7 @@ export default function AboutPage() {
                   <h2 className="text-[13px] font-black uppercase tracking-[0.14em] text-ink">
                     {isFa ? "مهارت‌ها و فناوری‌ها" : "Skills & technologies"}
                   </h2>
-                  <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">Toolkit</span>
+                  {!isFa && <span className="font-en text-[9.5px] uppercase tracking-[0.24em] text-mute">Toolkit</span>}
                 </div>
               </Reveal>
               <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
@@ -183,12 +185,12 @@ export default function AboutPage() {
                     <div className="bento-card h-full p-5 transition-colors duration-300 hover:border-acc/40">
                       <div className="flex items-baseline justify-between gap-3">
                         <h3 className="text-[13.5px] font-black text-ink">{isFa ? g.fa : g.en}</h3>
-                        <span className="font-en text-[9px] font-semibold uppercase tracking-[0.22em] text-mute" dir="ltr">{g.en}</span>
+                        {!isFa && <span className="font-en text-[9px] font-semibold uppercase tracking-[0.22em] text-mute" dir="ltr">{g.en}</span>}
                       </div>
-                      <div className="mt-3 flex flex-wrap gap-1.5" dir="ltr">
+                      <div className="mt-3 flex flex-wrap gap-1.5" dir={isFa ? "rtl" : "ltr"}>
                         {g.items.map((item) => (
                           <span key={item} className="font-en whitespace-nowrap rounded-full border border-linesoft bg-paper px-2.5 py-1 text-[10.5px] font-medium text-ink2">
-                            {item}
+                            {faTerm(item, isFa)}
                           </span>
                         ))}
                       </div>

@@ -4,6 +4,8 @@ import { PageHead } from "@/components/page-bits";
 import { Reveal } from "@/components/primitives";
 import { services } from "@/data/services";
 import { breadcrumbLd, Seo } from "@/seo";
+import { faDigits } from "@/utils/digits";
+import { faTerm } from "@/utils/fa-terms";
 
 export default function ServicesPage() {
   const { isFa } = useApp();
@@ -33,7 +35,7 @@ export default function ServicesPage() {
           : "Every service is presented with its value, technologies and ideal audience. No fake pricing or unrealistic promises — for specifics, we talk directly."}
       />
 
-      <section className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 sm:py-20" aria-label={isFa ? "فهرست خدمات" : "Service list"}>
+      <section className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8 sm:py-20" aria-label={isFa ? "فهرست خدمات" : "Service list"}>
         <div className="space-y-3.5 sm:space-y-4">
           {services.map((s, i) => {
             const c = isFa ? s.fa : s.en;
@@ -47,8 +49,8 @@ export default function ServicesPage() {
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2.5" dir="ltr">
-                        <span className="tabular font-en text-[10px] font-bold tracking-[0.2em] text-mute">0{i + 1}</span>
-                        <span className="font-en truncate text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc">{c.en}</span>
+                        <span className="tabular font-en text-[10px] font-bold tracking-[0.2em] text-mute">{isFa ? `۰${faDigits(i + 1)}` : `0${i + 1}`}</span>
+                        {!isFa && <span className="font-en truncate text-[8.5px] font-semibold uppercase tracking-[0.22em] text-acc">{c.en}</span>}
                       </div>
                       <h2 className="mt-2 text-[17px] font-black leading-[1.5] tracking-tight text-ink sm:text-lg">{c.title}</h2>
                     </div>
@@ -73,9 +75,9 @@ export default function ServicesPage() {
                       <span className="font-en mb-2 block text-[9px] font-semibold uppercase tracking-[0.24em] text-mute">
                         {isFa ? "فناوری‌ها" : "Stack"}
                       </span>
-                      <div className="flex flex-wrap gap-1.5" dir="ltr">
+                      <div className="flex flex-wrap gap-1.5" dir={isFa ? "rtl" : "ltr"}>
                         {c.tech.map((t) => (
-                          <span key={t} className="font-en whitespace-nowrap rounded-full border border-linesoft bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink2">{t}</span>
+                          <span key={t} className="font-en whitespace-nowrap rounded-full border border-linesoft bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink2">{faTerm(t, isFa)}</span>
                         ))}
                       </div>
                     </div>

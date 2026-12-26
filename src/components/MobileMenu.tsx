@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpLeft, ArrowUpRight, Send, UserRound, X } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, LayoutDashboard, Send, UserRound, X } from "lucide-react";
 import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useApp } from "@/app-context";
@@ -319,8 +319,8 @@ export default function MobileMenu({
               </span>
               <p className="mt-2 text-[11.5px] leading-[1.85] text-mint/55">
                 {isFa
-                  ? "پروژه‌های وب و فروشگاهی، ابزارهای معاملاتی و همکاری‌های بلندمدت — پاسخ معمولاً در همان روز."
-                  : "Web and commerce builds, trading tools and long-term collaborations — usually answered the same day."}
+                  ? "پروژه‌های وب و فروشگاهی، ابزارهای معاملاتی و همکاری‌های بلندمدت."
+                  : "Web and commerce builds, trading tools and long-term collaborations."}
               </p>
               <span className="mt-3 flex items-center gap-2 text-[10.5px] font-bold text-mint/70">
                 <span className="relative flex size-1.5">
@@ -359,6 +359,14 @@ export default function MobileMenu({
                 className="flex size-11 items-center justify-center rounded-full border border-mint/20 bg-mint/[0.05] text-mint transition-colors hover:bg-mint/10"
               >
                 <UserRound size={16} />
+              </Link>
+              <Link
+                to="/admin"
+                onClick={onClose}
+                aria-label={isFa ? "ورود به پنل مدیریت" : "Admin panel"}
+                className="flex size-11 items-center justify-center rounded-full border border-mint/20 bg-mint/[0.05] text-mint transition-colors hover:bg-mint/10"
+              >
+                <LayoutDashboard size={16} />
               </Link>
               <LangToggle className="border-mint/25 [&_.bg-acc]:bg-mint [&_.text-onacc]:text-forest" />
             </div>

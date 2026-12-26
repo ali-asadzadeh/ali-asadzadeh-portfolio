@@ -12,76 +12,62 @@ const META: Array<{ icon: CraftIconName; to: string }> = [
 ];
 
 /**
- * The expertise marquee.
+ * The expertise band under the hero: an endless belt.
  *
- * The strip holds exactly two identical copies of the list and travels a full
- * `-50%`. That is the only ratio that loops seamlessly: at the end of the cycle
- * copy B sits precisely where copy A started, so the reset is invisible.
- *
- * The band is a closed loop, not a window with soft edges: it is inset from the
- * sides with rounded ends, so the moving type simply continues around an
- * endless belt. The previous version faded the type out at both edges, which
- * left the first and last words permanently blurred.
- *
- * Type is set one step down from the headline scale so the strip reads as a
- * supporting band rather than a second hero.
+ * Full-bleed, with hairline rules top and bottom. The track is two identical
+ * halves and travels exactly -50%, so when the animation restarts the frame is
+ * pixel-identical to the frame before: the end of the loop is the beginning.
+ * Each half repeats the list twice, so a half is always wider than the screen
+ * and no gap can open. There are no edge fades: items run in and out of the
+ * viewport like a belt. Every item is icon then label, with the icon sized to
+ * the label so the pair reads as one unit. Hovering pauses the motion.
+ * Reduced motion stops it (see index.css).
  */
 export default function Ribbon() {
   const { t, isFa } = useApp();
   const items = t.ribbon.map((label, i) => ({ label, ...META[i] }));
 
-  const group = (copy: number) => (
-    <div
-      key={copy}
-      className="flex shrink-0 items-center"
-      aria-hidden={copy === 0 ? undefined : true}
-      data-marquee-copy={copy}
-    >
-      {items.map((item) => (
-        <div key={`${copy}-${item.label}`} className="flex items-center gap-5 px-3 sm:gap-7 sm:px-5">
-          <Link
-            to={item.to}
-            tabIndex={copy === 0 ? undefined : -1}
+  const half = (copy: number) => (
+    <div className="flex shrink-0 items-center" aria-hidden={copy === 0 ? undefined : true}>
+      {[0, 1].map((rep) =>
+        items.map((item) => (
+          <div
+            key={`${copy}-${rep}-${item.label}`}
             dir={isFa ? "rtl" : "ltr"}
-            className="group flex items-center transition-colors hover:text-acc"
+            className="flex items-center gap-3 px-4 sm:gap-3.5 sm:px-5 lg:px-6"
           >
-            <span className="whitespace-nowrap text-[13.5px] font-bold tracking-tight text-ink/70 transition-colors group-hover:text-acc sm:text-[15px] lg:text-[16px]">
-              {item.label}
+            {/* The icon is sized in em, so it always scales with the label beside it. */}
+            <span className="flex size-[1.3em] shrink-0 items-center justify-center text-[14px] text-acc/80 sm:text-[15px] lg:text-[16px] [&_svg]:size-full">
+              <CraftIcon name={item.icon} size={24} strokeWidth={2} />
             </span>
-          </Link>
-          <CraftIcon name={item.icon} size={15} className="shrink-0 text-acc/25" />
-        </div>
-      ))}
+            <Link
+              to={item.to}
+              tabIndex={copy === 0 && rep === 0 ? undefined : -1}
+              className="group flex items-center"
+            >
+              <span className="whitespace-nowrap text-[14px] font-black leading-none tracking-tight text-ink/80 transition-colors duration-300 group-hover:text-acc sm:text-[15px] lg:text-[16px]">
+                {item.label}
+              </span>
+            </Link>
+          </div>
+        )),
+      )}
     </div>
   );
 
   return (
     <section
-      className="group/marquee relative px-4 py-0 sm:px-6"
+      dir="ltr"
+      className="expertise-band relative overflow-hidden border-y border-line bg-paper2/60 py-5 sm:py-6"
       aria-label={isFa ? "حوزه‌های تخصص" : "Areas of expertise"}
     >
-      <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-full border border-line bg-card/45 py-3.5 shadow-[inset_0_1px_0_var(--glass-edge)] sm:py-4">
-        {/* No overlays at all: the pill's own `overflow-hidden` and its rounded
-            ends do the cropping, so the type stays at full opacity right up to
-            the curve. Any gradient laid over the ends would re-blur the first
-            and last words, which is exactly what we are avoiding. */}
-        <span
-          className="pointer-events-none absolute inset-y-0 start-0 w-px bg-acc/25"
-          aria-hidden
-        />
-        <span
-          className="pointer-events-none absolute inset-y-0 end-0 w-px bg-acc/25"
-          aria-hidden
-        />
-
+      <div className="group/marquee">
         <div
           className="expertise-marquee flex w-max items-center group-hover/marquee:[animation-play-state:paused]"
           dir="ltr"
         >
-          {/* Two identical halves: the track travels exactly -50%, so the second
-              half lands where the first began and the loop has no visible seam. */}
-          {group(0)}
-          {group(1)}
+          {half(0)}
+          {half(1)}
         </div>
       </div>
     </section>
